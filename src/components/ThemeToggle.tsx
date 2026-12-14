@@ -19,6 +19,10 @@ export default function ThemeToggle() {
   const hideOnMobile = pathname === "/";
 
   useEffect(() => {
+    // One-time mount sync of the DOM data-theme (set pre-paint by the layout
+    // init script) into React state. Runs client-only, so SSR renders the
+    // default dark and this corrects it just after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLight(document.documentElement.getAttribute("data-theme") === "light");
   }, []);
 
