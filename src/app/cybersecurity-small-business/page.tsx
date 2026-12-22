@@ -136,8 +136,8 @@ export default function CybersecuritySmallBusiness() {
             <p className="text-center text-xs font-semibold uppercase tracking-widest text-copper-bright mb-8" style={{ fontFamily: "var(--font-heading)" }}>Where small offices usually have gaps</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {threats.map((t) => (
-                <div key={t.label} className="text-center bg-ink-2 rounded-xl p-6 border border-hairline">
-                  <p className="text-lg md:text-2xl font-bold text-white mb-2" style={{ fontFamily: "var(--font-heading)" }}>{t.label}</p>
+                <div key={t.label} className="text-center bg-ink-2 rounded-xl p-4 md:p-6 border border-hairline">
+                  <p className="text-base sm:text-lg lg:text-2xl font-bold text-white mb-2" style={{ fontFamily: "var(--font-heading)" }}>{t.label}</p>
                   <p className="text-xs text-zinc-400 leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>{t.body}</p>
                 </div>
               ))}
