@@ -1,6 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { captureAuditLead } from "@/lib/crm/intake";
 import { withTimeout } from "@/lib/withTimeout";
+import { rateLimit, clientIp } from "@/lib/rateLimit";
+import { htmlText, isPlainEmail, subjectText } from "@/lib/emailText";
+
+// Report rows come from the browser, so a real one never carries a link.
+const LINK_LIKE = /:\/\/|www\.|[a-z0-9-]\.[a-z]{2,}/i;
+
+function siteUrl(value: unknown): string {
+  if (typeof value !== "string" || value.length > 2048) return "";
+  try {
+    const parsed = new URL(/^https?:\/\//i.test(value.trim()) ? value.trim() : `https://${value.trim()}`);
+    return parsed.origin + (parsed.pathname === "/" ? "" : parsed.pathname);
+  } catch {
+    return "";
+  }
+}
 
 function scoreColor(score: number) {
   if (score >= 90) return "#22c55e";
@@ -19,25 +34,34 @@ function metricRow(label: string, value: string, score: number | null) {
   return `
     <tr>
       <td style="padding:8px 12px;border-bottom:1px solid #f0f0f0;color:#444;font-size:14px;">${label}</td>
-      <td style="padding:8px 12px;border-bottom:1px solid #f0f0f0;font-weight:600;font-size:14px;color:${color};">${value}</td>
+      <td style="padding:8px 12px;border-bottom:1px solid #f0f0f0;font-weight:600;font-size:14px;color:${color};">${htmlText(value, 24) || "N/A"}</td>
     </tr>`;
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, url, auditData } = await req.json();
+    const rl = await rateLimit(`audit-lead:${clientIp(req)}`, { limit: 10, windowSec: 600 });
+    if (!rl.ok) {
+      return NextResponse.json({ error: "Too many requests — please try again shortly." }, { status: 429 });
+    }
+    const { email, url: rawUrl, auditData } = await req.json();
     if (!email) return NextResponse.json({ ok: true });
+    const url = siteUrl(rawUrl) || siteUrl(auditData?.url);
+    if (!isPlainEmail(email) || !url) {
+      return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
+    }
+    const score = Math.min(100, Math.max(0, Math.round(Number(auditData?.score) || 0)));
 
     // Bridge into the CRM: every captured audit becomes a scored, followable
     // lead (deduped by email/site). Done before the email step and isolated so
     // a CRM/Redis hiccup never breaks the visitor's report.
     try {
-      const auditUrl: string = (auditData?.url || url || "").trim();
+      const auditUrl = siteUrl(auditData?.url) || url;
       if (auditUrl) {
         // Time-boxed so a slow CRM read can't stall the visitor's report
         // (parity with the contact route). The bridge is already non-fatal.
         await withTimeout(
-          captureAuditLead({ email, url: auditUrl, score: auditData?.score ?? 0 }),
+          captureAuditLead({ email, url: auditUrl, score }),
           3000,
           "captureAuditLead",
         );
@@ -53,14 +77,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
-    const score: number = auditData?.score ?? 0;
     const metrics = auditData?.metrics ?? {};
-    const opportunities: { title?: string; displayValue?: string }[] = auditData?.opportunities ?? [];
+    const opportunities: { title?: string; displayValue?: string }[] = Array.isArray(auditData?.opportunities)
+      ? auditData.opportunities.slice(0, 10)
+      : [];
 
     const opportunityRows = opportunities
-      .filter((o) => o.title)
+      .filter((o) => typeof o?.title === "string" && o.title && !LINK_LIKE.test(`${o.title} ${o.displayValue ?? ""}`))
       .map((o) => `<li style="margin-bottom:8px;color:#444;font-size:14px;">
-        <strong>${o.title}</strong>${o.displayValue ? ` — ${o.displayValue}` : ""}
+        <strong>${htmlText(o.title, 120)}</strong>${o.displayValue ? ` — ${htmlText(o.displayValue, 60)}` : ""}
       </li>`)
       .join("");
 
@@ -75,7 +100,7 @@ export async function POST(req: NextRequest) {
     <div style="background:#18181B;padding:32px;text-align:center;">
       <p style="margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#f97316;">Copper Bay Tech</p>
       <h1 style="margin:0;font-size:26px;font-weight:800;color:#fff;">Your Website Speed Report</h1>
-      <p style="margin:8px 0 0;color:rgba(255,255,255,0.5);font-size:14px;">${url}</p>
+      <p style="margin:8px 0 0;color:rgba(255,255,255,0.5);font-size:14px;">${htmlText(url)}</p>
     </div>
 
     <!-- Score -->
@@ -137,8 +162,8 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify({
           from: "Copper Bay Tech <contact@copperbaytech.com>",
           to: ["contact@copperbaytech.com"],
-          subject: `Audit lead: ${email} — score ${score} for ${url}`,
-          html: `<p><strong>Email:</strong> ${email}</p><p><strong>URL:</strong> ${url}</p><p><strong>Score:</strong> ${score}/100</p>`,
+          subject: `Audit lead: ${email} — score ${score} for ${subjectText(url)}`,
+          html: `<p><strong>Email:</strong> ${htmlText(email)}</p><p><strong>URL:</strong> ${htmlText(url)}</p><p><strong>Score:</strong> ${score}/100</p>`,
         }),
       }),
     ]);

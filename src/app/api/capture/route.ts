@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { captureToolLead, toolLabel } from "@/lib/crm/intake";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
 import { formatAttribution } from "@/lib/attribution";
+import { greetingName, htmlText, isPlainEmail, knownTool, subjectText } from "@/lib/emailText";
 
 export async function POST(req: NextRequest) {
   try {
@@ -10,9 +11,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Too many requests — please try again shortly." }, { status: 429 });
     }
     const body = await req.json();
-    const { email, name, context, website, attribution } = body;
+    const { attribution } = body;
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const name = typeof body.name === "string" ? body.name : undefined;
+    const context = typeof body.context === "string" ? body.context : undefined;
+    const website = typeof body.website === "string" ? body.website : undefined;
 
-    if (!email || typeof email !== "string" || !email.includes("@")) {
+    if (!isPlainEmail(email)) {
       return NextResponse.json({ error: "Invalid email" }, { status: 400 });
     }
 
@@ -33,11 +38,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
-    const displayName = name?.trim() || "there";
+    const displayName = greetingName(name);
     // Full context (with URL + findings) for Duke's own notification; a clean tool
     // name for the customer-facing auto-reply so it doesn't echo a raw URL back.
     const displayContext = context || "website tool";
-    const customerTool = context ? toolLabel(context) : "website tool";
+    const customerTool = knownTool(toolLabel(context ?? ""));
 
     await Promise.all([
       // Notify Duke
@@ -48,12 +53,12 @@ export async function POST(req: NextRequest) {
           from: "Copper Bay Tech <contact@copperbaytech.com>",
           to: ["contact@copperbaytech.com"],
           reply_to: email,
-          subject: `New lead capture — ${displayContext}`,
+          subject: `New lead capture — ${subjectText(displayContext)}`,
           html: `
             <h2>New Lead Captured</h2>
-            <p><strong>Email:</strong> ${email}</p>
-            ${name ? `<p><strong>Name:</strong> ${name}</p>` : ""}
-            <p><strong>Source:</strong> ${displayContext}</p>
+            <p><strong>Email:</strong> ${htmlText(email)}</p>
+            ${name ? `<p><strong>Name:</strong> ${htmlText(name)}</p>` : ""}
+            <p><strong>Source:</strong> ${htmlText(displayContext, 2000)}</p>
           `,
         }),
       }),

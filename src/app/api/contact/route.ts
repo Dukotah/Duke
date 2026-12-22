@@ -3,6 +3,7 @@ import { captureContactLead } from "@/lib/crm/intake";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
 import { formatAttribution } from "@/lib/attribution";
 import { withTimeout } from "@/lib/withTimeout";
+import { greetingName, htmlText, isPlainEmail, subjectText } from "@/lib/emailText";
 
 export async function POST(req: NextRequest) {
   try {
@@ -11,7 +12,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Too many submissions — please wait a few minutes and try again." }, { status: 429 });
     }
     const body = await req.json();
-    const { name, business, email, phone, service, message, company_website, elapsedMs, attribution } = body;
+    const { company_website, elapsedMs, attribution } = body;
+    const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+    const name = text(body.name);
+    const business = text(body.business);
+    const email = text(body.email);
+    const phone = text(body.phone);
+    const service = text(body.service);
+    const message = text(body.message);
     const source = formatAttribution(attribution);
 
     // Spam gate: a filled honeypot (humans never see the field) or a near-instant
@@ -27,6 +35,9 @@ export async function POST(req: NextRequest) {
 
     if (!name || !business || !email || !service) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    }
+    if (!isPlainEmail(email)) {
+      return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
     }
 
     // Bridge into the CRM: every contact-form submission becomes a tier-A lead
@@ -71,16 +82,16 @@ export async function POST(req: NextRequest) {
           from: "Copper Bay Tech <contact@copperbaytech.com>",
           to: ["contact@copperbaytech.com"],
           reply_to: email,
-          subject: `New inquiry from ${name} — ${business}`,
+          subject: `New inquiry from ${subjectText(name)} — ${subjectText(business)}`,
           html: `
             <h2>New Contact Form Submission</h2>
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Business:</strong> ${business}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            ${phone ? `<p><strong>Phone:</strong> ${phone}</p>` : ""}
-            <p><strong>Service:</strong> ${service}</p>
-            ${message ? `<p><strong>Message:</strong><br>${message.replace(/\n/g, "<br>")}</p>` : ""}
-            ${source ? `<p><strong>Source:</strong> ${source}</p>` : ""}
+            <p><strong>Name:</strong> ${htmlText(name)}</p>
+            <p><strong>Business:</strong> ${htmlText(business)}</p>
+            <p><strong>Email:</strong> ${htmlText(email)}</p>
+            ${phone ? `<p><strong>Phone:</strong> ${htmlText(phone)}</p>` : ""}
+            <p><strong>Service:</strong> ${htmlText(service)}</p>
+            ${message ? `<p><strong>Message:</strong><br>${htmlText(message, 10000).replace(/\n/g, "<br>")}</p>` : ""}
+            ${source ? `<p><strong>Source:</strong> ${htmlText(source, 1000)}</p>` : ""}
           `,
         }),
       }),
@@ -94,7 +105,7 @@ export async function POST(req: NextRequest) {
           to: [email],
           subject: "Got your message — Copper Bay Tech",
           html: `
-            <p>Hi ${name},</p>
+            <p>Hi ${greetingName(name)},</p>
             <p>Thanks for reaching out — I got your message and will be back to you within one business day.</p>
             <p>If anything's urgent, feel free to call or text me directly at <strong>(707) 239-6725</strong>.</p>
             <p>Talk soon,<br>Duke<br>Copper Bay Tech · Sonoma County, CA</p>
