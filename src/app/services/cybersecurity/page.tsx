@@ -69,17 +69,16 @@ export default function CybersecurityPage() {
             className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Small businesses are the #1 target.{" "}
+            Small businesses get attacked too.{" "}
             <span className="text-copper-bright">Are you protected?</span>
           </h1>
           <p
             className="text-lg md:text-xl text-white/70 max-w-2xl mb-10 leading-relaxed"
             style={{ fontFamily: "var(--font-body)" }}
           >
-            43% of cyberattacks target small businesses — and 60% of those businesses close within
-            six months of a breach. Most North Bay small businesses are running on outdated
-            passwords, unpatched software, and zero employee training. That&apos;s not bad luck. That&apos;s
-            an open door.
+            Most attacks on small offices are automated. They look for reused passwords, software
+            that hasn&apos;t been updated, and staff who haven&apos;t been shown what a fake email looks
+            like. All three can be fixed.
           </p>
           <div className="flex flex-wrap gap-4">
             <Link

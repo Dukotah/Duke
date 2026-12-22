@@ -42,7 +42,7 @@ const protections = [
     rank: "03",
     title: "Email filtering and phishing training",
     impact: "High",
-    desc: "Over 90% of ransomware starts with a phishing email. A good email filter catches most of them. Staff training catches the rest. One 30-minute phishing awareness session can prevent a $200k incident.",
+    desc: "Phishing emails are a common way in for ransomware. A good email filter catches most of them. Staff training catches the rest. A 30-minute session on spotting fake emails is time well spent.",
   },
   {
     rank: "04",
@@ -76,7 +76,7 @@ export default function Article() {
         <section className="py-12 bg-ink-0">
           <div className="max-w-2xl mx-auto px-6" style={{ fontFamily: "var(--font-body)" }}>
             <p className="text-lg text-zinc-400 mb-6 leading-relaxed">
-              Small businesses now account for more than half of all ransomware attacks. The reason is simple: you&apos;re a softer target than an enterprise, and you&apos;re more likely to pay because you can&apos;t afford weeks of downtime. The average ransom paid by a small business is $36,000. The average total cost of recovery — including downtime, lost data, and remediation — is closer to $200,000.
+              Ransomware hits small businesses regularly. The reason is simple: you&apos;re a softer target than an enterprise, and you&apos;re more likely to pay because you can&apos;t afford weeks of downtime. The ransom is rarely the whole bill: downtime, lost data, and cleanup add to it.
             </p>
             <p className="text-zinc-400 mb-10 leading-relaxed">
               The good news: most ransomware attacks are preventable with a handful of basic measures. Here&apos;s what actually works, ranked by impact.

@@ -571,7 +571,7 @@ const posts: Post[] = [
     slug: "what-is-ransomware-and-how-do-you-stop-it",
     tag: "Cybersecurity",
     title: "What Is Ransomware and How Do Small Businesses Actually Stop It?",
-    excerpt: "Ransomware attacks on small businesses are up 300%. This is what it is, how it gets in, and the specific steps Sonoma County business owners can take to protect themselves.",
+    excerpt: "Ransomware locks your files and demands payment. This is what it is, how it gets in, and the specific steps Sonoma County business owners can take to protect themselves.",
     readTime: "7 min read",
     date: "February 2026",
   },

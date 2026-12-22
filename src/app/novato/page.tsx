@@ -4,13 +4,13 @@ import CityPage, { Globe, Server, ShieldCheck } from "@/components/CityPage";
 export const metadata: Metadata = {
   title: "IT Support & Web Development in Novato, CA | Copper Bay Tech",
   description:
-    "Copper Bay Tech provides IT support, HIPAA-compliant cybersecurity, and professional web development for Novato businesses and medical offices. Serving the Marin–Sonoma border area.",
+    "Copper Bay Tech provides IT support, cybersecurity that supports HIPAA requirements, and professional web development for Novato businesses and medical offices. Serving the Marin–Sonoma border area.",
   alternates: { canonical: "https://copperbaytech.com/novato" },
   robots: { index: false, follow: true },
   openGraph: {
     title: "IT Support & Web Development in Novato, CA | Copper Bay Tech",
     description:
-      "Copper Bay Tech provides IT support, HIPAA-compliant cybersecurity, and professional web development for Novato businesses and medical offices. Serving the Marin–Sonoma border area.",
+      "Copper Bay Tech provides IT support, cybersecurity that supports HIPAA requirements, and professional web development for Novato businesses and medical offices. Serving the Marin–Sonoma border area.",
     url: "https://copperbaytech.com/novato",
     siteName: "Copper Bay Tech",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
@@ -48,7 +48,7 @@ export default function NovatoPage() {
           icon: ShieldCheck,
           title: "HIPAA & Compliance",
           blurb:
-            "For medical, dental, and healthcare-adjacent businesses — HIPAA-compliant infrastructure, encrypted data handling, and security policies that actually get followed.",
+            "For medical, dental, and healthcare-adjacent businesses — infrastructure set up to support HIPAA requirements, encrypted data handling, and security policies that actually get followed.",
         },
       ]}
       nearbyAreas={["Petaluma", "San Rafael", "Mill Valley", "Sonoma", "Marin County"]}

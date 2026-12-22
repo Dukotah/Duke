@@ -47,8 +47,8 @@ const auditIncludes = [
 ];
 
 const threats = [
-  { title: "Ransomware", desc: "Encrypts your files and demands payment. The average small business attack costs $200k+ in downtime and recovery." },
-  { title: "Phishing", desc: "Fake emails trick staff into giving up credentials. Over 90% of breaches start with a phishing email." },
+  { title: "Ransomware", desc: "Encrypts your files and demands payment. The cost is downtime and recovery work, not just the ransom." },
+  { title: "Phishing", desc: "Fake emails trick staff into giving up credentials. It only takes one convincing message on a busy day." },
   { title: "Credential theft", desc: "Reused passwords and no MFA mean one breach exposes everything. Most businesses don't find out for months." },
   { title: "Compliance gaps", desc: "HIPAA, PCI, and data privacy laws apply to most small businesses. Non-compliance can mean fines even if nothing goes wrong." },
 ];
@@ -82,7 +82,7 @@ export default function CybersecurityPage() {
                   name: "Do I need a security audit if I'm a small business?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Yes — small businesses are the #1 ransomware target precisely because they're assumed to have weak security. An audit typically costs $600–$1,200 and can prevent a $200,000+ incident.",
+                    text: "Yes — most attacks are automated and don't check how big you are first. An audit typically costs $600–$1,200 and gives you a prioritized list of what to fix.",
                   },
                 },
                 {
