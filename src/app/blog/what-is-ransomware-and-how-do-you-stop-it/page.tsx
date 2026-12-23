@@ -6,11 +6,11 @@ import ArticleHeader from "@/components/ArticleHeader";
 
 export const metadata: Metadata = {
   title: "What Is Ransomware and How Do Small Businesses Actually Stop It? | Copper Bay Tech",
-  description: "Ransomware attacks on small businesses are up 300%. This is what it is, how it gets in, and the specific steps Sonoma County business owners can take to protect themselves.",
+  description: "Ransomware locks your files and demands payment. This is what it is, how it gets in, and the specific steps Sonoma County business owners can take to protect themselves.",
   alternates: { canonical: "https://copperbaytech.com/blog/what-is-ransomware-and-how-do-you-stop-it" },
   openGraph: {
     title: "What Is Ransomware and How Do Small Businesses Actually Stop It? | Copper Bay Tech",
-    description: "Ransomware attacks on small businesses are up 300%. This is what it is, how it gets in, and the specific steps Sonoma County business owners can take to protect themselves.",
+    description: "Ransomware locks your files and demands payment. This is what it is, how it gets in, and the specific steps Sonoma County business owners can take to protect themselves.",
     url: "https://copperbaytech.com/blog/what-is-ransomware-and-how-do-you-stop-it",
     siteName: "Copper Bay Tech",
     type: "article",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function RansomwarePost() {
   return (
     <div className="min-h-screen bg-ink-0">
-      <JsonLd schema={blogPostingSchema({ title: "What Is Ransomware and How Do Small Businesses Actually Stop It?", description: "Ransomware attacks on small businesses are up 300%. This is what it is, how it gets in, and the specific steps Sonoma County business owners can take to protect themselves.", url: "https://copperbaytech.com/blog/what-is-ransomware-and-how-do-you-stop-it", datePublished: "2026-02-01" })} />
+      <JsonLd schema={blogPostingSchema({ title: "What Is Ransomware and How Do Small Businesses Actually Stop It?", description: "Ransomware locks your files and demands payment. This is what it is, how it gets in, and the specific steps Sonoma County business owners can take to protect themselves.", url: "https://copperbaytech.com/blog/what-is-ransomware-and-how-do-you-stop-it", datePublished: "2026-02-01" })} />
       <JsonLd schema={breadcrumbSchema([{ name: "Home", url: "https://copperbaytech.com" }, { name: "Blog", url: "https://copperbaytech.com/blog" }, { name: "What Is Ransomware" }])} />
       <Nav light />
 
@@ -34,7 +34,7 @@ export default function RansomwarePost() {
               If you run a small business and you think ransomware is something that only happens to hospitals and big corporations, you&apos;re wrong — and that misconception is what attackers count on.
             </p>
             <p>
-              Small businesses now make up roughly 43% of ransomware targets. The reasons are straightforward: they have money, they have data worth encrypting, and they typically have far weaker defenses than enterprise organizations. A successful attack on a small business is easier and faster than attacking a company with a dedicated security team.
+              Small businesses are regular ransomware targets. The reasons are straightforward: they have money, they have data worth encrypting, and they typically have far weaker defenses than enterprise organizations. A successful attack on a small business is easier and faster than attacking a company with a dedicated security team.
             </p>
 
             <h2>What ransomware actually is</h2>

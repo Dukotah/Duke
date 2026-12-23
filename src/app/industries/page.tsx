@@ -41,7 +41,7 @@ const industries = [
   {
     name: "Medical & Dental Practices",
     href: "/industries/healthcare",
-    desc: "HIPAA-compliant IT and websites for patient-facing practices.",
+    desc: "IT and websites set up to support HIPAA requirements for patient-facing practices.",
   },
   {
     name: "Law Firms & Legal Practices",

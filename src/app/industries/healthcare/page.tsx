@@ -34,9 +34,9 @@ const faqSchema = {
 };
 
 export const metadata: Metadata = {
-  title: "HIPAA-Compliant IT & Websites for Sonoma County Medical Practices | Copper Bay Tech",
+  title: "IT & Websites Set Up to Support HIPAA | Copper Bay Tech",
   description:
-    "IT support and websites for Sonoma County dentists, therapists, chiropractors, and medical offices. HIPAA-compliant setup, no long-term contracts.",
+    "IT support and websites for Sonoma County dentists, therapists, chiropractors, and medical offices. Set up to support HIPAA requirements, no long-term contracts.",
   alternates: { canonical: "https://copperbaytech.com/industries/healthcare" },
   openGraph: {
     url: "https://copperbaytech.com/industries/healthcare",
@@ -55,8 +55,8 @@ export default function HealthcarePage() {
       />
       <IndustryPage
       industry="Medical & Dental Practices"
-      tagline="HIPAA-compliant technology for patient-facing businesses."
-      description="Medical and dental practices handle sensitive patient data every day — and the technology supporting that data has to meet a higher standard. We help Sonoma County practices build secure, compliant IT infrastructure without the enterprise price tag."
+      tagline="Technology set up to support HIPAA requirements."
+      description="Medical and dental practices handle sensitive patient data every day — and the technology supporting that data has to meet a higher standard. We help Sonoma County practices build secure IT infrastructure that supports HIPAA requirements without the enterprise price tag."
       painPoints={[
         "You're not sure if your website or intake forms are HIPAA compliant",
         "Your EHR or practice management software has recurring IT issues",
@@ -67,9 +67,9 @@ export default function HealthcarePage() {
       ]}
       services={[
         {
-          title: "HIPAA-Compliant Websites",
+          title: "Websites That Support HIPAA Requirements",
           blurb:
-            "Intake forms with encryption, privacy policy compliance, and appointment booking that meets HIPAA requirements.",
+            "Encrypted intake forms, a clear privacy policy, and appointment booking set up to support HIPAA requirements.",
         },
         {
           title: "Managed IT for Practices",

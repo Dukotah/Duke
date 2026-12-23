@@ -46,7 +46,7 @@ export default function Article() {
                 This belief comes from how cyberattacks are covered in the news. We hear about breaches at banks, hospitals, and Fortune 500 companies because those stories are dramatic. What doesn&apos;t make the news is the 10-person accounting firm in Santa Rosa that had its files encrypted by ransomware, or the Healdsburg boutique that had customer credit card data stolen through a compromised point-of-sale system.
               </p>
               <p className="mb-6">
-                The reality: <strong>43% of cyberattacks target small businesses</strong>, according to Verizon&apos;s annual Data Breach Investigations Report. Small businesses are attacked not because they&apos;re valuable targets individually — but because they&apos;re easy targets collectively. Automated tools scan the internet looking for vulnerable systems, and they don&apos;t care how many employees you have.
+                The reality: <strong>most attacks are automated, so your size doesn&apos;t protect you</strong>. Small businesses are attacked not because they&apos;re valuable targets individually — but because they&apos;re easy targets collectively. Automated tools scan the internet looking for vulnerable systems, and they don&apos;t care how many employees you have.
               </p>
 
               <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
@@ -57,12 +57,12 @@ export default function Article() {
               </p>
               <ul className="mb-6 space-y-2 list-disc pl-5">
                 <li><strong>Phishing emails</strong> that trick an employee into handing over login credentials — then the attacker accesses your email, invoices, or banking.</li>
-                <li><strong>Ransomware</strong> that encrypts your files and demands payment to restore them. Average ransom demanded from small businesses: $50,000–$200,000. Most businesses that pay still lose weeks of productivity.</li>
+                <li><strong>Ransomware</strong> that encrypts your files and demands payment to restore them. Even businesses that pay can lose weeks of productivity.</li>
                 <li><strong>Business Email Compromise (BEC)</strong>, where attackers impersonate your email to redirect wire transfers or vendor payments. This costs U.S. businesses billions annually.</li>
                 <li><strong>Credential stuffing</strong>, where stolen passwords from one breach are tried against your accounts. If your employees reuse passwords, this works more often than you&apos;d think.</li>
               </ul>
               <p className="mb-6">
-                The average cost of a data breach for a small business is now over $200,000. <strong>60% of small businesses close within six months of a major cyberattack.</strong> This isn&apos;t theoretical — it&apos;s well-documented.
+                <strong>The ransom or stolen money is only part of the cost.</strong> There&apos;s also the downtime, the recovery work, and telling your customers what happened.
               </p>
 
               <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>

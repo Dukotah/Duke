@@ -37,10 +37,10 @@ const services = [
 ];
 
 const threats = [
-  { label: "43%", body: "of cyberattacks target small businesses specifically" },
-  { label: "60%", body: "of small businesses close within 6 months of a serious breach" },
-  { label: "$200K", body: "average cost of a small business cybersecurity incident" },
-  { label: "300 days", body: "average time before a breach is even detected" },
+  { label: "Passwords", body: "One reused password can open email, files, and accounts" },
+  { label: "Updates", body: "Automated scans look for known holes in outdated software" },
+  { label: "Access", body: "Former staff and vendors often keep logins nobody turned off" },
+  { label: "Backups", body: "A backup nobody has tested may not work when you need it" },
 ];
 
 const faqs = [
@@ -133,11 +133,11 @@ export default function CybersecuritySmallBusiness() {
         {/* Threat reality */}
         <section className="py-16 bg-ink-1">
           <div className="max-w-5xl mx-auto px-6">
-            <p className="text-center text-xs font-semibold uppercase tracking-widest text-copper-bright mb-8" style={{ fontFamily: "var(--font-heading)" }}>The reality for small businesses</p>
+            <p className="text-center text-xs font-semibold uppercase tracking-widest text-copper-bright mb-8" style={{ fontFamily: "var(--font-heading)" }}>Where small offices usually have gaps</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {threats.map((t) => (
-                <div key={t.label} className="text-center bg-ink-2 rounded-xl p-6 border border-hairline">
-                  <p className="text-3xl font-bold text-white mb-2" style={{ fontFamily: "var(--font-heading)" }}>{t.label}</p>
+                <div key={t.label} className="text-center bg-ink-2 rounded-xl p-4 md:p-6 border border-hairline">
+                  <p className="text-base sm:text-lg lg:text-2xl font-bold text-white mb-2" style={{ fontFamily: "var(--font-heading)" }}>{t.label}</p>
                   <p className="text-xs text-zinc-400 leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>{t.body}</p>
                 </div>
               ))}

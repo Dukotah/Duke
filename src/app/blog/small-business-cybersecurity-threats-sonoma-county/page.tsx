@@ -42,7 +42,7 @@ export default function Article() {
       <JsonLd schema={breadcrumbSchema([{ name: "Home", url: "https://copperbaytech.com" }, { name: "Blog", url: "https://copperbaytech.com/blog" }, { name: "Cybersecurity Threats Sonoma County" }])} />
       <JsonLd schema={faqSchema([
         { q: "What are the most common cybersecurity threats for small businesses?", a: "Phishing emails, ransomware, weak or reused passwords, unpatched software, and lost or stolen devices account for the vast majority of small business breaches. All five are preventable with the right controls." },
-        { q: "Do small businesses really get hacked?", a: "Yes. Over 43% of cyberattacks target small businesses, according to Verizon's Data Breach Investigations Report. Small businesses are targeted specifically because they have weaker defenses than large enterprises." },
+        { q: "Do small businesses really get hacked?", a: "Yes. Many attacks are automated and look for weak passwords and outdated software, whatever the size of the business. Small businesses often have fewer defenses than large companies." },
         { q: "How can a small business protect itself from ransomware?", a: "The core protections are: reliable off-site backups, patched software, MFA on all accounts, and employee training. Ransomware typically gets in through phishing emails or exploiting unpatched vulnerabilities." },
         { q: "How much does a cybersecurity audit cost for a small business?", a: "A cybersecurity audit for a small business typically costs $500–$2,500 depending on scope. Copper Bay Tech provides written audit reports with prioritized findings for Sonoma County businesses." },
       ])} />
@@ -193,7 +193,7 @@ export default function Article() {
             <div className="space-y-4">
               {[
                 { q: "What are the most common cybersecurity threats for small businesses?", a: "Phishing emails, ransomware, weak or reused passwords, unpatched software, and lost or stolen devices account for the vast majority of small business breaches. All five are preventable with the right controls." },
-                { q: "Do small businesses really get hacked?", a: "Yes. Over 43% of cyberattacks target small businesses, according to Verizon's Data Breach Investigations Report. Small businesses are targeted specifically because they have weaker defenses than large enterprises." },
+                { q: "Do small businesses really get hacked?", a: "Yes. Many attacks are automated and look for weak passwords and outdated software, whatever the size of the business. Small businesses often have fewer defenses than large companies." },
                 { q: "How can a small business protect itself from ransomware?", a: "The core protections are: reliable off-site backups, patched software, MFA on all accounts, and employee training. Ransomware typically gets in through phishing emails or exploiting unpatched vulnerabilities." },
                 { q: "How much does a cybersecurity audit cost for a small business?", a: "A cybersecurity audit for a small business typically costs $500–$2,500 depending on scope. Copper Bay Tech provides written audit reports with prioritized findings for Sonoma County businesses." },
               ].map((item) => (
