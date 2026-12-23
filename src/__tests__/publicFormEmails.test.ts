@@ -7,6 +7,8 @@ vi.mock("@/lib/crm/intake", async (orig) => ({
   captureContactLead: vi.fn(async () => null),
   captureAuditLead: vi.fn(async () => null),
 }));
+const optOut = vi.hoisted(() => ({ list: async (): Promise<string[]> => [] }));
+vi.mock("@/lib/db", async (orig) => ({ ...(await orig<typeof import("@/lib/db")>()), getSuppressedEmails: () => optOut.list() }));
 vi.mock("@/lib/rateLimit", () => ({ rateLimit: vi.fn(async () => ({ ok: true })), clientIp: () => "test" }));
 
 import { POST as capture } from "@/app/api/capture/route";
@@ -22,6 +24,7 @@ const toVisitor = () => sent.filter((m) => m.to[0] === "visitor@example.com");
 
 beforeEach(() => {
   sent = [];
+  optOut.list = async () => [];
   vi.stubEnv("RESEND_API_KEY", "test-key");
   vi.stubGlobal("fetch", async (url: string, init: { body: string }) => {
     if (url !== "https://api.resend.com/emails") throw new Error(`unexpected network call: ${url}`);
@@ -82,7 +85,7 @@ describe("public form emails", () => {
     expect(toVisitor()[0].html).not.toContain("Visit evil");
   });
 
-  it.each([["capture", capture], ["contact", contact], ["subscribe", subscribe], ["audit", auditLead]] as const)(
+  it.each([["capture", capture], ["subscribe", subscribe], ["audit", auditLead]] as const)(
     "%s rejects an email that isn't one plain address",
     async (_n, post) => {
       for (const email of ["a@b.co,c@d.co", `"<b>"@x.co`, "x@y.co\r\nBcc: z@z.co", ["a@b.co"], { a: 1 }]) {
@@ -92,6 +95,41 @@ describe("public form emails", () => {
       expect(sent).toEqual([]);
     },
   );
+});
+
+const good = { email: "visitor@example.com", name: "Ann", business: "B", service: "C", url: "https://a.co", elapsedMs: 9000 };
+const routes = [["capture", capture], ["contact", contact], ["subscribe", subscribe], ["audit", auditLead]] as const;
+
+describe("who gets the automatic email", () => {
+  it("contact still tells the owner when the visitor mistypes their email", async () => {
+    for (const email of ["ann@gmail", "ann", "a@b.co,c@d.co"]) {
+      sent = [];
+      expect((await contact(req({ ...good, email }))).status).toBe(200);
+      expect(sent.map((m) => m.to[0])).toEqual(["contact@copperbaytech.com"]);
+      expect(sent[0]).not.toHaveProperty("reply_to");
+      expect(sent[0].html).toContain(email);
+    }
+  });
+
+  it.each(routes)("%s emails the visitor and the owner normally", async (_n, post) => {
+    expect((await post(req(good))).status).toBe(200);
+    expect(toVisitor()).toHaveLength(1);
+    expect(sent).toHaveLength(2);
+  });
+
+  it.each(routes)("%s skips an opted-out visitor but still tells the owner", async (_n, post) => {
+    optOut.list = async () => ["Visitor@Example.com"];
+    expect((await post(req(good))).status).toBe(200);
+    expect(toVisitor()).toEqual([]);
+    expect(sent).toHaveLength(1);
+  });
+
+  it.each(routes)("%s skips the visitor when the opt-out list can't be read", async (_n, post) => {
+    optOut.list = async () => { throw new Error("down"); };
+    expect((await post(req(good))).status).toBe(200);
+    expect(toVisitor()).toEqual([]);
+    expect(sent).toHaveLength(1);
+  });
 });
 
 describe("email text helpers", () => {

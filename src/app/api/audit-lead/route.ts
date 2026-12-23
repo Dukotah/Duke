@@ -3,6 +3,7 @@ import { captureAuditLead } from "@/lib/crm/intake";
 import { withTimeout } from "@/lib/withTimeout";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
 import { htmlText, isPlainEmail, subjectText } from "@/lib/emailText";
+import { mayEmailVisitor } from "@/lib/mayEmailVisitor";
 
 // Report rows come from the browser, so a real one never carries a link.
 const LINK_LIKE = /:\/\/|www\.|[a-z0-9-]\.[a-z]{2,}/i;
@@ -143,9 +144,11 @@ export async function POST(req: NextRequest) {
 </body>
 </html>`;
 
+    const sendReport = await mayEmailVisitor(email);
+
     const [reportRes, notifyRes] = await Promise.all([
       // Send report to the visitor
-      fetch("https://api.resend.com/emails", {
+      sendReport && fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -171,10 +174,10 @@ export async function POST(req: NextRequest) {
     // Don't silently swallow Resend failures — a bad key or outage would
     // otherwise show the visitor "success" while the report + lead vanish.
     // (The CRM bridge above already captured the lead independently.)
-    if (!reportRes.ok || !notifyRes.ok) {
+    if ((reportRes && !reportRes.ok) || !notifyRes.ok) {
       console.error(
         "Audit lead Resend error:",
-        "report", reportRes.status, !reportRes.ok ? await reportRes.text() : "",
+        "report", reportRes ? reportRes.status : "skipped", reportRes && !reportRes.ok ? await reportRes.text() : "",
         "notify", notifyRes.status, !notifyRes.ok ? await notifyRes.text() : "",
       );
       return NextResponse.json({ error: "Failed to send report" }, { status: 500 });

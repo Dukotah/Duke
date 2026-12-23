@@ -3,6 +3,7 @@ import { captureToolLead, toolLabel } from "@/lib/crm/intake";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
 import { formatAttribution } from "@/lib/attribution";
 import { greetingName, htmlText, isPlainEmail, knownTool, subjectText } from "@/lib/emailText";
+import { mayEmailVisitor } from "@/lib/mayEmailVisitor";
 
 export async function POST(req: NextRequest) {
   try {
@@ -44,6 +45,8 @@ export async function POST(req: NextRequest) {
     const displayContext = context || "website tool";
     const customerTool = knownTool(toolLabel(context ?? ""));
 
+    const autoReply = await mayEmailVisitor(email);
+
     await Promise.all([
       // Notify Duke
       fetch("https://api.resend.com/emails", {
@@ -63,7 +66,7 @@ export async function POST(req: NextRequest) {
         }),
       }),
       // Auto-reply to the lead
-      fetch("https://api.resend.com/emails", {
+      autoReply && fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({

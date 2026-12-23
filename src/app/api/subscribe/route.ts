@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
 import { htmlText, isPlainEmail } from "@/lib/emailText";
+import { mayEmailVisitor } from "@/lib/mayEmailVisitor";
 
 export async function POST(req: NextRequest) {
   try {
@@ -36,6 +37,8 @@ export async function POST(req: NextRequest) {
         html: `<p>New subscriber from the blog: <strong>${htmlText(email)}</strong></p>`,
       }),
     });
+
+    if (!(await mayEmailVisitor(email))) return NextResponse.json({ ok: true });
 
     // Welcome email to subscriber
     const welcomeRes = await fetch("https://api.resend.com/emails", {

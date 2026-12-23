@@ -4,6 +4,7 @@ import { rateLimit, clientIp } from "@/lib/rateLimit";
 import { formatAttribution } from "@/lib/attribution";
 import { withTimeout } from "@/lib/withTimeout";
 import { greetingName, htmlText, isPlainEmail, subjectText } from "@/lib/emailText";
+import { mayEmailVisitor } from "@/lib/mayEmailVisitor";
 
 export async function POST(req: NextRequest) {
   try {
@@ -35,9 +36,6 @@ export async function POST(req: NextRequest) {
 
     if (!name || !business || !email || !service) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
-    }
-    if (!isPlainEmail(email)) {
-      return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
     }
 
     // Bridge into the CRM: every contact-form submission becomes a tier-A lead
@@ -72,6 +70,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
+    // A mistyped address must not lose the lead (the chat widget ignores errors),
+    // so the owner is always notified and only the auto-reply is skipped.
+    const autoReply = await mayEmailVisitor(email);
+
     const [notifyRes] = await Promise.all([
       // Notify Duke
       fetch("https://api.resend.com/emails", {
@@ -81,7 +83,7 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify({
           from: "Copper Bay Tech <contact@copperbaytech.com>",
           to: ["contact@copperbaytech.com"],
-          reply_to: email,
+          ...(isPlainEmail(email) ? { reply_to: email } : {}),
           subject: `New inquiry from ${subjectText(name)} — ${subjectText(business)}`,
           html: `
             <h2>New Contact Form Submission</h2>
@@ -96,7 +98,7 @@ export async function POST(req: NextRequest) {
         }),
       }),
       // Auto-reply to submitter
-      fetch("https://api.resend.com/emails", {
+      autoReply && fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
         signal: AbortSignal.timeout(10000),
