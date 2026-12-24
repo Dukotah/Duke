@@ -71,7 +71,7 @@ export default function Home() {
       after={<ChatWidget />}
     >
       <PageHeader
-        title={`Written security plans for small ${OFFICE_KINDS} offices`}
+        title={TAX_ONLY ? "Written security plans (WISPs) for small tax offices" : `Written security plans for small ${OFFICE_KINDS} offices`}
         lead="We write the plan with you, then set up what's in it: logins, encrypted laptops, backups and staff training. You keep the plan and the records that show it's done."
         actions={
           <>
