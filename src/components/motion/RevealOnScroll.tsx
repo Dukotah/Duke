@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { type ElementType, type ReactNode } from "react";
+import { useMemo, type ElementType, type ReactNode } from "react";
 import { useReducedMotion } from "./hooks";
 
 type Direction = "up" | "down" | "left" | "right" | "none";
@@ -46,7 +46,9 @@ export default function RevealOnScroll({
   style,
 }: RevealOnScrollProps) {
   const reduce = useReducedMotion();
-  const MotionTag = motion(as ?? "div");
+  // Memoize so the motion component identity is stable across renders (a fresh
+  // motion() each render would remount the element and drop its state).
+  const MotionTag = useMemo(() => motion(as ?? "div"), [as]);
 
   if (reduce) {
     const StaticTag = (as ?? "div") as ElementType;
@@ -76,6 +78,9 @@ export default function RevealOnScroll({
   };
 
   return (
+    // MotionTag is built from the runtime `as` prop, so it cannot be hoisted to
+    // module scope; useMemo above keeps its identity stable across renders.
+    // eslint-disable-next-line react-hooks/static-components
     <MotionTag
       className={className}
       style={style}

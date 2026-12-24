@@ -2,7 +2,7 @@
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
-import { useRef, type ElementType, type ReactNode } from "react";
+import { useMemo, useRef, type ElementType, type ReactNode } from "react";
 import { useHoverCapable, useReducedMotion } from "./hooks";
 
 type MagneticCTAProps = {
@@ -46,7 +46,9 @@ export default function MagneticCTA({
   ...rest
 }: MagneticCTAProps) {
   const Tag: ElementType = as === "link" ? Link : as;
-  const MotionTag = motion(Tag);
+  // Memoize so the motion component identity is stable across renders (a fresh
+  // motion(Tag) each render would remount the element and drop its state).
+  const MotionTag = useMemo(() => motion(Tag), [Tag]);
 
   const ref = useRef<HTMLElement>(null);
   const hoverCapable = useHoverCapable();
@@ -90,6 +92,9 @@ export default function MagneticCTA({
   };
 
   return (
+    // MotionTag is built from the runtime `as` prop, so it cannot be hoisted to
+    // module scope; useMemo above keeps its identity stable across renders.
+    // eslint-disable-next-line react-hooks/static-components
     <MotionTag
       ref={ref}
       onMouseMove={onMove}

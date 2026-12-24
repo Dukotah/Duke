@@ -67,10 +67,15 @@ export default function ToolDeck({ initial = "audit" }: { initial?: ToolSlug }) 
   // Hash → active tab; ?url= → prefill + auto-run the audit tab. Read from
   // window (not useSearchParams) to avoid a Suspense boundary requirement.
   useEffect(() => {
+    // One-time mount read of window hash / ?url= to seed the active tab and the
+    // audit deep-link. Runs client-only (SSR-safe, no Suspense boundary needed);
+    // a hydration mismatch is avoided because the server renders the default.
+    /* eslint-disable react-hooks/set-state-in-effect */
     const hash = window.location.hash.replace("#", "");
     if (TOOL_TABS.some((t) => t.slug === hash)) setActive(hash as ToolSlug);
     const url = new URLSearchParams(window.location.search).get("url");
     if (url) setDeep({ url, auto: true });
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
   function select(slug: ToolSlug) {
