@@ -251,7 +251,7 @@ business (hide address) and pick a CAN-SPAM mailing address for `MAILING_ADDRESS
 74. `M` Self-host fonts with `next/font` to kill layout shift.
 75. `S` `preconnect` audit for third-party origins.
 76. `M` Structured 404/500 pages with helpful links + search.
-77. `S` Promote `scripts/sitemap-audit.mjs` to a CI check.
+77. `S` Sitemap check: done, in `src/__tests__/siteMap.test.ts`.
 
 ## 10. Accessibility & UX polish
 78. `M` axe + manual keyboard pass on every page type; fix focus traps, contrast, labels.

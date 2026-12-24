@@ -1,68 +1,158 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import SocialProof from "@/components/SocialProof";
-import Services from "@/components/Services";
-import Stats from "@/components/Stats";
-import HowItWorks from "@/components/HowItWorks";
-import WorkStrip from "@/components/WorkStrip";
-import Testimonials from "@/components/Testimonials";
-import ToolsTeaser from "@/components/ToolsTeaser";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
-import JsonLd, { localBusinessSchema, organizationSchema, websiteSchema, aggregateRatingSchema } from "@/components/JsonLd";
+import Contact from "@/components/Contact";
+import {
+  aggregateRatingSchema,
+  faqSchema,
+  localBusinessSchema,
+  organizationSchema,
+  websiteSchema,
+} from "@/components/JsonLd";
+import {
+  ButtonLink,
+  CompliancePage,
+  NamedList,
+  OfficeList,
+  PageHeader,
+  PlainList,
+  PlanSheet,
+  PriceTable,
+  QuestionList,
+  ResponsibilityNote,
+  Section,
+  SourceList,
+  SourcesLine,
+  Steps,
+  SubSection,
+  TextLink,
+} from "@/components/compliance";
+import { CHECK_URL, PHONE, PHONE_HREF } from "@/content/compliance/contact";
+import { offices } from "@/content/compliance/offices";
+import { allPrices } from "@/content/compliance/prices";
+import { sharedQuestions } from "@/content/compliance/questions";
+import { planCovers, services, setupIncludes, stages, wontDo } from "@/content/compliance/services";
+import { ALL_SOURCES_READ, SOURCES } from "@/content/compliance/sources";
+import { SITE_URL } from "@/config/site";
 import { aggregateRating } from "@/lib/reviews";
 
-/**
- * Minimal home: a focused funnel only. Supporting content lives on dedicated
- * pages so the site has depth (good for SEO) instead of one endless scroll.
- *   About        -> /about
- *   FAQ          -> /faq
- *   IT quiz      -> /it-health-check
- *   Pricing tools, comparison -> /pricing
- *   Testimonials, portfolio    -> /work
- * Keep this list short. New sections almost always belong on a sub-page.
- */
+// Title, description and social image come from the site-wide metadata in layout.tsx.
 export const metadata: Metadata = {
-  alternates: { canonical: "https://copperbaytech.com" },
+  alternates: { canonical: SITE_URL },
 };
 
-export default function Home() {
-  // Emits star-rating schema only once real, approved reviews exist
-  // (src/lib/reviews.ts). Null until then — no fake stars in search.
-  const agg = aggregateRating();
-  return (
-    <>
-      <JsonLd schema={localBusinessSchema()} />
-      <JsonLd schema={organizationSchema()} />
-      <JsonLd schema={websiteSchema()} />
-      {agg && <JsonLd schema={aggregateRatingSchema({ ratingValue: agg.ratingValue, reviewCount: agg.reviewCount })} />}
+const questions = [
+  sharedQuestions.ownSelf,
+  sharedQuestions.itPerson,
+  sharedQuestions.responsible,
+  sharedQuestions.where,
+  sharedQuestions.realBusiness,
+];
 
-      {/*
-        One responsive homepage for every viewport. The bespoke "molten copper"
-        WebGL mobile landing (MobileLanding) was retired 2026-08 — it read as a
-        high-end design agency and worked against the approachable local-tech
-        positioning. The component stack below is mobile-responsive on its own
-        (see Hero's text-[2.6rem] sm:* breakpoints), so phones get the same
-        calm, fast page as desktop.
-      */}
-      <div className="theme-dark block">
-        <Nav />
-        <main>
-          <Hero />
-          <SocialProof />
-          <Services />
-          <Stats />
-          <HowItWorks />
-          <WorkStrip />
-          <Testimonials />
-          <ToolsTeaser />
-          <Contact />
-        </main>
-        <Footer />
-        <ChatWidget />
-      </div>
-    </>
+const ruleFor = (id: string) => offices.find((o) => o.id === id)!;
+
+export default function Home() {
+  // Null until real, approved reviews exist (src/lib/reviews.ts).
+  const rating = aggregateRating();
+  return (
+    <CompliancePage
+      schema={[
+        localBusinessSchema(),
+        organizationSchema(),
+        websiteSchema(),
+        faqSchema(questions),
+        ...(rating
+          ? [aggregateRatingSchema({ ratingValue: rating.ratingValue, reviewCount: rating.reviewCount })]
+          : []),
+      ]}
+      after={<ChatWidget />}
+    >
+      <PageHeader
+        title="Written security plans for small tax, health and mortgage offices"
+        lead="We write the plan with you, then set up what's in it: logins, encrypted laptops, backups and staff training. You keep the plan and the records that show it's done."
+        actions={
+          <>
+            <ButtonLink href={CHECK_URL}>Start the free check</ButtonLink>
+            <ButtonLink href={PHONE_HREF} look="second">Call {PHONE}</ButtonLink>
+          </>
+        }
+        note="The online check is written for tax offices. For any other office, call and we'll go through the questions with you, also free."
+        aside={<PlanSheet />}
+      />
+
+      <Section
+        title="Who we help"
+        lead="Offices of about 1 to 10 people that hold other people's private information. Pick yours to see what the rules ask for and what we'd go through with you."
+      >
+        <OfficeList items={offices} />
+        <SubSection title="Why a written plan">
+          <div className="max-w-[65ch] space-y-3 leading-relaxed text-zinc-300">
+            {(["tax", "mortgage", "dental"] as const).map((id) => (
+              <p key={id}>
+                <strong className="font-semibold text-white">
+                  {{ tax: "Tax", mortgage: "Mortgage", dental: "Dental, therapy and chiropractic" }[id]}.
+                </strong>{" "}
+                {ruleFor(id).rule} Source: <SourceList sources={ruleFor(id).sources} />.
+              </p>
+            ))}
+          </div>
+        </SubSection>
+      </Section>
+
+      <Section
+        tint
+        title="What the plan and setup include"
+        lead="A plan only helps if it's true. So we do both parts: the writing, and the work it describes."
+      >
+        <div className="grid gap-10 md:grid-cols-2">
+          <SubSection title="The written plan says">
+            <PlainList items={planCovers} />
+          </SubSection>
+          <SubSection title="Then we set up">
+            <PlainList items={setupIncludes} />
+          </SubSection>
+        </div>
+      </Section>
+
+      <Section title="Who does the work">
+        <p className="max-w-[62ch] text-lg leading-relaxed text-zinc-300">
+          Copper Bay Tech is one person, Duke Hutcheon, based in Santa Rosa. When this site says &ldquo;we,&rdquo; it
+          means Duke. He does the visits, the writing and the setup himself, so the person you talk to is the person who
+          does the work. It also means he can&apos;t always pick up right away. Leave a message and he&apos;ll get back
+          to you within one business day. The firm also does IT and website work for its current clients.{" "}
+          <TextLink href="/about">More about Duke</TextLink>.
+        </p>
+      </Section>
+
+      <Section tint title="How it goes">
+        <Steps items={stages.map((s) => ({ title: s.title, body: s.short }))} />
+        <p><TextLink href="/process">What each stage involves, and what to have ready</TextLink></p>
+      </Section>
+
+      <Section id="prices" title="Prices">
+        <PriceTable rows={allPrices} />
+        <NamedList items={services} />
+      </Section>
+
+      <Section tint title="What we don't do">
+        <NamedList items={wontDo} />
+      </Section>
+
+      <Section title="Questions">
+        <QuestionList items={questions} />
+        <ResponsibilityNote kind="all" />
+        <SourcesLine
+          read={ALL_SOURCES_READ}
+          sources={[
+            SOURCES.safeguardsRule,
+            SOURCES.safeguardsWho,
+            SOURCES.hipaaWho,
+            SOURCES.hipaaRisk,
+            SOURCES.hipaaWritten,
+          ]}
+        />
+      </Section>
+
+      <Contact />
+    </CompliancePage>
   );
 }

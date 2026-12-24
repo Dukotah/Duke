@@ -18,6 +18,8 @@ import {
   GEO,
   OPENING_HOURS,
 } from "@/config/site";
+import { ONE_TIME_RANGE, dollars } from "@/content/compliance/prices";
+import { services } from "@/content/compliance/services";
 
 // Local aliases keep the builders below terse; identity now flows from the
 // single source of truth in config/site.ts (no more drift between files).
@@ -45,11 +47,11 @@ export function localBusinessSchema(): Json {
     "@id": `${SITE}/#business`,
     name: BUSINESS_NAME,
     description:
-      "IT consulting, web development, and cybersecurity for small businesses — based in Sonoma County, CA, serving clients nationwide.",
+      "Written security plans and setup for small tax, dental, therapy, chiropractic and mortgage offices. A one-person firm based in Santa Rosa, California.",
     url: SITE,
     telephone: PHONE,
     email: EMAIL,
-    priceRange: "$$",
+    priceRange: `${dollars(ONE_TIME_RANGE.low)} to ${dollars(ONE_TIME_RANGE.high)}`,
     // Service-area business — city/region/postal published for local relevance,
     // but no street address (SAB guidance; mail suite is not a storefront). The
     // locality must match the Google Business Profile city.
@@ -75,27 +77,12 @@ export function localBusinessSchema(): Json {
         closes: OPENING_HOURS.closes,
       },
     ],
-    // Nationwide (remote) plus the North Bay cities we also cover on-site — the
-    // city list keeps local-pack relevance while "United States" signals reach.
-    areaServed: [
-      "United States",
-      "Petaluma",
-      "Santa Rosa",
-      "Sebastopol",
-      "Rohnert Park",
-      "Sonoma",
-      "Bodega Bay",
-      "Cotati",
-      "Windsor",
-      "Healdsburg",
-    ],
-    serviceType: [
-      "Web Development",
-      "IT Consulting",
-      "Cybersecurity",
-      "Network Setup",
-      "Process Automation",
-    ],
+    // Visits in Sonoma and Marin, screen share for the rest of the state.
+    areaServed: ["Sonoma County, California", "Marin County, California", "California"],
+    makesOffer: services.map((o) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: o.name, description: o.body },
+    })),
     // The set of profiles that are the SAME entity (LinkedIn, GBP, Crunchbase,
     // Clutch, …). Emitted only when real URLs are configured in config/site.ts —
     // a sameAs to a dead/wrong profile corrupts the entity graph. This is the
@@ -234,13 +221,13 @@ export function organizationSchema(): Json {
     logo: {
       "@type": "ImageObject",
       url: `${SITE}/logos/logo-horizontal.png`,
-      width: 400,
-      height: 60,
+      width: 1080,
+      height: 680,
     },
     telephone: PHONE,
     email: EMAIL,
-    // Based in Santa Rosa, CA (service-area — city/region/postal, no street),
-    // working remotely with clients nationwide, so areaServed is the country.
+    // Based in Santa Rosa, CA (service-area business: city, region and postal
+    // code, no street).
     address: {
       "@type": "PostalAddress",
       addressLocality: ADDRESS_LOCALITY,
@@ -248,10 +235,7 @@ export function organizationSchema(): Json {
       postalCode: POSTAL_CODE,
       addressCountry: ADDRESS_COUNTRY,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "United States",
-    },
+    areaServed: { "@type": "State", name: "California" },
     // Only emit sameAs once real profile URLs are configured in config/site.ts —
     // linking to profiles that 404 or aren't ours corrupts the entity graph.
     ...(SOCIAL_URLS.length ? { sameAs: SOCIAL_URLS } : {}),
@@ -259,7 +243,7 @@ export function organizationSchema(): Json {
       "@type": "ContactPoint",
       telephone: PHONE,
       contactType: "customer service",
-      areaServed: "US",
+      areaServed: "US-CA",
       availableLanguage: "English",
     },
   };

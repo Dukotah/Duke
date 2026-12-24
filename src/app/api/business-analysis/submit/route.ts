@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { rateLimit } from "@/lib/rate-limit";
-import { captureToolLead } from "@/lib/crm/intake";
+import { captureToolLead, toolHandoff } from "@/lib/crm/intake";
+import { handOffLead, handoffEnabled } from "@/lib/handoff";
+import { mayEmailVisitor } from "@/lib/mayEmailVisitor";
 import { buildReportHtml, type BiggestImprovementArgs } from "@/lib/businessAnalysis/report";
 
 // Closes the loop on the free Business Analysis tool: persists the scored lead
@@ -37,6 +39,9 @@ const submitSchema = z.object({
   signals: signalsSchema.optional(),
   honeypot: z.string().max(200).optional(),
 });
+
+// Leaves room for the CRM retries that run after the response.
+export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
   const rl = rateLimit(req, { limit: 10, windowMs: 60_000 });
@@ -81,7 +86,12 @@ export async function POST(req: NextRequest) {
       recommendedService ? `, recommends ${recommendedService}` : ""
     }${phone ? ` · phone ${phone}` : ""}`;
     try {
-      await captureToolLead({ email, name: businessName, website, context });
+      if (handoffEnabled()) {
+        // This route sends Duke no email of its own, so the handoff sends one.
+        handOffLead(toolHandoff({ email, business: businessName, phone, website, context }), { announce: true });
+      } else {
+        await captureToolLead({ email, name: businessName, website, context });
+      }
     } catch (err) {
       console.error("Business Analysis → CRM lead failed (non-fatal):", err);
     }
@@ -97,6 +107,8 @@ export async function POST(req: NextRequest) {
       });
       return NextResponse.json({ ok: true });
     }
+
+    if (!(await mayEmailVisitor(email))) return NextResponse.json({ ok: true });
 
     const html = buildReportHtml({
       businessName,

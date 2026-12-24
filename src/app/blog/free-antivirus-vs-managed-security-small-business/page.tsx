@@ -1,248 +1,109 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import ArticleHeader from "@/components/ArticleHeader";
-import JsonLd, { blogPostingSchema, breadcrumbSchema } from "@/components/JsonLd";
+import { TextLink } from "@/components/compliance";
+import GuidePage, { guideMetadata } from "../_guides/GuidePage";
+import { Cite, List, P, Table } from "../_guides/pieces";
+import { G } from "../_guides/sources";
 
-export const metadata: Metadata = {
-  title: "Free Antivirus vs Managed Security: What Small Businesses Actually Need | Copper Bay Tech",
-  description:
-    "Free antivirus is a real layer of protection — but it&apos;s only one layer. Here&apos;s an honest look at what free AV covers, where the gaps are, and when a small business should consider managed security.",
-  alternates: {
-    canonical: "https://copperbaytech.com/blog/free-antivirus-vs-managed-security-small-business",
-  },
-  openGraph: {
-    title: "Free Antivirus vs Managed Security: What Small Businesses Actually Need | Copper Bay Tech",
-    description:
-      "Free antivirus is a real layer of protection — but it&apos;s only one layer. Here&apos;s an honest look at what free AV covers, where the gaps are, and when a small business should consider managed security.",
-    url: "https://copperbaytech.com/blog/free-antivirus-vs-managed-security-small-business",
-    siteName: "Copper Bay Tech",
-    type: "article",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-  },
-};
+const SLUG = "free-antivirus-vs-managed-security-small-business";
+export const metadata = guideMetadata(SLUG);
 
-const freeAvStrengths = [
-  "Catches known malware, viruses, and many ransomware variants before they execute",
-  "Windows Defender is deeply integrated with the OS and updated automatically via Windows Update",
-  "Zero cost — no licensing, no vendor relationship to manage",
-  "Minimal configuration needed for basic protection on a single device",
-];
-
-const freeAvGaps = [
-  "No centralized visibility — you can't see the security posture of all your devices from one place",
-  "No alerting — if Defender quarantines something on an employee's laptop, you probably won't hear about it",
-  "Email and phishing are the #1 attack vector, and AV alone doesn't stop a convincing phishing link",
-  "No enforcement of MFA, patching schedules, or password policies across the team",
-  "No backup monitoring — AV won't tell you your backup hasn't run in three weeks",
-  "No incident response plan — when something does happen, there's no playbook",
-];
-
-const managedSecurityIncludes = [
-  "Endpoint detection across every device — alerts go to a human, not a quarantine folder",
-  "Email filtering and anti-phishing that catches what AV can't",
-  "Patch management — OS and third-party software updates pushed and verified",
-  "MFA enforcement and policy management",
-  "Monitored, tested backups with defined recovery time objectives",
-  "A documented incident response plan for when something does go wrong",
-];
-
-const stayDiyIf = [
-  "You're a solo operator with one or two devices and no sensitive client data",
-  "You already use MFA everywhere, keep systems patched, and verify your backups monthly",
-  "Your business wouldn't be materially harmed by a week of downtime",
-  "You understand the gaps and have consciously accepted the risk",
-];
-
-const considerManagedIf = [
-  "You have employees — each device and account is a new attack surface",
-  "You store client data, payment info, or anything regulated (HIPAA, PCI, etc.)",
-  "A ransomware event or data breach would cost you more than a few hundred dollars a month to absorb",
-  "You don't have time to stay on top of patches, backups, and security hygiene yourself",
-  "You've never tested whether your backups actually restore",
-];
-
-export default function Article() {
+export default function Guide() {
   return (
-    <>
-      <JsonLd schema={blogPostingSchema({ title: "Free Antivirus vs Managed Security: What Small Businesses Actually Need", description: "Free antivirus is a real layer of protection — but it's only one layer. Here's an honest look at what free AV covers, where the gaps are, and when a small business should consider managed security.", url: "https://copperbaytech.com/blog/free-antivirus-vs-managed-security-small-business", datePublished: "2026-06-04" })} />
-      <JsonLd schema={breadcrumbSchema([{ name: "Home", url: "https://copperbaytech.com" }, { name: "Blog", url: "https://copperbaytech.com/blog" }, { name: "Free Antivirus vs Managed Security" }])} />
-      <Nav />
-      <main>
-        <ArticleHeader tag="Cybersecurity" title="Free Antivirus vs Managed Security: What Small Businesses Actually Need" date="June 4, 2026" readTime="6 min read" />
-
-        <section className="py-12 bg-ink-0">
-          <div className="max-w-2xl mx-auto px-6" style={{ fontFamily: "var(--font-body)" }}>
-            <p className="text-lg text-zinc-400 mb-6 leading-relaxed">
-              We hear this question a lot from Sonoma County small businesses: &ldquo;Is Windows Defender good enough, or do we need something more?&rdquo; The honest answer is: free antivirus is genuinely useful — it&apos;s not security theater. But it&apos;s one layer of a multi-layer problem, and it leaves real gaps that are worth understanding before you decide you&apos;re covered.
-            </p>
-            <p className="text-zinc-400 mb-10 leading-relaxed">
-              This post breaks down what free AV actually does, what it doesn&apos;t do, and how to think about the jump to managed security without the fear-mongering.
-            </p>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              What free antivirus actually does well
-            </h2>
-            <p className="text-zinc-400 mb-4 leading-relaxed">
-              Windows Defender — built into every modern Windows machine — is a legitimate security tool. Microsoft invests heavily in it, updates its definitions continuously, and it performs well in independent lab tests. If you&apos;re using it and keeping Windows updated, you&apos;re doing something right.
-            </p>
-
-            <h3 className="font-bold text-white mb-3" style={{ fontFamily: "var(--font-heading)" }}>What free AV covers:</h3>
-            <ul className="space-y-2 mb-6">
-              {freeAvStrengths.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-zinc-400">
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-copper flex-shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <p className="text-zinc-400 mb-10 leading-relaxed">
-              For a solo operator using a single personal laptop for low-stakes work, this is a reasonable starting point. The problem is that most small businesses are not that scenario.
-            </p>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              The gaps that actually cause breaches
-            </h2>
-            <p className="text-zinc-400 mb-4 leading-relaxed">
-              Antivirus catches malware that tries to run on a device. It does not — and cannot — cover the full surface area of a small-business security posture. The gaps below are where real incidents happen:
-            </p>
-
-            <h3 className="font-bold text-white mb-3" style={{ fontFamily: "var(--font-heading)" }}>What free AV doesn&apos;t cover:</h3>
-            <ul className="space-y-2 mb-10">
-              {freeAvGaps.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-zinc-400">
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-ink-2/30 flex-shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <p className="text-zinc-400 mb-10 leading-relaxed">
-              Email phishing is worth calling out specifically. The majority of business compromises start with a convincing email — a fake invoice, a password-reset request, a spoofed message from a vendor. Antivirus running on the endpoint doesn&apos;t intercept a link you click in your browser. Email filtering and user awareness do.
-            </p>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              What a real small-business security posture looks like
-            </h2>
-            <p className="text-zinc-400 mb-4 leading-relaxed">
-              Security is layers — no single tool handles everything, and the goal is to make an attacker&apos;s job hard enough that they move on to an easier target. For a small business, a reasonable baseline looks like this:
-            </p>
-
-            <ul className="space-y-3 mb-6">
-              <li className="flex items-start gap-3 text-sm text-zinc-400">
-                <span className="mt-1.5 w-2 h-2 rounded-full bg-copper flex-shrink-0" />
-                <span><span className="font-semibold text-white">MFA on everything:</span> Email, cloud apps, remote access. This one step blocks the large majority of credential-based attacks.</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-zinc-400">
-                <span className="mt-1.5 w-2 h-2 rounded-full bg-copper flex-shrink-0" />
-                <span><span className="font-semibold text-white">Email filtering:</span> A layer between the internet and your inbox that catches phishing, spoofed senders, and malicious attachments before they reach staff.</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-zinc-400">
-                <span className="mt-1.5 w-2 h-2 rounded-full bg-copper flex-shrink-0" />
-                <span><span className="font-semibold text-white">Patching:</span> OS updates and third-party app updates applied promptly. Most exploits target known vulnerabilities with available patches.</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-zinc-400">
-                <span className="mt-1.5 w-2 h-2 rounded-full bg-copper flex-shrink-0" />
-                <span><span className="font-semibold text-white">Tested backups:</span> Not just backups — backups you have actually restored from. An untested backup is a guess.</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-zinc-400">
-                <span className="mt-1.5 w-2 h-2 rounded-full bg-copper flex-shrink-0" />
-                <span><span className="font-semibold text-white">Endpoint protection:</span> Defender or a managed endpoint tool — centralized so you can see what&apos;s happening across every device.</span>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-zinc-400">
-                <span className="mt-1.5 w-2 h-2 rounded-full bg-copper flex-shrink-0" />
-                <span><span className="font-semibold text-white">A recovery plan:</span> A documented answer to &ldquo;what do we do if ransomware hits on a Tuesday morning?&rdquo; — before you need it.</span>
-              </li>
-            </ul>
-
-            <p className="text-zinc-400 mb-10 leading-relaxed">
-              You don&apos;t need enterprise tools to hit this baseline. You do need intentionality — and for most businesses with employees and client data, &ldquo;I have Defender installed&rdquo; doesn&apos;t get you there on its own.
-            </p>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-6" style={{ fontFamily: "var(--font-heading)" }}>
-              DIY security or managed security?
-            </h2>
-
-            <div className="grid sm:grid-cols-2 gap-4 mb-10">
-              <div className="rounded-xl border border-hairline p-5 bg-ink-0">
-                <p className="font-bold text-white mb-3 text-sm" style={{ fontFamily: "var(--font-heading)" }}>Stay DIY if:</p>
-                <ul className="space-y-2">
-                  {stayDiyIf.map((item) => (
-                    <li key={item} className="text-xs text-zinc-400 flex items-start gap-2">
-                      <span className="mt-1 w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-xl border border-hairline p-5 bg-ink-0">
-                <p className="font-bold text-white mb-3 text-sm" style={{ fontFamily: "var(--font-heading)" }}>Consider managed security if:</p>
-                <ul className="space-y-2">
-                  {considerManagedIf.map((item) => (
-                    <li key={item} className="text-xs text-zinc-400 flex items-start gap-2">
-                      <span className="mt-1 w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              What managed security actually covers
-            </h2>
-            <p className="text-zinc-400 mb-4 leading-relaxed">
-              Managed security isn&apos;t one product — it&apos;s a service that wraps together the layers a small business needs but typically can&apos;t staff internally. A reasonable managed security engagement for a small team should include:
-            </p>
-
-            <ul className="space-y-2 mb-10">
-              {managedSecurityIncludes.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-zinc-400">
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-copper flex-shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              Start with an audit, not a sales pitch
-            </h2>
-            <p className="text-zinc-400 mb-4 leading-relaxed">
-              Before committing to any managed security service, it&apos;s worth understanding your actual exposure. A flat-fee security audit — not a vendor demo — maps out where you&apos;re covered, where you&apos;re not, and what&apos;s worth fixing first given your budget and risk profile. We offer those audits for Sonoma County businesses at <Link href="/pricing" className="text-copper-bright hover:underline">$750–$1,200</Link>, and the output is a plain-English report you own, not a locked-in service contract.
-            </p>
-            <p className="text-zinc-400 mb-8 leading-relaxed">
-              If you want to know more about what we cover under <Link href="/it-support-sonoma-county" className="text-copper-bright hover:underline">IT support and managed services</Link>, that page walks through what&apos;s included for Sonoma County teams. The security audit is a good starting point if you&apos;re not sure where you stand.
-            </p>
-
-            <div className="mt-10 p-6 rounded-2xl bg-ink-2 text-white">
-              <p className="text-sm font-semibold mb-2 text-copper-bright" style={{ fontFamily: "var(--font-heading)" }}>Not sure where your gaps are?</p>
-              <p className="text-sm text-white/70 mb-4">
-                A flat-fee security audit gives you a clear picture of your actual exposure — no scare tactics, no upsells. We&apos;ll tell you what&apos;s covered, what isn&apos;t, and what to fix first.
-              </p>
-              <Link
-                href="/get-started"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold text-white bg-copper hover:bg-copper-bright transition-colors"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                Book a security audit <ArrowRight size={14} />
-              </Link>
-            </div>
-
-            <div className="mt-10 pt-8 border-t border-hairline flex flex-col sm:flex-row gap-4 items-center justify-between">
-              <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-zinc-300/50 hover:text-white transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
-                <ArrowLeft size={14} /> Back to Resources
-              </Link>
-              <Link href="/get-started" className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-semibold text-white bg-copper hover:bg-copper-bright transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
-                Free Security Consultation <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <GuidePage
+      slug={SLUG}
+      lead="The antivirus that comes with Windows is a real one, and for one or two well-kept computers it may be all the antivirus you need. What it can't do is look after your passwords, backups or old accounts. Paying for more antivirus won't fix those either."
+      sources={[G.irs4557, G.ftcParts, G.hipaaRisk, G.microsoftPlans]}
+      related={["small-business-cybersecurity-threats-sonoma-county", "what-is-managed-it-support", "how-to-back-up-your-small-business-data"]}
+      sections={[
+        {
+          title: "What the built-in kind does well",
+          body: (
+            <>
+              <P>
+                Windows comes with Microsoft Defender, and Macs have their own protection. The IRS guide for tax offices points out
+                that both systems come with security software, a firewall and encryption. <Cite s={G.irs4557} />
+              </P>
+              <List
+                items={[
+                  "It catches harmful programs it recognizes, and some it doesn't.",
+                  "It updates itself along with the computer.",
+                  "It costs nothing, and there's nothing extra to install.",
+                ]}
+              />
+              <P>
+                Check that it&apos;s on. In Windows, open Windows Security. If someone installed another antivirus and the subscription
+                ran out, you may have less protection than you started with.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "What it won't do",
+          body: (
+            <List
+              items={[
+                "Stop someone who has your password from signing in to your email",
+                "Tell you that a computer across the room found something",
+                "Notice that your backup stopped in October",
+                "Close the account of someone who left",
+                "Keep every program on the computer up to date",
+              ]}
+            />
+          ),
+        },
+        {
+          title: "What paid security adds",
+          body: (
+            <>
+              <P>
+                Paid business products mostly add a single place to see every computer, and alerts that reach a person. Some
+                companies also have staff who watch those alerts for you. Ask which one you&apos;re buying.
+              </P>
+              <Table
+                caption="Which kind of protection fits"
+                head={["Your office", "What we'd look at first"]}
+                body={[
+                  ["One or two computers, one person", "The built-in antivirus, automatic updates, encryption and a tested backup"],
+                  ["Several people, no IT help", "The same, plus a business version that shows every computer in one list"],
+                  [
+                    "5,000 or more consumers on file, for a tax or mortgage office",
+                    <>
+                      The FTC rule asks for continuous monitoring, or yearly and six-month testing.{" "}
+                      <Cite s={G.ftcParts}>314.4(d)(2)</Cite>
+                    </>,
+                  ],
+                  ["Someone has to respond at night and on weekends", "A company that watches around the clock. We don't offer that"],
+                ]}
+              />
+              <P>
+                You may already be paying for it. Microsoft 365 Business Premium includes a business version of Defender.{" "}
+                <Cite s={G.microsoftPlans} />
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "Do the rules name a product?",
+          body: (
+            <P>
+              No. HIPAA talks about guarding against harmful software, and marks it addressable. <Cite s={G.hipaaRisk}>164.308(a)(5)</Cite>{" "}
+              The FTC rule talks about watching for misuse and testing that your protections work. <Cite s={G.ftcParts}>314.4(c)(8) and (d)</Cite>{" "}
+              If a seller tells you a rule calls for their brand, ask them to show you where.
+            </P>
+          ),
+        },
+        {
+          title: "Before you spend money",
+          body: (
+            <>
+              <P>
+                <TextLink href="/blog/why-your-business-needs-mfa">Add a second step to your logins</TextLink>, test your backup and
+                turn on automatic updates. Those mostly cost time. Then decide whether you still need more.
+              </P>
+              <P>Never buy antivirus from a pop-up, and don&apos;t call a number that one shows you.</P>
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }

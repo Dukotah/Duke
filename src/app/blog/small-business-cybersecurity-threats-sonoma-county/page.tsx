@@ -1,228 +1,137 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import JsonLd, { blogPostingSchema, faqSchema, breadcrumbSchema } from "@/components/JsonLd";
-import { ArrowRight } from "lucide-react";
-import ArticleHeader from "@/components/ArticleHeader";
+import { TextLink } from "@/components/compliance";
+import GuidePage, { guideMetadata } from "../_guides/GuidePage";
+import { Cite, H, List, Numbered, P, Src } from "../_guides/pieces";
+import { G } from "../_guides/sources";
 
-const blogSchema = blogPostingSchema({
-  title: "The 5 Cybersecurity Threats Most Likely to Hit a Sonoma County Small Business in 2026",
-  description:
-    "The five cyber threats most likely to hit a Sonoma County small business this year — phishing, ransomware, weak passwords, unpatched software, and lost devices — plus what actually stops them.",
-  url: "https://copperbaytech.com/blog/small-business-cybersecurity-threats-sonoma-county",
-  datePublished: "2026-06-01",
-});
+const SLUG = "small-business-cybersecurity-threats-sonoma-county";
+export const metadata = guideMetadata(SLUG);
 
-export const metadata: Metadata = {
-  title: "Small Business Cybersecurity Threats in Sonoma County (2026) | Copper Bay Tech",
-  description:
-    "The five cyber threats most likely to hit a Sonoma County small business this year — phishing, ransomware, weak passwords, unpatched software, and lost devices — plus what actually stops them.",
-  keywords:
-    "small business cybersecurity Sonoma County, ransomware protection Santa Rosa, phishing prevention Petaluma, IT security small business",
-  alternates: {
-    canonical:
-      "https://copperbaytech.com/blog/small-business-cybersecurity-threats-sonoma-county",
-  },
-  openGraph: {
-    title: "Small Business Cybersecurity Threats in Sonoma County (2026) | Copper Bay Tech",
-    description:
-      "The five cyber threats most likely to hit a Sonoma County small business this year — phishing, ransomware, weak passwords, unpatched software, and lost devices — plus what actually stops them.",
-    url: "https://copperbaytech.com/blog/small-business-cybersecurity-threats-sonoma-county",
-    siteName: "Copper Bay Tech",
-    type: "article",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-  },
-};
-
-export default function Article() {
+export default function Guide() {
   return (
-    <>
-      <JsonLd schema={blogSchema} />
-      <JsonLd schema={breadcrumbSchema([{ name: "Home", url: "https://copperbaytech.com" }, { name: "Blog", url: "https://copperbaytech.com/blog" }, { name: "Cybersecurity Threats Sonoma County" }])} />
-      <JsonLd schema={faqSchema([
-        { q: "What are the most common cybersecurity threats for small businesses?", a: "Phishing emails, ransomware, weak or reused passwords, unpatched software, and lost or stolen devices account for the vast majority of small business breaches. All five are preventable with the right controls." },
-        { q: "Do small businesses really get hacked?", a: "Yes. Many attacks are automated and look for weak passwords and outdated software, whatever the size of the business. Small businesses often have fewer defenses than large companies." },
-        { q: "How can a small business protect itself from ransomware?", a: "The core protections are: reliable off-site backups, patched software, MFA on all accounts, and employee training. Ransomware typically gets in through phishing emails or exploiting unpatched vulnerabilities." },
-        { q: "How much does a cybersecurity audit cost for a small business?", a: "A cybersecurity audit for a small business typically costs $500–$2,500 depending on scope. Copper Bay Tech provides written audit reports with prioritized findings for Sonoma County businesses." },
-      ])} />
-      <Nav />
-      <main>
-        <ArticleHeader tag="Cybersecurity" title="The 5 Cybersecurity Threats Most Likely to Hit a Sonoma County Small Business in 2026" date="June 1, 2026" readTime="6 min read" />
-
-        <section className="py-12 bg-ink-0">
-          <div className="max-w-2xl mx-auto px-6">
-            <div style={{ fontFamily: "var(--font-body)" }}>
-              <p className="text-lg text-zinc-400 leading-relaxed mb-8">
-                Attackers don&apos;t skip small businesses because they&apos;re small — they target them because they&apos;re easier. A five-person office in Petaluma or Santa Rosa rarely has a dedicated security team, so the basics get missed. The good news: nearly every attack we see locally exploits one of the same five gaps, and all five are fixable without an enterprise budget.
-              </p>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                1. Phishing emails (still the #1 way in)
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-4">
-                The vast majority of breaches start with someone clicking a link or entering a password into a fake login page. Modern phishing is convincing — it copies real invoices, mimics your bank, or impersonates the owner asking an employee to buy gift cards. What stops it:
-              </p>
-              <ul className="space-y-2 mb-8">
-                {[
-                  "Multi-factor authentication (MFA) on email and every critical account — a stolen password becomes useless",
-                  "A 10-minute habit of checking the actual sender address, not the display name",
-                  "Email filtering that catches spoofed domains before they reach the inbox",
-                  "A clear internal rule: nobody moves money or shares credentials based on an email alone",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0 mt-1.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                2. Ransomware and no working backup
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-8">
-                Ransomware encrypts your files and demands payment to unlock them. For a small business, the real damage isn&apos;t always the ransom — it&apos;s the days of downtime and the customer data you can&apos;t recover. The single most important defense is a backup that is automatic, off-site, and tested. A backup you&apos;ve never restored from is a guess, not a safety net. If you handle patient records, this overlaps directly with the technical safeguards in our{" "}
-                <Link href="/blog/hipaa-security-checklist-sonoma-county-healthcare" className="font-semibold text-copper-bright hover:underline">
-                  HIPAA security checklist
-                </Link>
-                .
-              </p>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                3. Weak and reused passwords
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-4">
-                When one password protects five accounts, one leak compromises all five. Attackers buy lists of leaked credentials and try them everywhere automatically. The fix is unglamorous but effective:
-              </p>
-              <ul className="space-y-2 mb-8">
-                {[
-                  "A password manager so every account gets a unique, long password nobody has to memorize",
-                  "MFA everywhere it's offered — especially banking, email, and payroll",
-                  "Immediate offboarding when someone leaves: disable accounts the same day",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0 mt-1.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                4. Unpatched software and forgotten devices
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-8">
-                Most successful attacks use vulnerabilities that already had a fix available — the business just never installed it. That old router, the laptop running an operating system that stopped getting updates, the plugin nobody&apos;s touched in two years: each is an open door. Keeping patches current across every device is exactly the kind of routine that{" "}
-                <Link href="/blog/managed-it-support-vs-break-fix-sonoma-county" className="font-semibold text-copper-bright hover:underline">
-                  managed IT support
-                </Link>{" "}
-                handles on a schedule, so it doesn&apos;t depend on anyone remembering.
-              </p>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                5. Lost or stolen laptops and phones
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-4">
-                A device left in a car or forgotten at a café is a data breach waiting to happen — unless it&apos;s protected. Three settings turn a lost laptop from a disaster into a minor inconvenience:
-              </p>
-              <ul className="space-y-2 mb-8">
-                {[
-                  "Full-disk encryption (FileVault on Mac, BitLocker on Windows) so the data is unreadable without the password",
-                  "A screen lock with a strong PIN or password on every device",
-                  "Remote wipe enabled, so you can erase a missing device from anywhere",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0 mt-1.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                Where to start if this feels overwhelming
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-4">
-                You don&apos;t have to fix everything at once. In order of impact for most Sonoma County businesses:
-              </p>
-              <ul className="space-y-2 mb-8">
-                {[
-                  "Turn on MFA for email and banking today — it's free and blocks most account takeovers",
-                  "Confirm you have a backup, then actually test restoring a file from it",
-                  "Roll out a password manager to the whole team",
-                  "Patch or replace anything running outdated, unsupported software",
-                  "Encrypt every laptop and phone that touches business data",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-ink-2 flex-shrink-0 mt-1.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <p className="text-zinc-400 leading-relaxed mb-8">
-                We help small businesses across the county close these gaps — whether that&apos;s{" "}
-                <Link href="/cybersecurity-small-business" className="font-semibold text-copper-bright hover:underline">
-                  cybersecurity for small business
-                </Link>
-                , ongoing{" "}
-                <Link href="/it-support-santa-rosa" className="font-semibold text-copper-bright hover:underline">
-                  IT support in Santa Rosa
-                </Link>{" "}
-                and{" "}
-                <Link href="/it-support-petaluma" className="font-semibold text-copper-bright hover:underline">
-                  Petaluma
-                </Link>
-                , or just a second opinion on where you stand.
-              </p>
-
-              <div className="bg-ink-2 rounded-xl p-6 text-center">
-                <p className="text-white font-bold text-lg mb-2" style={{ fontFamily: "var(--font-heading)" }}>Want to know which gaps you actually have?</p>
-                <p className="text-white/60 text-sm mb-5" style={{ fontFamily: "var(--font-body)" }}>Free 30-minute security review — no jargon, no sales pressure. We&apos;ll tell you the three things to fix first.</p>
-                <Link href="/cybersecurity-small-business" className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-semibold text-white bg-copper hover:bg-copper-bright transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
-                  Get a Security Review <ArrowRight size={14} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-16 bg-ink-0">
-          <div className="max-w-2xl mx-auto px-6">
-            <h2 className="text-2xl font-bold text-white mb-8" style={{ fontFamily: "var(--font-heading)" }}>
-              Frequently Asked Questions
-            </h2>
-            <div className="space-y-4">
-              {[
-                { q: "What are the most common cybersecurity threats for small businesses?", a: "Phishing emails, ransomware, weak or reused passwords, unpatched software, and lost or stolen devices account for the vast majority of small business breaches. All five are preventable with the right controls." },
-                { q: "Do small businesses really get hacked?", a: "Yes. Many attacks are automated and look for weak passwords and outdated software, whatever the size of the business. Small businesses often have fewer defenses than large companies." },
-                { q: "How can a small business protect itself from ransomware?", a: "The core protections are: reliable off-site backups, patched software, MFA on all accounts, and employee training. Ransomware typically gets in through phishing emails or exploiting unpatched vulnerabilities." },
-                { q: "How much does a cybersecurity audit cost for a small business?", a: "A cybersecurity audit for a small business typically costs $500–$2,500 depending on scope. Copper Bay Tech provides written audit reports with prioritized findings for Sonoma County businesses." },
-              ].map((item) => (
-                <div key={item.q} className="border border-hairline rounded-xl p-6 bg-ink-0">
-                  <p className="text-base font-bold text-white mb-2" style={{ fontFamily: "var(--font-heading)" }}>
-                    <span className="text-copper-bright mr-2">Q.</span>{item.q}
-                  </p>
-                  <p className="text-sm text-zinc-400 leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>{item.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-16 bg-ink-2">
-          <div className="max-w-2xl mx-auto px-6 text-center">
-            <h2 className="text-2xl font-bold text-white mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              Want to know where your business is exposed?
-            </h2>
-            <p className="text-white/60 mb-8 max-w-lg mx-auto" style={{ fontFamily: "var(--font-body)" }}>
-              A cybersecurity audit finds the gaps before an attacker does. Most Sonoma County businesses are surprised by what we find.
-            </p>
-            <Link href="/cybersecurity-small-business" className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-semibold text-white bg-copper hover:bg-copper-bright transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
-              Get a Security Audit <ArrowRight size={14} />
-            </Link>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <GuidePage
+      slug={SLUG}
+      lead="A lot of attacks are automatic. They try every address they can find, and they don't check how big the office is. These are five ordinary weak spots, and each has a fix you can start this week."
+      sources={[G.irs4557, G.irsBreach, G.nistPasswords, G.windows10]}
+      related={["why-your-business-needs-mfa", "free-antivirus-vs-managed-security-small-business", "ransomware-protection-small-business"]}
+      sections={[
+        {
+          title: "1. Fake emails, texts and calls",
+          body: (
+            <>
+              <P>
+                The message looks like it&apos;s from someone you deal with. The IRS warns tax offices about ones that pose as a tax
+                software company, a storage service, the IRS or a new client. <Cite s={G.irs4557} />{" "}In a health office it might be
+                an insurer, a lab or a supplier.
+              </P>
+              <H>What to do</H>
+              <List
+                items={[
+                  "If a message wants a login, a payment or a file, check it another way. Call a number you already have.",
+                  "Never change where money is sent because of an email alone.",
+                  "Be careful with attachments from new clients. The IRS suggests contacting them first, by phone for example.",
+                  "Tell everyone in the office when one comes in. If you got it, others probably did.",
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          title: "2. One password used in many places",
+          body: (
+            <>
+              <P>
+                When a shopping site leaks its passwords, people try the same ones on email and bank logins. If yours match, that&apos;s
+                all it takes.
+              </P>
+              <H>What to do</H>
+              <List
+                items={[
+                  "Use a password manager, so every account has its own.",
+                  "Make the passwords you do have to remember long. A few unrelated words is easier than symbols. Current federal guidelines favor length over special characters.",
+                  <>
+                    <TextLink href="/blog/why-your-business-needs-mfa">Add a second step</TextLink>, starting with email.
+                  </>,
+                ]}
+              />
+              <P>
+                The guidelines are <Src s={G.nistPasswords} />.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "3. Computers that stopped getting updates",
+          body: (
+            <>
+              <P>
+                Updates fix holes that people already know how to use. Windows 10 is the one to look for. Microsoft ended support
+                on October 14, 2025, and it no longer gets security fixes unless it&apos;s signed up for Microsoft&apos;s extended updates.{" "}
+                <Cite s={G.windows10} />
+              </P>
+              <H>What to do</H>
+              <List
+                items={[
+                  "Walk around and write down what each computer runs. Don't forget the one attached to the scanner or x-ray.",
+                  "Turn on automatic updates for the system and the browser, and restart when they ask.",
+                  "Update the router, or replace it if the maker has stopped supporting it.",
+                  "Give visitors their own guest Wi-Fi, so their phones and laptops aren't on the office network.",
+                  "If an old machine has to stay for one program, keep it off the internet.",
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          title: "4. Lost laptops and phones",
+          body: (
+            <>
+              <P>A laptop left in a car is a small problem if nobody can read it, and a big one if they can.</P>
+              <H>What to do</H>
+              <List
+                items={[
+                  "Turn on BitLocker on Windows or FileVault on a Mac. Save the recovery key somewhere else.",
+                  "Set a lock screen that comes on by itself.",
+                  "Set up tracking and remote lock now, because you can't do it after it's gone.",
+                  <>
+                    Read <TextLink href="/blog/first-day-lost-laptop-suspicious-login">what to do on the first day</TextLink>.
+                  </>,
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          title: "5. Accounts nobody closed",
+          body: (
+            <>
+              <P>
+                Last year&apos;s helper, the old IT company, the bookkeeper who moved on. Each open login is a way in that nobody is
+                watching.
+              </P>
+              <H>What to do</H>
+              <List
+                items={[
+                  "Open the user list in email, your main software and cloud storage. Shut off anyone who has left.",
+                  "Change any password they shared with others, including the Wi-Fi.",
+                  "Put the next look on the calendar. We suggest every three months.",
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          title: "If you can only do three things",
+          body: (
+            <Numbered
+              items={[
+                { title: "Add a second step to email", body: <p>Everyone in the office, not only the owner.</p> },
+                { title: "Restore one file from your backup", body: <p>If you can&apos;t, fix that next.</p> },
+                { title: "Shut off old accounts", body: <p>It costs nothing.</p> },
+              ]}
+            />
+          ),
+        },
+      ]}
+    />
   );
 }

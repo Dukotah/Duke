@@ -1,19 +1,40 @@
-import type { Metadata } from "next";
+import { breadcrumbSchema } from "@/components/JsonLd";
+import { CompliancePage, PageHeader, Section, Steps, TextLink } from "@/components/compliance";
+import { HOURS, PHONE, PHONE_HREF, REPLY_TIME } from "@/content/compliance/contact";
+import { pageMetadata } from "@/content/compliance/pageMetadata";
+import { SITE_URL } from "@/config/site";
 import ScheduleClient from "./ScheduleClient";
 
-export const metadata: Metadata = {
-  title: "Book a Free Consultation | Copper Bay Tech",
-  description: "Schedule a free 30-minute consultation with Copper Bay Tech. Choose your service, pick a time, and get a clear plan — no pressure.",
-  alternates: { canonical: "https://copperbaytech.com/schedule" },
-  openGraph: {
-    title: "Book a Free Consultation | Copper Bay Tech",
-    description: "Schedule a free 30-minute consultation. Pick your service and time — no pressure.",
-    url: "https://copperbaytech.com/schedule",
-    siteName: "Copper Bay Tech",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-  },
-};
+export const metadata = pageMetadata({
+  path: "/schedule",
+  title: "Book a Call | Copper Bay Tech",
+  description: "Ask for a free call about your office's security plan. Pick a day and time, or leave it open, and Duke confirms by email.",
+});
+
+const next = [
+  { title: "Duke confirms a time", body: `He writes back ${REPLY_TIME}. If your time is taken, he'll suggest another.` },
+  { title: "You talk", body: "He asks what kind of office you have and what's already in place. You can go through the free check on the call if you like." },
+  { title: "You decide", body: "If you want help, you get a price in writing before any work starts. If you don't, that's the end of it." },
+];
 
 export default function SchedulePage() {
-  return <ScheduleClient />;
+  return (
+    <CompliancePage schema={[breadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Book a call" }])]}>
+      <PageHeader
+        title="Book a call"
+        lead={
+          <>
+            The call is free, and you&apos;ll talk to Duke, who also does the work. If you&apos;d rather not fill in a form, call{" "}
+            <TextLink href={PHONE_HREF} className="whitespace-nowrap">{PHONE}</TextLink>, {HOURS}.
+          </>
+        }
+      />
+      <Section title="Ask for a time">
+        <ScheduleClient />
+      </Section>
+      <Section tint title="What happens next">
+        <Steps items={next} />
+      </Section>
+    </CompliancePage>
+  );
 }

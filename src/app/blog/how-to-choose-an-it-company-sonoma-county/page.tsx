@@ -1,162 +1,114 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import JsonLd, { blogPostingSchema, faqSchema, breadcrumbSchema } from "@/components/JsonLd";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import ArticleHeader from "@/components/ArticleHeader";
+import { TextLink } from "@/components/compliance";
+import GuidePage, { guideMetadata } from "../_guides/GuidePage";
+import { Cite, List, Named, P, Table } from "../_guides/pieces";
+import { G } from "../_guides/sources";
 
-const blogSchema = blogPostingSchema({
-  title: "How to Choose an IT Company in Sonoma County (Without Getting Burned)",
-  description:
-    "Most small businesses hire their first IT vendor after something breaks. Here's what to look for — and what to avoid — before you're in crisis mode.",
-  url: "https://copperbaytech.com/blog/how-to-choose-an-it-company-sonoma-county",
-  datePublished: "2026-04-01",
-});
+const SLUG = "how-to-choose-an-it-company-sonoma-county";
+export const metadata = guideMetadata(SLUG);
 
-export const metadata: Metadata = {
-  title: "How to Choose an IT Company in Sonoma County | Copper Bay Tech",
-  description:
-    "Most small businesses hire their first IT vendor after something breaks. Here's what to look for — and what to avoid — before you're in crisis mode.",
-  alternates: { canonical: "https://copperbaytech.com/blog/how-to-choose-an-it-company-sonoma-county" },
-  openGraph: {
-    title: "How to Choose an IT Company in Sonoma County",
-    description:
-      "Most small businesses hire their first IT vendor after something breaks. Here's what to look for — and what to avoid — before you're in crisis mode.",
-    url: "https://copperbaytech.com/blog/how-to-choose-an-it-company-sonoma-county",
-    siteName: "Copper Bay Tech",
-    type: "article",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-  },
-};
-
-export default function Article() {
+export default function Guide() {
   return (
-    <>
-      <JsonLd schema={blogSchema} />
-      <JsonLd schema={breadcrumbSchema([{ name: "Home", url: "https://copperbaytech.com" }, { name: "Blog", url: "https://copperbaytech.com/blog" }, { name: "Choose IT Company Sonoma County" }])} />
-      <JsonLd schema={faqSchema([
-        { q: "How do I choose an IT company for my small business?", a: "Look for local presence, transparent flat-fee pricing, no long-term contracts, and a track record with businesses your size. Avoid companies that lock you into multi-year agreements or charge hourly for basic issues." },
-        { q: "What questions should I ask an IT company before hiring them?", a: "Ask about response time guarantees, how they bill (hourly vs. flat), whether they have experience in your industry, what their onboarding process looks like, and for references from similar businesses." },
-        { q: "Should I hire a local IT company or a national MSP?", a: "Local IT companies offer on-site support and understand the regional business environment. National MSPs may have more resources but often lack the personal attention small businesses need. For Sonoma County businesses, a local provider is usually the better fit." },
-        { q: "What is a fair price for IT support for a small business?", a: "Fair pricing for small business IT support is typically $75–$150 per user per month for managed services, or $100–$175/hour for break-fix. Beware of companies charging more without clear deliverables." },
-      ])} />
-      <Nav />
-      <main>
-        <ArticleHeader tag="IT Support" title="How to Choose an IT Company in Sonoma County (Without Getting Burned)" date="May 1, 2026" readTime="5 min read" />
-
-        <section className="py-12 bg-ink-0">
-          <div className="max-w-2xl mx-auto px-6">
-            <div
-              className="prose prose-zinc max-w-none text-zinc-300 leading-relaxed"
-              style={{ fontFamily: "var(--font-body)" }}
-            >
-              <p className="text-lg text-zinc-400 mb-8 leading-relaxed">
-                Most small businesses hire their first IT vendor after something breaks. A server goes down, ransomware hits a neighboring business and panic sets in, or a key employee quits and nobody knows the WiFi password. That&apos;s a bad time to be evaluating vendors.
-              </p>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                1. They should be able to explain things in plain English
-              </h2>
-              <p className="mb-6">
-                A good IT partner doesn&apos;t hide behind acronyms. If you ask &ldquo;why do I need this?&rdquo; and the answer is a wall of jargon, that&apos;s a red flag. You&apos;re paying for clarity and outcomes, not technical theater. Ask a simple question in your first call and see if you get a simple answer.
-              </p>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                2. Local presence matters — especially for IT support
-              </h2>
-              <p className="mb-6">
-                There&apos;s a real difference between a company that can dispatch someone to your Petaluma office in an hour and a remote helpdesk that submits a ticket on your behalf. For networking issues, hardware problems, and staff training, in-person support changes the equation completely. Ask whether they work locally and whether they&apos;ll show up when it counts.
-              </p>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                3. Watch out for vendors who lock you in
-              </h2>
-              <p className="mb-6">
-                Some IT companies build their business on making you dependent. They&apos;ll hold your passwords, refuse to document your setup, and make switching painful. A trustworthy vendor gives you complete documentation of your infrastructure, stores credentials in a shared tool you control, and doesn&apos;t treat your own systems as leverage.
-              </p>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                4. Ask how they handle billing
-              </h2>
-              <p className="mb-6">
-                Surprise invoices are one of the most common complaints about IT vendors. &ldquo;We worked an extra 3 hours, here&apos;s a bill&rdquo; is not a partnership — it&apos;s a liability. Look for vendors who offer flat-fee projects or clearly defined retainers with agreed scope. You should know what you&apos;re paying before work starts.
-              </p>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                5. A free consultation shouldn&apos;t feel like a sales pitch
-              </h2>
-              <p className="mb-6">
-                The first call should feel like a conversation, not a close. A good IT partner will ask questions, tell you honestly what they see, and give you something useful — even if you don&apos;t hire them. If the first call is all about their service tiers and pricing packages before they&apos;ve even heard your situation, that tells you something.
-              </p>
-
-              <div className="mt-12 p-6 rounded-2xl bg-ink-0 border border-hairline">
-                <p className="text-sm font-semibold text-white mb-2" style={{ fontFamily: "var(--font-heading)" }}>
-                  The bottom line
-                </p>
-                <p className="text-sm text-zinc-400">
-                  Look for someone local, clear, transparent about pricing, and more interested in understanding your situation than closing a deal. Those vendors exist — and they&apos;re worth the effort to find.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-12 pt-8 border-t border-hairline flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-              <Link
-                href="/blog"
-                className="inline-flex items-center gap-2 text-sm text-zinc-300/50 hover:text-white transition-colors"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                <ArrowLeft size={14} /> Back to Resources
-              </Link>
-              <Link
-                href="/#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-semibold text-white bg-copper hover:bg-copper-bright transition-colors"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                Talk to Copper Bay Tech <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-16 bg-ink-0">
-          <div className="max-w-2xl mx-auto px-6">
-            <h2 className="text-2xl font-bold text-white mb-8" style={{ fontFamily: "var(--font-heading)" }}>
-              Frequently Asked Questions
-            </h2>
-            <div className="space-y-4">
-              {[
-                { q: "How do I choose an IT company for my small business?", a: "Look for local presence, transparent flat-fee pricing, no long-term contracts, and a track record with businesses your size. Avoid companies that lock you into multi-year agreements or charge hourly for basic issues." },
-                { q: "What questions should I ask an IT company before hiring them?", a: "Ask about response time guarantees, how they bill (hourly vs. flat), whether they have experience in your industry, what their onboarding process looks like, and for references from similar businesses." },
-                { q: "Should I hire a local IT company or a national MSP?", a: "Local IT companies offer on-site support and understand the regional business environment. National MSPs may have more resources but often lack the personal attention small businesses need. For Sonoma County businesses, a local provider is usually the better fit." },
-                { q: "What is a fair price for IT support for a small business?", a: "Fair pricing for small business IT support is typically $75–$150 per user per month for managed services, or $100–$175/hour for break-fix. Beware of companies charging more without clear deliverables." },
-              ].map((item) => (
-                <div key={item.q} className="border border-hairline rounded-xl p-6 bg-ink-0">
-                  <p className="text-base font-bold text-white mb-2" style={{ fontFamily: "var(--font-heading)" }}>
-                    <span className="text-copper-bright mr-2">Q.</span>{item.q}
-                  </p>
-                  <p className="text-sm text-zinc-400 leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>{item.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-16 bg-ink-2">
-          <div className="max-w-2xl mx-auto px-6 text-center">
-            <h2 className="text-2xl font-bold text-white mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              Looking for a local IT company in Sonoma County?
-            </h2>
-            <p className="text-white/60 mb-8 max-w-lg mx-auto" style={{ fontFamily: "var(--font-body)" }}>
-              No contracts, flat fees, real local support. Let&apos;s talk about what your business actually needs.
-            </p>
-            <Link href="/it-support-sonoma-county" className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-semibold text-white bg-copper hover:bg-copper-bright transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
-              Learn About Our IT Support <ArrowRight size={14} />
-            </Link>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <GuidePage
+      slug={SLUG}
+      lead="You're about to give someone the keys to your office. Ask what they'll do, what it costs, who else can see your files, and how you'd leave. A good company won't mind the questions."
+      sources={[G.ftcParts, G.hipaaRisk, G.hhsVendor]}
+      related={["what-is-managed-it-support", "cloud-vs-local-server-small-business", "why-your-business-needs-mfa"]}
+      next={{ title: "Ask us the same questions" }}
+      sections={[
+        {
+          title: "Ten questions to ask",
+          body: (
+            <Named
+              items={[
+                { name: "What's included, and what costs extra?", body: "Ask for a written list. Look for visits, new computers, after-hours calls and setup fees." },
+                { name: "Who will we talk to?", body: "Find out if it's one person, a team or a call center, and who covers when that person is away." },
+                { name: "How fast do you answer, and how fast do you fix?", body: "Those are different numbers. Ask for both in writing, and for the hours they apply." },
+                { name: "Who can get into our computers?", body: "They should be able to name each person. Each one should have their own login, with a second step." },
+                { name: "Who owns the accounts?", body: "Your web address, email and software should be in your office's name, with a login you hold." },
+                { name: "What do you write down for us?", body: "Ask to see a sample. You want a list of your devices, accounts and settings, and your own copy." },
+                { name: "How do you test our backups?", body: "“They run every night” isn't a test. Ask when they last restored a file for a client." },
+                { name: "What happens if you get hacked?", body: "A company with a way into many offices is worth attacking. Ask how they'd tell you, and how soon." },
+                { name: "Can we talk to an office like ours?", body: "A newer firm may not have one. It should say so." },
+                { name: "How do we leave?", body: "Ask about the notice period, and get a promise in writing that you'll receive every password and record." },
+              ]}
+            />
+          ),
+        },
+        {
+          title: "If you hold tax or patient records",
+          body: (
+            <>
+              <P>Ask these too.</P>
+              <List
+                items={[
+                  <>
+                    Tax and mortgage offices: will the contract say they&apos;ll protect client information? The FTC rule asks you to
+                    choose companies that can, put it in the contract and check on them again. <Cite s={G.ftcParts}>314.4(f)</Cite>
+                  </>,
+                  <>
+                    Health offices covered by HIPAA: will they sign a business associate agreement before they get access? HHS
+                    gives a company that sees patient information while fixing software as an example of who needs one.{" "}
+                    <Cite s={G.hhsVendor} />
+                  </>,
+                  "Have they read our security plan, and will they work the way it says?",
+                ]}
+              />
+              <P>
+                Fixing computers and writing a security plan are different jobs. Ask which of them they do. Either way, the duty
+                stays with your office.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "Local or national?",
+          body: (
+            <>
+              <P>Neither is better for everyone.</P>
+              <Table
+                caption="Local and national IT companies compared"
+                head={["", "A local company", "A national one"]}
+                body={[
+                  ["Coming to the office", "Easier to get someone at the door", "May send a contractor, or no one"],
+                  ["Nights and weekends", "Often limited. Ask", "More likely to have staff on all hours"],
+                  ["Who you talk to", "Usually the same few people", "Whoever takes the ticket"],
+                  ["If someone is out", "A small firm may have no backup", "Someone else picks it up"],
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          title: "Reasons to keep looking",
+          body: (
+            <List
+              items={[
+                "They promise you'll pass any audit, or that you can't be hacked.",
+                "They won't put the price in writing.",
+                "They ask for your password by email or text.",
+                "They hold your accounts in their own name.",
+                "They push you to sign today.",
+              ]}
+            />
+          ),
+        },
+        {
+          title: "How we'd answer",
+          body: (
+            <>
+              <P>
+                Copper Bay Tech is a one-person firm. You&apos;d talk to the same person every time. It also means there&apos;s no team
+                behind them, and nobody is watching your systems overnight. If you need that, a larger company is a better fit.
+              </P>
+              <P>
+                We write security plans and set up what&apos;s in them, and we can work beside an IT company you already like. You type
+                your own passwords. The price is in writing before we start.{" "}
+                <TextLink href="/pricing">Our prices are posted here</TextLink>.
+              </P>
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }

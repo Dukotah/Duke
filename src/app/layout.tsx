@@ -3,7 +3,8 @@ import { DM_Sans, Lora } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import StickyCTA from "@/components/StickyCTA";
 import AttributionTracker from "@/components/AttributionTracker";
-import ThemeToggle from "@/components/ThemeToggle";
+import { ToolThemeToggle } from "@/components/ThemeToggle";
+import { DEFAULT_THEME, THEME_CSS, THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -29,16 +30,17 @@ export const viewport: Viewport = {
     viewportFit: "cover",
 };
 
+const TITLE = "Security Plans for Small Tax and Health Offices | Copper Bay Tech";
+const DESCRIPTION =
+    "We write your office's security plan with you, then set up what's in it. For small tax, dental, therapy, chiropractic and mortgage offices in Sonoma and Marin.";
+
 export const metadata: Metadata = {
     metadataBase: new URL("https://copperbaytech.com"),
     // Per-route titles already include the "| Copper Bay Tech" suffix, so we
     // intentionally avoid a global `title.template` here to prevent a doubled
     // brand suffix. New routes follow the same full-title convention.
-    title: "Sonoma County Web Design, IT & Cybersecurity | Copper Bay Tech",
-    description:
-          "Custom-coded websites for Sonoma County small businesses — designed and built in Santa Rosa, then hosted, secured, and improved for life. Managed IT and cybersecurity folded in.",
-    keywords:
-          "Sonoma County web design, Santa Rosa web designer, small business website design, managed IT support Sonoma County, small business cybersecurity, winery website design",
+    title: TITLE,
+    description: DESCRIPTION,
     applicationName: "Copper Bay Tech",
     authors: [{ name: "Copper Bay Tech" }],
     creator: "Copper Bay Tech",
@@ -56,9 +58,8 @@ export const metadata: Metadata = {
     // page is a duplicate of the home page. Each route sets its own canonical;
     // the home page sets its canonical in app/page.tsx.
     openGraph: {
-          title: "Sonoma County Web Design, IT & Cybersecurity | Copper Bay Tech",
-          description:
-                  "Custom-coded websites for Sonoma County small businesses — built in Santa Rosa, handled for life. Managed IT and cybersecurity folded in.",
+          title: TITLE,
+          description: DESCRIPTION,
           url: "https://copperbaytech.com",
           siteName: "Copper Bay Tech",
           locale: "en_US",
@@ -68,15 +69,14 @@ export const metadata: Metadata = {
                       url: "/og-image.png",
                       width: 1200,
                       height: 630,
-                      alt: "Copper Bay Tech — Custom Websites, IT & Cybersecurity for Small Business",
+                      alt: "Copper Bay Tech. Written security plans for small tax, health and mortgage offices.",
             },
                 ],
     },
     twitter: {
           card: "summary_large_image",
-          title: "Sonoma County Web Design, IT & Cybersecurity | Copper Bay Tech",
-          description:
-                  "Custom-coded websites for Sonoma County small businesses — built in Santa Rosa, handled for life. Managed IT and cybersecurity folded in.",
+          title: TITLE,
+          description: DESCRIPTION,
           images: ["/og-image.png"],
     },
     robots: {
@@ -106,15 +106,12 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-          <html lang="en" className={`${dmSans.variable} ${lora.variable} h-full antialiased`}>
+          // The script below may change data-theme before React starts, on purpose.
+          <html lang="en" data-theme={DEFAULT_THEME} suppressHydrationWarning className={`${dmSans.variable} ${lora.variable} h-full antialiased`}>
                   <head>
-            {/* No-flash theme init: apply the saved dark/bright choice before paint. */}
-            <script
-              dangerouslySetInnerHTML={{
-                __html:
-                  "(function(){try{if(localStorage.getItem('cbt-theme')==='light'){var r=document.documentElement,v={'--bg-0':'#FBF9F6','--bg-1':'#FFFFFF','--bg-2':'#F4F1EA','--bg-3':'#E8E1D6','--text-warm':'#1C1814','--text-2':'rgba(28,24,20,.7)','--text-3':'rgba(28,24,20,.45)','--hairline':'rgba(28,24,20,.12)','--copper':'#B5703C','--copper-bright':'#A85F2A','--copper-dim':'rgba(168,95,42,.32)','--color-white':'#1C1814','--color-zinc-300':'#3F3F46','--color-zinc-400':'#52525B','--color-zinc-500':'#6B6B72','--color-zinc-600':'#3F3F46'};r.setAttribute('data-theme','light');r.style.colorScheme='light';for(var k in v)r.style.setProperty(k,v[k]);}}catch(e){}})();",
-              }}
-            />
+            {/* The two looks, and the visitor's saved choice. See src/lib/theme.ts. */}
+            <style dangerouslySetInnerHTML={{ __html: THEME_CSS }} />
+            <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
                   </head>
                   <body className="min-h-full flex flex-col">
           {/* WCAG 2.4.1 — skip link: first focusable element, hidden until focused */}
@@ -134,8 +131,8 @@ export default function RootLayout({
           <div className="h-16 md:hidden" aria-hidden="true" />
           {/* One-tap call/book bar on mobile — site-wide, hidden on /crm + utility routes. */}
           <StickyCTA />
-          {/* Floating dark/bright toggle (flips the --bg-* ink ramp). */}
-          <ThemeToggle />
+          {/* Light and dark button for the CRM and reports. The public one is in the footer. */}
+          <ToolThemeToggle />
           {/* Records first-touch lead source (UTM/referrer/landing) per session. */}
           <AttributionTracker />
           {/* Privacy-friendly, cookieless analytics. Pageviews flow

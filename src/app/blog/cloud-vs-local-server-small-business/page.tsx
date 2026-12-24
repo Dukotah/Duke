@@ -1,161 +1,128 @@
-import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import JsonLd, { blogPostingSchema, breadcrumbSchema } from "@/components/JsonLd";
-import ArticleHeader from "@/components/ArticleHeader";
+import { TextLink } from "@/components/compliance";
+import GuidePage, { guideMetadata } from "../_guides/GuidePage";
+import { Cite, List, Numbered, P, Table } from "../_guides/pieces";
+import { G } from "../_guides/sources";
 
-export const metadata: Metadata = {
-  title: "Cloud vs. Local Server: What's Actually Right for Your Small Business? | Copper Bay Tech",
-  description: "Should your small business move to the cloud or keep a local server? Here's a direct comparison for businesses with 3–30 employees — including when local still makes sense.",
-  alternates: {
-    canonical: "https://copperbaytech.com/blog/cloud-vs-local-server-small-business",
-  },
-  openGraph: {
-    title: "Cloud vs. Local Server: What's Actually Right for Your Small Business? | Copper Bay Tech",
-    description: "Should your small business move to the cloud or keep a local server? Here's a direct comparison for businesses with 3–30 employees — including when local still makes sense.",
-    url: "https://copperbaytech.com/blog/cloud-vs-local-server-small-business",
-    siteName: "Copper Bay Tech",
-    type: "article",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-  },
-};
+const SLUG = "cloud-vs-local-server-small-business";
+export const metadata = guideMetadata(SLUG);
 
-export default function CloudVsLocalPost() {
+export default function Guide() {
   return (
-    <div className="min-h-screen bg-ink-0">
-      <JsonLd schema={blogPostingSchema({ title: "Cloud vs. Local Server: What's Actually Right for Your Small Business?", description: "Should your small business move to the cloud or keep a local server? Here's a direct comparison for businesses with 3–30 employees — including when local still makes sense.", url: "https://copperbaytech.com/blog/cloud-vs-local-server-small-business", datePublished: "2026-03-01" })} />
-      <JsonLd schema={breadcrumbSchema([{ name: "Home", url: "https://copperbaytech.com" }, { name: "Blog", url: "https://copperbaytech.com/blog" }, { name: "Cloud vs Local Server" }])} />
-      <Nav light />
-
-      <article className="pt-32 pb-24 px-6">
-        <div className="max-w-2xl mx-auto">
-          <ArticleHeader tag="IT Support" title="Cloud vs. Local Server: What&apos;s Actually Right for Your Small Business?" date="March 1, 2026" readTime="6 min read" />
-
-          <div className="prose prose-zinc max-w-none" style={{ fontFamily: "var(--font-body)" }}>
-            <p>
-              Most small businesses we work with are running on one of two setups: a local file server in the back office, or a mix of cloud services that evolved organically over time. Both have real problems. Here&apos;s how to think through which direction makes sense.
-            </p>
-
-            <h2>What a local server actually gives you</h2>
-            <p>
-              A local server — typically a Windows Server machine or a NAS (Network Attached Storage) device — stores your files, sometimes runs your line-of-business software, and sits on your network. Staff access it through the local network.
-            </p>
-            <p><strong>The genuine advantages:</strong></p>
-            <ul>
-              <li>Fast local file access — no upload/download bottleneck for large files</li>
-              <li>Works when the internet is down</li>
-              <li>Can be required by certain software vendors (older practice management systems, manufacturing software, etc.)</li>
-              <li>No ongoing subscription cost for the storage itself</li>
-              <li>Data stays on your premises — relevant for some compliance contexts</li>
-            </ul>
-            <p><strong>The real costs most people don&apos;t account for:</strong></p>
-            <ul>
-              <li>Hardware replacement every 4–6 years ($1,500–$5,000+)</li>
-              <li>Someone needs to maintain it (patch it, back it up, fix it when it breaks)</li>
-              <li>If it fails catastrophically, everything stops</li>
-              <li>Remote access is complicated and introduces security risks if done poorly</li>
-              <li>Backups are often inadequate — a backup drive plugged into the server will get encrypted in a ransomware attack</li>
-            </ul>
-
-            <h2>What cloud actually means for a small business</h2>
-            <p>
-              For most small businesses, &ldquo;the cloud&rdquo; means services like Google Workspace, Microsoft 365, Dropbox Business, or similar. You pay a monthly subscription per user, and your files, email, and calendaring all live in the provider&apos;s infrastructure.
-            </p>
-            <p><strong>The genuine advantages:</strong></p>
-            <ul>
-              <li>Works from anywhere on any device — huge for hybrid or mobile teams</li>
-              <li>No hardware to maintain or replace</li>
-              <li>Automatic backups with versioning (Google Drive keeps 30 days of version history)</li>
-              <li>Enterprise-grade infrastructure (Google and Microsoft invest billions in uptime and security)</li>
-              <li>Easier to add or remove users</li>
-              <li>Predictable monthly cost</li>
-            </ul>
-            <p><strong>The limitations:</strong></p>
-            <ul>
-              <li>Dependent on internet connectivity — slow or no internet means slow or no access</li>
-              <li>Monthly ongoing cost (Google Workspace Business Starter is $7/user/month)</li>
-              <li>Large file operations can be slow if internet is limited</li>
-              <li>Some software can&apos;t run in the cloud and requires a local machine or server</li>
-            </ul>
-
-            <h2>Side by side for a 10-person office</h2>
-
-            <div className="not-prose my-6 rounded-xl overflow-hidden border border-hairline">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="bg-ink-2 text-white">
-                    <th className="text-left px-4 py-3 font-semibold">Factor</th>
-                    <th className="text-left px-4 py-3 font-semibold">Local Server</th>
-                    <th className="text-left px-4 py-3 font-semibold text-copper-bright">Cloud</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-hairline">
-                  {[
-                    ["Upfront cost", "$2,000–$5,000 hardware", "$0"],
-                    ["Ongoing cost", "$0–$200/mo (maintenance)", "$70–$200/mo (subscriptions)"],
-                    ["5-year total (est.)", "$3,000–$10,000", "$4,200–$12,000"],
-                    ["Remote access", "Complicated, risky if done poorly", "Built-in, any device"],
-                    ["Disaster recovery", "Depends on backup setup", "Automatic versioning"],
-                    ["Downtime risk", "Single point of failure", "99.9%+ uptime SLA"],
-                    ["Internet dependency", "Not required for local access", "Required"],
-                    ["IT overhead", "Higher — needs maintenance", "Lower"],
-                  ].map(([factor, local, cloud], i) => (
-                    <tr key={i} className={i % 2 === 0 ? "bg-ink-0" : "bg-ink-0"}>
-                      <td className="px-4 py-3 font-semibold text-white">{factor}</td>
-                      <td className="px-4 py-3 text-zinc-400">{local}</td>
-                      <td className="px-4 py-3 text-zinc-400">{cloud}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <h2>When cloud is the clear winner</h2>
-            <ul>
-              <li>Your team works from multiple locations or devices</li>
-              <li>You don&apos;t have dedicated IT staff to manage a server</li>
-              <li>Your current server is more than 4 years old and starting to show it</li>
-              <li>Remote access is awkward or insecure right now</li>
-              <li>You don&apos;t know if your backups actually work</li>
-            </ul>
-
-            <h2>When local still makes sense</h2>
-            <ul>
-              <li>You work with very large files regularly (video production, CAD files, large datasets) and internet bandwidth is a bottleneck</li>
-              <li>Your line-of-business software requires a local server to run</li>
-              <li>You&apos;re in a location with unreliable internet and need to work through outages</li>
-              <li>Specific compliance requirements mandate on-premises data storage</li>
-            </ul>
-            <p>
-              In most of these cases, a hybrid approach makes sense: keep the local server for what requires it, and move everything else (email, calendar, communication, general file sharing) to the cloud.
-            </p>
-
-            <h2>The migration question</h2>
-            <p>
-              The most common objection to moving to the cloud is &ldquo;we have years of files on the server, it would be too complicated to move.&rdquo;
-            </p>
-            <p>
-              In practice, migration is usually a weekend project. The tools exist to move file structures and permissions intact, and most staff find the transition straightforward with a short training session. We&apos;ve done this for dental offices, law firms, accounting practices, and retail businesses — nobody has ever regretted it.
-            </p>
-            <p>
-              If you&apos;re curious what the process would look like for your specific setup, that&apos;s a conversation we&apos;re happy to have. No obligation.
-            </p>
-          </div>
-
-          <div className="mt-12 rounded-2xl p-6 border border-hairline bg-ink-0">
-            <p className="text-xs font-semibold uppercase tracking-widest text-copper-bright mb-2" style={{ fontFamily: "var(--font-heading)" }}>Thinking About Moving to the Cloud?</p>
-            <h3 className="text-white font-bold text-lg mb-2" style={{ fontFamily: "var(--font-heading)" }}>We&apos;ve done this for offices your size</h3>
-            <p className="text-zinc-400 text-sm mb-4" style={{ fontFamily: "var(--font-body)" }}>
-              Free 30-minute consultation — we&apos;ll look at your current setup and tell you exactly what a migration would look like and what it would cost.
-            </p>
-            <a href="/schedule" className="inline-block bg-copper hover:bg-copper-bright text-white font-bold px-6 py-2.5 rounded-full transition-colors text-sm" style={{ fontFamily: "var(--font-heading)" }}>
-              Book a Free Consultation
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <Footer />
-    </div>
+    <GuidePage
+      slug={SLUG}
+      lead="For most offices of ten or fewer, cloud storage is less to look after. An office server still makes sense if a program you depend on needs one, or if your internet isn't reliable. Neither one is safe by itself."
+      sources={[G.ftcParts, G.hipaaPhysical, G.hipaaTechnical, G.hhsCloud]}
+      related={["how-to-back-up-your-small-business-data", "google-workspace-vs-microsoft-365-small-business", "how-to-choose-an-it-company-sonoma-county"]}
+      next={{ title: "Want a second opinion on your setup?" }}
+      sections={[
+        {
+          title: "What each one is",
+          body: (
+            <>
+              <P>
+                An office server is a computer in your building that holds the files everyone shares. Sometimes it also runs your tax
+                or practice software.
+              </P>
+              <P>
+                With cloud storage, those files are on another company&apos;s computers and you reach them over the internet. Microsoft
+                365, Google Workspace and a lot of tax and practice software work this way.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "Side by side",
+          body: (
+            <Table
+              caption="Cloud storage and an office server compared"
+              head={["", "Cloud", "Office server"]}
+              body={[
+                ["If the internet goes out", "You may be stuck until it's back", "Files in the office still open"],
+                ["If there's a fire or a theft", "Your files are somewhere else", "They're gone, unless a backup is off site"],
+                ["Updates and repairs", "The company does its side", "Someone you pay has to do it"],
+                ["Working from home", "Built in", "Has to be set up carefully"],
+                ["How you pay", "Per person, every month", "A large cost up front, then again when it wears out"],
+                ["The usual weak spot", "A stolen password", "Missed updates and untested backups"],
+              ]}
+            />
+          ),
+        },
+        {
+          title: "What you still have to do either way",
+          body: (
+            <>
+              <P>Moving to the cloud moves the files. It doesn&apos;t move your duty to protect them.</P>
+              <List
+                items={[
+                  "A login for each person, with a second step",
+                  "Access only to what each job needs, and old accounts shut off",
+                  "A backup kept apart from the main copy, and tested",
+                  "Encryption on every laptop, because synced files live there too",
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          title: "If you choose the cloud",
+          body: (
+            <List
+              items={[
+                <>
+                  Tax and mortgage offices: the storage company is one of your vendors. Check that it can protect client
+                  information, and that the contract says so. <Cite s={G.ftcParts}>314.4(f)</Cite>
+                </>,
+                <>
+                  Health offices covered by HIPAA: get a business associate agreement first. HHS says you need one even if the
+                  company holds only encrypted files and can&apos;t open them. <Cite s={G.hhsCloud} />
+                </>,
+                "Use a business account. Don't keep client or patient files in someone's personal one.",
+                "Look at the sharing settings. Turn off links that anyone can open.",
+              ]}
+            />
+          ),
+        },
+        {
+          title: "If you keep a server",
+          body: (
+            <List
+              items={[
+                <>
+                  Lock the room or cabinet. For health offices, limiting who can get to the equipment is part of the rule.{" "}
+                  <Cite s={G.hipaaPhysical} />
+                </>,
+                "Encrypt its drives, and the backup drives too.",
+                "Name the person who installs updates, and have them write down when.",
+                "Check whether the maker still supports it. If not, plan the replacement now.",
+                "Don't let people sign in to it straight from the internet.",
+              ]}
+            />
+          ),
+        },
+        {
+          title: "How to decide",
+          body: (
+            <Numbered
+              items={[
+                { title: "Ask your main software company", body: <p>Some programs need a server. Others have an online version, and it may cost more or do less.</p> },
+                { title: "Test your internet on a busy day", body: <p>If you work with x-rays or large scans, try opening and saving one from the cloud before you commit.</p> },
+                { title: "Add up five years", body: <p>Put the monthly fees on one side. Put the server, its replacement and the person who looks after it on the other.</p> },
+                { title: "Consider using both", body: <p>Keep the server for the one program that needs it, and move email and documents to the cloud.</p> },
+              ]}
+            />
+          ),
+        },
+        {
+          title: "If you move",
+          body: (
+            <P>
+              Pick a quiet week, not February for a tax office. <TextLink href="/blog/how-to-back-up-your-small-business-data">Make and test a backup</TextLink>{" "}
+              first. Copy the files, have each person open the ones they use, and keep the old server unplugged and locked up until
+              you&apos;re sure. Then have its drives wiped or destroyed, write down the date, and update your security plan.
+            </P>
+          ),
+        },
+      ]}
+    />
   );
 }

@@ -16,18 +16,15 @@ test("home page loads with title and nav", async ({ page }) => {
   await expect(page.locator("nav").first()).toBeVisible();
 });
 
-test("health-check audit tool loads with a URL input", async ({ page }) => {
-  await page.goto("/tools/health-check");
-  await expect(page.locator("h1").first()).toBeVisible();
-  const urlInput = page.locator(
-    "input[type=url], input[placeholder*=URL], input[placeholder*=url], input[type=text]",
-  );
-  await expect(urlInput.first()).toBeVisible();
+test("an old tool address lands on the tools page", async ({ page }) => {
+  await page.goto("/audit");
+  await expect(page).toHaveURL(/\/tools$/);
+  await expect(page.getByRole("link", { name: "Start the free check" }).first()).toBeVisible();
 });
 
 test("blog index renders at least 5 posts", async ({ page }) => {
   await page.goto("/blog");
-  await expect(page).toHaveTitle(/Resources|Blog/i);
+  await expect(page).toHaveTitle(/Guides/i);
   const links = page.locator("a[href*='/blog/']");
   expect(await links.count()).toBeGreaterThanOrEqual(5);
 });
@@ -51,22 +48,11 @@ test("pricing page loads", async ({ page }) => {
   await expect(page).toHaveTitle(/Pric/i);
 });
 
-test("IT support service page loads with an H1", async ({ page }) => {
+test("old service addresses land on their new pages", async ({ page }) => {
   await page.goto("/services/it-support");
-  await expect(page).toHaveTitle(/IT Support/i);
-  await expect(page.locator("h1").first()).toBeVisible();
-});
-
-test("cybersecurity service page loads", async ({ page }) => {
+  await expect(page).toHaveURL(/\/it-support-sonoma-county$/);
   await page.goto("/services/cybersecurity");
-  await expect(page).toHaveTitle(/Cybersecurity/i);
-});
-
-test("missed-call calculator renders with a numeric/range input", async ({ page }) => {
-  await page.goto("/tools/missed-call-calculator");
-  await expect(page.locator("h1").first()).toBeVisible();
-  const inputs = page.locator("input[type=number], input[type=range]");
-  await expect(inputs.first()).toBeVisible();
+  await expect(page).toHaveURL(/\/cybersecurity-small-business$/);
 });
 
 test("CRM login page renders a login form", async ({ page }) => {

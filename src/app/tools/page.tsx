@@ -1,49 +1,57 @@
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import ToolDeck from "@/components/tools/ToolDeck";
+import { breadcrumbSchema } from "@/components/JsonLd";
+import { ButtonLink, CallToAction, CompliancePage, PageHeader, PlainList, Section, TextLink } from "@/components/compliance";
+import { CHECK_URL, PHONE, PHONE_HREF } from "@/content/compliance/contact";
+import { SITE_URL } from "@/config/site";
 
-// Metadata lives in ./layout.tsx (this page renders the client deck).
+// The title and description are in ./layout.tsx.
+
+const checkFacts = [
+  "15 questions about logins, laptops, backups, training and your written plan",
+  "A list of what's in place, what to fix first and what a small office can skip",
+  "Your answers stay in your browser, and you don't need to give an email",
+];
+
 export default function ToolsPage() {
   return (
-    <div className="theme-dark min-h-screen bg-ink-0 text-white">
-      <Nav />
-      <main className="pt-16">
-        {/* Hero */}
-        <section className="relative overflow-hidden px-6 pt-20 pb-10 text-center">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10"
-            style={{
-              background:
-                "radial-gradient(60% 50% at 50% 0%, rgba(221,170,117,0.12) 0%, rgba(221,170,117,0) 70%)",
-            }}
-          />
-          <div className="mx-auto max-w-2xl">
-            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-copper-dim bg-copper/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-copper-bright">
-              Free tools
-            </span>
-            <h1 className="text-balance text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl">
-              Every tool,{" "}
-              <span className="bg-gradient-to-r from-copper to-copper-bright bg-clip-text text-transparent">
-                one place
-              </span>
-              .
-            </h1>
-            <p className="text-pretty mx-auto mt-5 max-w-xl text-lg leading-relaxed text-zinc-400">
-              Audit a site, compare to a competitor, size up missed-call revenue, check
-              your security posture, and more — no signup, no catch.
-            </p>
-          </div>
-        </section>
-
-        {/* Deck */}
-        <section className="px-6 pb-24">
-          <div className="mx-auto max-w-3xl">
-            <ToolDeck />
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+    <CompliancePage schema={[breadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Free tools" }])]}>
+      <PageHeader
+        title="Free tools for your office"
+        lead="Three tools you can use without signing up. Start with the security check. The other two are handy when something looks odd."
+      />
+      <Section
+        title="Security check for tax offices"
+        lead="See where your written security plan stands, in plain questions."
+      >
+        <PlainList items={checkFacts} />
+        <ButtonLink href={CHECK_URL}>Start the free check</ButtonLink>
+        <p className="max-w-[65ch] leading-relaxed text-zinc-300">
+          Not a tax office? The questions online are about the tax rule. Call{" "}
+          <TextLink href={PHONE_HREF} className="whitespace-nowrap">{PHONE}</TextLink>{" "}
+          and we&apos;ll go through ones that fit your office, also free.
+        </p>
+      </Section>
+      <Section
+        title="Email header reader"
+        lead="Someone in the office got a strange email? Paste its headers to see where it came from and whether it passed the usual checks."
+      >
+        <p><TextLink href="/tools/email-headers" className="text-lg font-semibold">Read an email&apos;s headers</TextLink></p>
+      </Section>
+      <Section
+        title="Password check"
+        lead="See how strong a password is and whether it shows up in known leaks. The password stays in your browser."
+      >
+        <p><TextLink href="/tools/password" className="text-lg font-semibold">Test a password</TextLink></p>
+      </Section>
+      <Section title="Looking for an older tool?">
+        <p className="max-w-[65ch] leading-relaxed text-zinc-300">
+          The website audit, website comparison, IT health check and calculators are gone. We work on office security now,
+          and these three tools fit that better.
+        </p>
+      </Section>
+      <CallToAction
+        check="phone"
+        title="Rather talk it through?"
+      />
+    </CompliancePage>
   );
 }

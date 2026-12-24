@@ -1,0 +1,20 @@
+// Contact facts and the links every page uses. Phone, email and address come
+// from config/site.ts, so they stay the same everywhere.
+
+import { BOOKING_URL, EMAIL, OPENING_HOURS, PHONE, PHONE_HREF } from "@/config/site";
+
+export { BOOKING_URL, EMAIL, PHONE, PHONE_HREF };
+
+/** The free online check. Its questions are for tax offices only. */
+export const CHECK_URL = "/tools/wisp";
+
+export const OWNER = "Duke Hutcheon";
+export const HOME_BASE = "Santa Rosa, California";
+export const REPLY_TIME = "within one business day";
+export const VISIT_AREA = "We visit offices in Sonoma and Marin. For the rest of California we work over screen share.";
+
+const clock = (t: string) => {
+  const h = Number(t.split(":")[0]);
+  return `${h % 12 || 12} ${h < 12 ? "am" : "pm"}`;
+};
+export const HOURS = `Monday to Friday, ${clock(OPENING_HOURS.opens)} to ${clock(OPENING_HOURS.closes)}`;

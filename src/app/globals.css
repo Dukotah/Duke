@@ -23,7 +23,7 @@
      Warm espresso-black (R>=G>=B) rather than a cold blue-black, so the copper
      reads as premium metallic instead of Halloween-orange-on-pure-black. */
   /* Brightened "bright" default (originals were #141210/#1C1915/#24201B/#2E2922).
-     The dark/bright toggle restores the deeper originals via html[data-theme="dim"]. */
+     The light look overrides these in src/lib/theme.ts. */
   --bg-0: #1E1A16;   /* deepest canvas (warm charcoal) */
   --bg-1: #29231C;   /* base surface */
   --bg-2: #342D24;   /* raised surface (cards) */
@@ -40,8 +40,8 @@
   /* text — warm off-white, never pure white */
   --text-warm: #F4F1EC;                          /* (name avoids clobbering the
                                                     existing light --text above) */
-  --text-2: rgba(244, 241, 236, 0.70);   /* secondary / meta */
-  --text-3: rgba(244, 241, 236, 0.45);   /* labels / disabled */
+  --text-2: rgba(244, 241, 236, 0.80);   /* secondary / meta */
+  --text-3: rgba(244, 241, 236, 0.66);   /* labels. Lowest value that passes AA on --bg-2 with room to spare */
   --hairline: rgba(244, 241, 236, 0.08); /* borders instead of shadows */
 }
 
@@ -68,6 +68,10 @@
   --color-text-warm-2: var(--text-2);
   --color-text-warm-3: var(--text-3);
   --color-hairline: var(--hairline);
+  /* The names components really use (text-warm, text-warm-2, bg-warm/10). */
+  --color-warm: var(--text-warm);
+  --color-warm-2: var(--text-2);
+  --color-warm-3: var(--text-3);
 }
 
 /* ─── Dark-surface helpers (homepage dark sections) ─────────────────────────
@@ -104,9 +108,21 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep a focused item or a linked heading clear of the fixed bars (WCAG 2.4.11):
+   the header at the top, and the Call bar at the bottom on phones. */
+html:has([data-site-header]) {
+  scroll-padding-top: calc(4.5rem + env(safe-area-inset-top));
+}
+
+@media (max-width: 767px) {
+  html:has([data-phone-bar]) {
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+}
+
 body {
-  background-color: var(--linen);
-  color: var(--text);
+  background-color: var(--bg-0);
+  color: var(--text-warm);
 }
 
 /* Dark-theme context (homepage proof): near-black canvas + warm off-white text
@@ -117,11 +133,17 @@ body {
   color: var(--text-warm);
 }
 
+/* Words on a solid copper button. Follows the look: dark on light copper, white
+   on deep copper. Beats text-white and text-warm, which fail contrast there. */
+.bg-copper {
+  color: var(--bg-0);
+}
+
 /* Keyboard focus visibility — many interactive elements use inline/custom
    styling that suppresses the default outline, so provide a consistent,
    high-contrast focus ring for keyboard (and other non-pointer) navigation. */
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--copper-bright);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -255,45 +277,4 @@ body {
   .crm-rise,
   .crm-surface-hover { animation: none; transition: none; }
   html { scroll-behavior: auto; }
-}
-
-/* ============================================================================
-   Mobile copper landing page (src/components/MobileLanding.tsx)
-   Namespaced cbtm-* keyframes — scoped to the .cbtm-root wrapper so they never
-   collide with the rest of the site's animations. The component is rendered
-   md:hidden (mobile only); on desktop the wrapper is display:none so these
-   never paint. JS-driven motion (intro counter, word rotation, scroll reveal,
-   WebGL) is gated separately in the component; the media query below kills the
-   remaining pure-CSS loops for prefers-reduced-motion users.
-   ============================================================================ */
-@keyframes cbtm-wordIn {
-  0%   { opacity: 0; transform: translateY(0.5em) scale(.96); filter: blur(9px); }
-  60%  { filter: blur(0); }
-  100% { opacity: 1; transform: none; filter: blur(0); }
-}
-@keyframes cbtm-sheen {
-  0%   { background-position: 0% 50%; }
-  100% { background-position: 220% 50%; }
-}
-@keyframes cbtm-marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-@keyframes cbtm-scrollHint {
-  0%   { transform: translateY(0); opacity: 0; }
-  30%  { opacity: 1; }
-  100% { transform: translateY(14px); opacity: 0; }
-}
-@keyframes cbtm-sheenSweep {
-  0%        { transform: translateX(-160%) skewX(-22deg); }
-  55%, 100% { transform: translateX(420%) skewX(-22deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cbtm-root *,
-  .cbtm-root *::before,
-  .cbtm-root *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
 }

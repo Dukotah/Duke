@@ -81,7 +81,7 @@ agencies). Consistency is the ranking signal; inconsistency actively hurts.
   `BlogPosting` schema (`src/components/JsonLd.tsx`).
 - Canonical consolidation: duplicate `/cybersecurity`, `/it-support`,
   `/web-development`, `/services/*` 301 → the canonical pages (`next.config.ts`).
-- Sitemap (`src/app/sitemap.ts`) — run `node scripts/sitemap-audit.mjs` after
+- Sitemap (`src/app/sitemap.ts`) — `npx vitest run src/__tests__/siteMap.test.ts` checks it after
   adding any page to confirm it's listed (redirected URLs are intentionally out).
 - `public/llms.txt` + AI-crawler rules in `robots.ts` for AI search visibility.
 

@@ -1,0 +1,73 @@
+/* On paper: only the sheets, dark ink on white in either look, one sheet to a
+   page. The page name keeps these margins off every other page of the site. */
+@page sample-plan {
+  size: letter;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  body:has([data-sample-plan]) > :not(#main-content),
+  :has(> main [data-sample-plan]) > :not(main),
+  main:has([data-sample-plan]) > :not([data-sample-plan]) {
+    display: none !important;
+  }
+
+  body:has([data-sample-plan]),
+  body:has([data-sample-plan]) .theme-dark {
+    background: #fff;
+  }
+
+  main:has([data-sample-plan]) {
+    padding: 0;
+  }
+
+  [data-sample-plan] {
+    --bg-0: #fff;
+    --bg-1: #fff;
+    --bg-2: #fff;
+    --copper: #6b3f1a;
+    --copper-bright: #6b3f1a;
+    --hairline: #bbb;
+    --color-white: #111;
+    --color-zinc-300: #222;
+    --color-zinc-400: #333;
+    page: sample-plan;
+    color: #111;
+    font-size: 10.5pt;
+  }
+
+  .sample-sheet {
+    zoom: 0.78;
+    border-radius: 0;
+    break-after: page;
+  }
+
+  /* 15 rows, so it needs tighter, smaller ones to stay on one page, with room
+     to spare because printers differ. e2e/sample-plan.spec.ts counts the pages. */
+  #sheet-5 {
+    zoom: 0.73;
+  }
+  #sheet-5 :is(td, th) {
+    padding-block: 2px;
+  }
+  #sheet-5 td:nth-child(3) {
+    white-space: nowrap;
+  }
+
+  /* The list markers are backgrounds, which browsers leave off paper by default. */
+  .sample-sheet li > span {
+    print-color-adjust: exact;
+  }
+
+  .sample-sheet-last {
+    break-after: auto;
+  }
+
+  .sample-sheet :is(tr, dl > div, li) {
+    break-inside: avoid;
+  }
+
+  .sample-sheet :is(h3, h4) {
+    break-after: avoid;
+  }
+}

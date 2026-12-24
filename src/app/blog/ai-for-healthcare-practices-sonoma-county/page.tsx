@@ -1,172 +1,145 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import JsonLd, { blogPostingSchema, breadcrumbSchema } from "@/components/JsonLd";
-import ArticleHeader from "@/components/ArticleHeader";
+import { TextLink } from "@/components/compliance";
+import GuidePage, { guideMetadata } from "../_guides/GuidePage";
+import { Cite, List, Named, P, Src } from "../_guides/pieces";
+import { G } from "../_guides/sources";
 
-const TITLE =
-  "How AI Helps a Sonoma County Healthcare or Dental Practice (2026) | Copper Bay Tech";
-const DESCRIPTION =
-  "Practical, HIPAA-aware ways small healthcare and dental practices use AI in 2026: fewer no-shows, after-hours call handling, smoother intake, recall campaigns, and review management — without putting patient data at risk.";
-const URL =
-  "https://copperbaytech.com/blog/ai-for-healthcare-practices-sonoma-county";
+const SLUG = "ai-for-healthcare-practices-sonoma-county";
+export const metadata = guideMetadata(SLUG);
 
-const blogSchema = blogPostingSchema({
-  title:
-    "How AI Helps a Sonoma County Healthcare or Dental Practice (2026)",
-  description: DESCRIPTION,
-  url: URL,
-  datePublished: "2026-06-20",
-});
-
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  keywords:
-    "AI for dental practice, AI healthcare small practice, HIPAA AI tools, reduce no-shows dental Sonoma County, patient recall automation, after-hours call handling medical office, AI Santa Rosa Petaluma practice",
-  alternates: {
-    canonical: URL,
-  },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: URL,
-    siteName: "Copper Bay Tech",
-    type: "article",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-  },
-};
-
-export default function Article() {
+export default function Guide() {
   return (
-    <>
-      <JsonLd schema={blogSchema} />
-      <JsonLd
-        schema={breadcrumbSchema([
-          { name: "Home", url: "https://copperbaytech.com" },
-          { name: "Blog", url: "https://copperbaytech.com/blog" },
-          { name: "AI for Healthcare Practices" },
-        ])}
-      />
-      <Nav />
-      <main>
-        <ArticleHeader
-          tag="AI &amp; Automation"
-          title="How AI Helps a Sonoma County Healthcare or Dental Practice (2026)"
-          date="June 20, 2026"
-          readTime="7 min read"
-        />
-
-        <section className="py-12 bg-ink-0">
-          <div className="max-w-2xl mx-auto px-6" style={{ fontFamily: "var(--font-body)" }}>
-            <p className="text-lg text-zinc-400 leading-relaxed mb-8">
-              If you run a dental office in Petaluma or a small medical practice in Santa Rosa, you&apos;ve probably been pitched &ldquo;AI&rdquo; a dozen times this year. Most of it is hype, and some of it is genuinely dangerous when you&apos;re handling protected health information. But used carefully, a handful of AI tools can quietly fix the things that actually drain a practice: the no-shows, the missed after-hours calls, the front desk buried in paperwork. Here&apos;s the honest version — what helps, and the privacy guardrails you can&apos;t skip.
-            </p>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              First, the rule that governs everything: HIPAA
-            </h2>
-            <p className="text-zinc-300 leading-relaxed mb-5">
-              Before any of the cool stuff, one principle has to sit above it all: patient data belongs only in systems built and contracted to protect it. That means a vendor who will sign a Business Associate Agreement (BAA), encrypts data in transit and at rest, and gives you a clear answer on where the data lives and who can see it. If a tool can&apos;t produce a BAA, it does not get one byte of protected health information (PHI) — no names, no chart notes, no appointment reasons, nothing.
-            </p>
-            <p className="text-zinc-300 leading-relaxed mb-5">
-              The specific trap in 2026 is the consumer AI chatbot. Pasting a patient message, an insurance question, or a screenshot of a chart into a free public assistant is a breach waiting to happen, even if you&apos;re just trying to draft a reply faster. The good news: every use below can be done with vetted, BAA-covered tools or by keeping PHI inside the systems you already trust. If you want the full framework, our{" "}
-              <Link href="/blog/hipaa-security-checklist-sonoma-county-healthcare" className="text-copper-bright underline underline-offset-2 hover:text-copper transition-colors">
-                HIPAA security checklist for Sonoma County practices
-              </Link>{" "}
-              walks through it step by step.
-            </p>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              1. Cutting no-shows with smarter reminders
-            </h2>
-            <p className="text-zinc-300 leading-relaxed mb-4">
-              No-shows are the most expensive empty chair in your building. AI-assisted reminders, built into a compliant scheduling or practice-management system, do better than the old &ldquo;text once and hope&rdquo; approach:
-            </p>
-            <ul className="space-y-2 mb-5 text-zinc-300">
-              <li className="flex items-start gap-2.5 text-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0 mt-1.5" />
-                Send reminders on the cadence each patient actually responds to, and in their preferred channel
-              </li>
-              <li className="flex items-start gap-2.5 text-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0 mt-1.5" />
-                Let patients confirm, cancel, or reschedule in one tap — and auto-offer the freed slot to your waitlist
-              </li>
-              <li className="flex items-start gap-2.5 text-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0 mt-1.5" />
-                Flag the high-risk appointments (new patients, history of no-shows) for a personal call from the front desk
-              </li>
-            </ul>
-            <p className="text-zinc-300 leading-relaxed mb-5">
-              Keep the message itself minimal — date, time, and a confirmation link, not the reason for the visit. The less PHI that travels by text, the smaller your exposure if a phone is lost.
-            </p>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              2. Answering the after-hours calls you&apos;re losing
-            </h2>
-            <p className="text-zinc-300 leading-relaxed mb-5">
-              When your office closes, the calls don&apos;t stop — a patient in pain, someone needing to reschedule, a prospective family checking if you take their insurance. A well-scoped AI phone assistant can answer in your practice&apos;s voice, handle simple questions like hours and location, book or move routine appointments into your compliant scheduler, and hand off cleanly to your on-call protocol for anything clinical or urgent. The hard line: it should never give medical advice, never confirm clinical details, and always escalate true emergencies to a human path immediately. Used this way, it stops calls from rolling to voicemail — and to the practice down the street.
-            </p>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              3. Smoother intake and forms
-            </h2>
-            <p className="text-zinc-300 leading-relaxed mb-5">
-              The clipboard-in-the-waiting-room ritual is slow for patients and worse for your staff, who then retype everything. Digital intake inside a BAA-covered platform lets patients complete history, consent, and insurance forms before they arrive, with the data flowing straight into your system instead of through email. AI can help by pre-filling returning patients&apos; details, catching missing fields, and translating forms for non-English-speaking patients. Just confirm the platform is HIPAA-compliant and contracted — convenience never justifies routing PHI through a generic form tool that won&apos;t sign a BAA.
-            </p>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              4. Recall and reactivation, done quietly
-            </h2>
-            <p className="text-zinc-300 leading-relaxed mb-5">
-              Every practice has a list of patients overdue for a cleaning, a follow-up, or an annual visit who simply drifted. Recall and reactivation campaigns — run from inside your practice-management system — can identify who&apos;s due and send a timely, friendly nudge to come back in. AI helps draft warmer, less robotic outreach and pick good timing. The privacy guardrail is the same as everywhere: the campaign runs inside compliant software, the outbound message stays generic (&ldquo;you&apos;re due for a visit,&rdquo; not the diagnosis), and you give patients an easy way to opt out.
-            </p>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              5. Review management without the awkwardness
-            </h2>
-            <p className="text-zinc-300 leading-relaxed mb-5">
-              How a new patient chooses you usually comes down to your reviews. AI can prompt happy patients for a Google review at the right moment and help you draft thoughtful replies. This is one place to be especially careful: never confirm in a public reply that someone is even a patient, and never reference any care detail — that itself can be a HIPAA violation. Keep responses warm, generic, and human-checked. Done right, you get more reviews and a steadier reputation without ever exposing a patient.
-            </p>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              What to skip — and where to start
-            </h2>
-            <p className="text-zinc-300 leading-relaxed mb-5">
-              Skip anything that wants to ingest your patient records to &ldquo;make them searchable&rdquo; without a BAA, any chatbot that gives clinical answers, and any tool whose privacy page you can&apos;t actually find. The pattern that works is boring on purpose: AI does a narrow, non-clinical job, PHI stays inside vetted systems, and a human stays in the loop. Pair that with solid{" "}
-              <Link href="/cybersecurity-small-business" className="text-copper-bright underline underline-offset-2 hover:text-copper transition-colors">
-                cybersecurity for your practice
-              </Link>{" "}
-              and you get the upside without the risk.
-            </p>
-            <p className="text-zinc-300 leading-relaxed mb-5">
-              Start with your single biggest leak — usually no-shows or after-hours calls — prove it pays for itself, then add the next piece. If you want to see the kinds of small automations that fit a practice, browse our{" "}
-              <Link href="/tools" className="text-copper-bright underline underline-offset-2 hover:text-copper transition-colors">
-                free tools
-              </Link>
-              , and if you&apos;re new to all of this, our plain-English overview of{" "}
-              <Link href="/blog/how-ai-helps-sonoma-county-small-businesses" className="text-copper-bright underline underline-offset-2 hover:text-copper transition-colors">
-                how AI helps Sonoma County small businesses
-              </Link>{" "}
-              is a good next read.
-            </p>
-
-            <div className="rounded-2xl border border-copper-dim bg-ink-1 p-8 text-center mt-12">
-              <p className="text-white font-bold text-lg mb-2" style={{ fontFamily: "var(--font-heading)" }}>
-                Want AI that respects HIPAA from day one?
-              </p>
-              <p className="text-zinc-400 text-sm mb-5">
-                We help Sonoma County practices add the right tools the right way — vetted, BAA-covered, and built to keep patient data where it belongs.
-              </p>
-              <Link href="/#contact" className="inline-flex items-center gap-2 rounded-full bg-copper px-6 py-3 text-sm font-bold text-ink-0 transition-colors hover:bg-copper-bright">
-                Get a free consultation
-              </Link>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <GuidePage
+      slug={SLUG}
+      lead="Don't put patient information into an AI tool unless the company behind it has signed a business associate agreement with your office and you've checked how the tool handles it. A paid account isn't the same as a signed agreement."
+      sources={[G.hipaaWho, G.hipaaRisk, G.hipaaContract, G.hipaaNames, G.hipaaPsychNotes, G.hhsCloud, G.hhsVendor, G.hhsAudio, G.caMedical]}
+      related={["hipaa-security-checklist-sonoma-county-healthcare", "first-day-lost-laptop-suspicious-login", "why-your-business-needs-mfa"]}
+      next={{ title: "Not sure which of your tools need an agreement?" }}
+      sections={[
+        {
+          title: "Why the agreement comes first",
+          body: (
+            <>
+              <P>
+                If HIPAA covers your office, a company that receives or stores patient information to do work for you is usually a
+                “business associate.” <Cite s={G.hipaaWho} />{" "}You need a written contract with it before it gets that information.{" "}
+                <Cite s={G.hipaaRisk}>45 CFR 164.308(b)</Cite>
+              </P>
+              <P>
+                HIPAA doesn&apos;t have a special rule for AI here. HHS says the same thing about cloud services and about software
+                companies that can see patient information. <Cite s={[G.hhsCloud, G.hhsVendor]} />
+              </P>
+              <P>
+                If your office never bills or checks coverage electronically, HIPAA may not cover you.{" "}
+                <Src s={G.caMedical}>California&apos;s medical privacy law</Src>{" "}covers licensed providers however they bill, so the
+                same care makes sense.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "Taking the name out isn't enough",
+          body: (
+            <>
+              <P>
+                HIPAA lists 18 kinds of details to remove before information stops counting as tied to a person. The list includes
+                visit dates, phone numbers, email addresses, record numbers and full-face photos, as well as names. And you can&apos;t
+                know of another way the rest points to someone. <Cite s={G.hipaaNames}>45 CFR 164.514(b)(2)</Cite>{" "}The only
+                other route is an expert who works out, in writing, that the chance of naming someone is very small.{" "}
+                <Cite s={G.hipaaNames}>164.514(b)(1)</Cite>
+              </P>
+              <P>
+                So “68-year-old, root canal on March 3, allergic to penicillin” is still a problem with no name on it, because of
+                the date. A typed-up session note is harder still. Treat it as patient information and leave it out.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "What you can use it for now",
+          body: (
+            <>
+              <P>These have no patient in them.</P>
+              <List
+                items={[
+                  "A first draft of a letter that goes to everyone, such as new office hours",
+                  "Making your own instructions easier to read",
+                  "Job postings, checklists and training outlines",
+                  "Questions about how a program or spreadsheet works",
+                ]}
+              />
+              <P>Have someone read the result before you use it. AI tools can be wrong and sound sure.</P>
+            </>
+          ),
+        },
+        {
+          title: "AI note takers and phone assistants",
+          body: (
+            <>
+              <P>
+                These handle patient information as soon as you turn them on. HHS says a company that keeps recordings or
+                transcripts is doing more than carrying the call, and needs an agreement. <Cite s={G.hhsAudio} />
+              </P>
+              <P>Before you try one, even on a free trial, find out:</P>
+              <List
+                items={[
+                  "Will the company sign a business associate agreement, and does it cover this feature?",
+                  "Does it keep the recording, the transcript, or both? For how long?",
+                  "Does it use them to train its models? Can you say no?",
+                  "Which other companies does it pass them to?",
+                  "Can you delete a recording, and get your notes out if you leave?",
+                ]}
+              />
+              <P>
+                California and your licensing board may have rules on recording and consent. We haven&apos;t covered those here, so ask
+                your professional association or attorney.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "For therapists",
+          body: (
+            <P>
+              HIPAA gives extra protection to psychotherapy notes, the ones about what was said in a session that you keep apart
+              from the rest of the record. Most uses need the client&apos;s written permission. <Cite s={G.hipaaPsychNotes} />{" "}Keep
+              those out of AI tools altogether, unless your attorney has told you otherwise.
+            </P>
+          ),
+        },
+        {
+          title: "Where to look in your office",
+          body: (
+            <Named
+              items={[
+                { name: "Practice software", body: "New features may be on already. Ask the company what they send, where it goes, and whether your agreement covers it." },
+                { name: "Email and documents", body: "An agreement for your email may not cover every AI feature or add-on. Check before you turn one on." },
+                { name: "Browser add-ons", body: "Some can read the page you have open, charts included. Remove any you don't need." },
+                { name: "Personal phones", body: "Staff may be using a free chat app to write replies faster. Ask, without blame, and give them something approved to use." },
+              ]}
+            />
+          ),
+        },
+        {
+          title: "Write it down",
+          body: (
+            <>
+              <P>
+                Add AI tools to your <TextLink href="/blog/hipaa-security-checklist-sonoma-county-healthcare">risk analysis</TextLink>{" "}
+                like any other place patient information goes. Then give staff a rule short enough to remember:
+              </P>
+              <blockquote className="rounded-md bg-ink-2 px-5 py-5 sm:px-7 sm:py-6">
+                <P>
+                  Patient information goes only into tools on our approved list. If you aren&apos;t sure, ask [name] first. If something
+                  goes into the wrong tool, tell [name] the same day.
+                </P>
+              </blockquote>
+              <P>
+                If that happens, write down what, where and when, and ask an attorney whether it has to be reported.
+              </P>
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }

@@ -1,173 +1,128 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import { ArrowRight } from "lucide-react";
+import { breadcrumbSchema } from "@/components/JsonLd";
+import {
+  ButtonLink,
+  CallToAction,
+  CompliancePage,
+  NamedList,
+  OfficeList,
+  PageHeader,
+  ResponsibilityNote,
+  Section,
+  SourcesLine,
+  SubSection,
+  TextLink,
+  styles,
+} from "@/components/compliance";
+import { BOOKING_URL, PHONE, PHONE_HREF, VISIT_AREA } from "@/content/compliance/contact";
+import { offices } from "@/content/compliance/offices";
+import { HEALTH_SOURCES_READ, SOURCES } from "@/content/compliance/sources";
+import { SITE_URL } from "@/config/site";
+
+const URL = `${SITE_URL}/industries`;
+const TITLE = "Who We Help: Tax, Health and Mortgage Offices | Copper Bay Tech";
+const DESCRIPTION =
+  "We write security plans and set them up for small tax, dental, therapy, chiropractic and mortgage offices. Find your office, your rule, and when you don't need us.";
 
 export const metadata: Metadata = {
-  title: "Industries We Serve | Copper Bay Tech — Sonoma County",
-  description:
-    "IT support, web development, and cybersecurity tailored for restaurants, medical practices, law firms, real estate, and wineries in Sonoma County.",
-  alternates: { canonical: "https://copperbaytech.com/industries" },
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: URL },
   openGraph: {
-    title: "Industries We Serve | Copper Bay Tech",
-    description:
-      "IT, web, and cybersecurity tailored for Sonoma County restaurants, medical practices, law firms, real estate, and wineries.",
-    url: "https://copperbaytech.com/industries",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: URL,
     siteName: "Copper Bay Tech",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
 };
 
-const schema = {
+const officeListSchema = {
   "@context": "https://schema.org",
-  "@type": "Service",
-  name: "IT & Web Services for Sonoma County Businesses",
-  provider: {
-    "@type": "LocalBusiness",
-    name: "Copper Bay Tech",
-    url: "https://copperbaytech.com",
-  },
-  areaServed: "Sonoma County, CA",
-  url: "https://copperbaytech.com/industries",
+  "@type": "ItemList",
+  name: "Offices Copper Bay Tech helps",
+  itemListElement: offices.map((o, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: o.name,
+    url: `${SITE_URL}${o.href}`,
+  })),
 };
 
-const industries = [
+const notForYou = [
   {
-    name: "Restaurants & Food Service",
-    href: "/industries/restaurants",
-    desc: "POS support, guest Wi-Fi, online ordering, and websites that drive covers.",
+    name: "Your plan is done",
+    body: "It's written, it's current, and the office does what it says. Look it over once a year and when something changes.",
   },
   {
-    name: "Medical & Dental Practices",
-    href: "/industries/healthcare",
-    desc: "IT and websites set up to support HIPAA requirements for patient-facing practices.",
+    name: "Your IT person will do it",
+    body: "If they'll write the plan and keep it up, let them. It helps to have one person on it.",
   },
   {
-    name: "Law Firms & Legal Practices",
-    href: "/industries/law-firms",
-    desc: "Secure IT infrastructure and professional websites for attorneys.",
+    name: "You need someone there every day",
+    body: "Copper Bay Tech is one person. An office with many locations, or one that needs daily help at the desk, needs a bigger firm.",
   },
   {
-    name: "Real Estate Agents & Brokerages",
-    href: "/industries/real-estate",
-    desc: "Custom agent websites, CRM integrations, and local SEO.",
-  },
-  {
-    name: "Wineries & Tasting Rooms",
-    href: "/industries/wineries",
-    desc: "Reservation systems, wine club tech, and websites for wine country.",
-  },
-  {
-    name: "Marinas & Marine Trades",
-    href: "/industries/marinas",
-    desc: "Slip booking, seasonal updates, and websites built for life on the water.",
-  },
-  {
-    name: "Contractors & Trades",
-    href: "/industries/contractors",
-    desc: "License-forward sites with project galleries and quote forms that win jobs.",
+    name: "You want a legal answer",
+    body: "We can't tell you whether a law covers you. An attorney can.",
   },
 ];
 
-export default function IndustriesPage() {
+export default function WhoWeHelpPage() {
   return (
-    <div className="theme-dark min-h-screen bg-ink-0 text-white">
-      <Nav />
-      <main>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    <CompliancePage
+      schema={[officeListSchema, breadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Who we help" }])]}
+    >
+      <PageHeader
+        title="Who we help"
+        lead="Small offices, about 1 to 10 people, that keep other people's private information. We write the security plan with you and set up what's in it."
+        actions={
+          <>
+            <ButtonLink href={PHONE_HREF}>Call {PHONE}</ButtonLink>
+            <ButtonLink href={BOOKING_URL} look="second">Book a call</ButtonLink>
+          </>
+        }
+      />
+
+      <Section title="Find your office" lead="Each page covers how that kind of office works, what its rule asks for, and what to do first.">
+        <OfficeList items={offices} />
+      </Section>
+
+      <Section tint title="Two different rules">
+        <SubSection title="Tax and mortgage: the FTC Safeguards Rule">
+          <p className={styles.BODY}>
+            It names <TextLink href={SOURCES.safeguardsWho.href}>tax preparers and mortgage brokers</TextLink>{" "}
+            and covers them at any size. It asks for a written plan and lists what goes in it. Offices with
+            information on fewer than 5,000 consumers can skip four parts.
+          </p>
+        </SubSection>
+        <SubSection title="Dental, therapy and chiropractic: the HIPAA Security Rule">
+          <p className={styles.BODY}>
+            It covers offices that do{" "}
+            <TextLink href={SOURCES.hipaaWho.href}>certain insurance business electronically</TextLink>, such as sending
+            claims or checking coverage. Some cash-only offices may fall outside it and should check. California&apos;s{" "}
+            <TextLink href={SOURCES.caMedicalPrivacy.href}>medical privacy law</TextLink>{" "}
+            can apply either way.
+          </p>
+        </SubSection>
+        <ResponsibilityNote kind="all" />
+        <SourcesLine
+          read={HEALTH_SOURCES_READ}
+          sources={[SOURCES.safeguardsRule, SOURCES.hipaaWho, SOURCES.hipaaSecurityRule, SOURCES.caMedicalPrivacy]}
         />
+      </Section>
 
-        {/* Hero */}
-        <section className="pt-32 pb-20 bg-ink-0">
-          <div className="max-w-4xl mx-auto px-6">
-            <span
-              className="inline-block mb-4 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-widest"
-              style={{
-                backgroundColor: "rgba(221,170,117,0.15)",
-                color: "#DDAA75",
-                fontFamily: "var(--font-heading)",
-              }}
-            >
-              Industries We Serve
-            </span>
-            <h1
-              className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              Built for your industry.
-            </h1>
-            <p
-              className="text-zinc-400 text-lg max-w-2xl"
-              style={{ fontFamily: "var(--font-body)" }}
-            >
-              We work with Sonoma County businesses across industries — and we understand the specific tech challenges each one faces.
-            </p>
-          </div>
-        </section>
+      <Section title="When you don't need us" lead="If one of these is you, we'll say so on the phone.">
+        <NamedList items={notForYou} />
+        <SubSection title="Not on the list?">
+          <p className={styles.BODY}>
+            Call and ask. If your office keeps private records and we&apos;re not the right fit, we&apos;ll tell you.{" "}
+            {VISIT_AREA}
+          </p>
+        </SubSection>
+      </Section>
 
-        {/* Industry cards */}
-        <section className="py-20 bg-ink-1">
-          <div className="max-w-4xl mx-auto px-6">
-            <div className="grid sm:grid-cols-2 gap-6">
-              {industries.map((industry) => (
-                <div
-                  key={industry.href}
-                  className="rounded-xl border border-hairline bg-ink-2 p-6 hover:border-copper-dim transition-colors"
-                >
-                  <h2
-                    className="font-bold text-white text-lg mb-2"
-                    style={{ fontFamily: "var(--font-heading)" }}
-                  >
-                    {industry.name}
-                  </h2>
-                  <p
-                    className="text-sm text-zinc-400 mb-4 leading-relaxed"
-                    style={{ fontFamily: "var(--font-body)" }}
-                  >
-                    {industry.desc}
-                  </p>
-                  <Link
-                    href={industry.href}
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-copper-bright hover:text-white transition-colors"
-                    style={{ fontFamily: "var(--font-heading)" }}
-                  >
-                    Learn more <ArrowRight size={13} />
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Don't see your industry CTA strip */}
-        <section className="py-20 bg-ink-0">
-          <div className="max-w-3xl mx-auto px-6 text-center">
-            <h2
-              className="text-3xl font-bold text-white mb-4"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              Don&apos;t see your industry?
-            </h2>
-            <p
-              className="text-zinc-400 mb-8 max-w-xl mx-auto"
-              style={{ fontFamily: "var(--font-body)" }}
-            >
-              We work with all kinds of Sonoma County businesses. If you don&apos;t see your industry, reach out — we&apos;ll tell you honestly if we can help.
-            </p>
-            <Link
-              href="/#contact"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-md font-bold text-ink-0 bg-copper hover:bg-copper-bright transition-colors"
-              style={{ fontFamily: "var(--font-heading)" }}
-            >
-              Get a Free Consultation <ArrowRight size={16} />
-            </Link>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+      <CallToAction check="phone" />
+    </CompliancePage>
   );
 }

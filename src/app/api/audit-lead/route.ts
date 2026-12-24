@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { captureAuditLead } from "@/lib/crm/intake";
+import { auditHandoff, captureAuditLead } from "@/lib/crm/intake";
+import { crmEmailNote, handOffLead, handoffEnabled } from "@/lib/handoff";
 import { withTimeout } from "@/lib/withTimeout";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
 import { htmlText, isPlainEmail, subjectText } from "@/lib/emailText";
@@ -39,6 +40,9 @@ function metricRow(label: string, value: string, score: number | null) {
     </tr>`;
 }
 
+// Leaves room for the CRM retries that run after the response.
+export const maxDuration = 60;
+
 export async function POST(req: NextRequest) {
   try {
     const rl = await rateLimit(`audit-lead:${clientIp(req)}`, { limit: 10, windowSec: 600 });
@@ -58,7 +62,9 @@ export async function POST(req: NextRequest) {
     // a CRM/Redis hiccup never breaks the visitor's report.
     try {
       const auditUrl = siteUrl(auditData?.url) || url;
-      if (auditUrl) {
+      if (auditUrl && handoffEnabled()) {
+        handOffLead(auditHandoff({ email, url: auditUrl, score }));
+      } else if (auditUrl) {
         // Time-boxed so a slow CRM read can't stall the visitor's report
         // (parity with the contact route). The bridge is already non-fatal.
         await withTimeout(
@@ -166,7 +172,7 @@ export async function POST(req: NextRequest) {
           from: "Copper Bay Tech <contact@copperbaytech.com>",
           to: ["contact@copperbaytech.com"],
           subject: `Audit lead: ${email} — score ${score} for ${subjectText(url)}`,
-          html: `<p><strong>Email:</strong> ${htmlText(email)}</p><p><strong>URL:</strong> ${htmlText(url)}</p><p><strong>Score:</strong> ${score}/100</p>`,
+          html: `<p><strong>Email:</strong> ${htmlText(email)}</p><p><strong>URL:</strong> ${htmlText(url)}</p><p><strong>Score:</strong> ${score}/100</p>${crmEmailNote()}`,
         }),
       }),
     ]);

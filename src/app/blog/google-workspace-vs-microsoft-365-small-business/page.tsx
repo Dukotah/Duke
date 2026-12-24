@@ -1,204 +1,132 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import JsonLd, { blogPostingSchema, breadcrumbSchema } from "@/components/JsonLd";
-import ArticleHeader from "@/components/ArticleHeader";
+import GuidePage, { guideMetadata } from "../_guides/GuidePage";
+import { Cite, H, List, P, Src, Table } from "../_guides/pieces";
+import { G } from "../_guides/sources";
 
-export const metadata: Metadata = {
-  title: "Google Workspace vs Microsoft 365: Which Is Right for Your Small Business? | Copper Bay Tech",
-  description:
-    "An honest comparison of Google Workspace and Microsoft 365 for small businesses — pricing, features, and who should use which.",
-  alternates: {
-    canonical: "https://copperbaytech.com/blog/google-workspace-vs-microsoft-365-small-business",
-  },
-  openGraph: {
-    title: "Google Workspace vs Microsoft 365: Which Is Right for Your Small Business? | Copper Bay Tech",
-    description:
-      "An honest comparison of Google Workspace and Microsoft 365 for small businesses — pricing, features, and who should use which.",
-    url: "https://copperbaytech.com/blog/google-workspace-vs-microsoft-365-small-business",
-    siteName: "Copper Bay Tech",
-    type: "article",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-  },
-};
+const SLUG = "google-workspace-vs-microsoft-365-small-business";
+export const metadata = guideMetadata(SLUG);
 
-const googlePros = [
-  "Easier to use — most employees already know Gmail and Google Docs",
-  "Real-time collaboration built in from the ground up (Docs, Sheets, Slides)",
-  "Works entirely in the browser — no software to install or update",
-  "Simpler admin console — easier to manage a small team",
-  "Slightly cheaper at the entry tier ($6/user/month for Business Starter)",
-];
-
-const googleCons = [
-  "Google Docs/Sheets aren't 100% compatible with complex Excel or Word files",
-  "Offline access works but isn't as seamless as desktop apps",
-  "Some industries have compliance concerns about Google's data handling",
-];
-
-const microsoftPros = [
-  "Full desktop versions of Word, Excel, PowerPoint, and Outlook",
-  "Better for complex spreadsheets and documents (advanced Excel features)",
-  "More familiar to employees who've used Office for years",
-  "Strong compliance and regulatory controls (HIPAA, FERPA, etc.)",
-  "Better integration with Windows-based infrastructure",
-];
-
-const microsoftCons = [
-  "More complex to set up and manage",
-  "More expensive at higher tiers ($12.50–$22/user/month for Business plans)",
-  "Desktop apps require installation and regular updates",
-  "SharePoint can be confusing for small teams",
-];
-
-export default function Article() {
+export default function Guide() {
   return (
-    <>
-      <JsonLd schema={blogPostingSchema({ title: "Google Workspace vs Microsoft 365: Which Is Right for Your Small Business?", description: "An honest comparison of Google Workspace and Microsoft 365 for small businesses — pricing, features, and who should use which.", url: "https://copperbaytech.com/blog/google-workspace-vs-microsoft-365-small-business", datePublished: "2026-06-05" })} />
-      <JsonLd schema={breadcrumbSchema([{ name: "Home", url: "https://copperbaytech.com" }, { name: "Blog", url: "https://copperbaytech.com/blog" }, { name: "Google Workspace vs Microsoft 365" }])} />
-      <Nav />
-      <main>
-        <ArticleHeader tag="IT Support" title="Google Workspace vs Microsoft 365: Which Is Right for Your Small Business?" date="June 1, 2026" readTime="5 min read" />
-
-        <section className="py-12 bg-ink-0">
-          <div className="max-w-2xl mx-auto px-6" style={{ fontFamily: "var(--font-body)" }}>
-            <p className="text-lg text-zinc-400 mb-6 leading-relaxed">
-              This is one of the most common questions we hear from small businesses setting up their first real IT infrastructure: Google Workspace or Microsoft 365? Both are solid, both work — the right choice depends on how your team works, not which brand sounds better.
-            </p>
-            <p className="text-zinc-400 mb-10 leading-relaxed">
-              Here&apos;s an honest breakdown of each, including pricing as of 2026.
-            </p>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-2" style={{ fontFamily: "var(--font-heading)" }}>
-              Google Workspace
-            </h2>
-            <p className="text-zinc-400 text-sm mb-6">$6–$18/user/month</p>
-            <p className="text-zinc-400 mb-4 leading-relaxed">
-              Google Workspace (formerly G Suite) includes Gmail, Google Drive, Docs, Sheets, Slides, Meet, and Calendar. Everything is browser-based, which means no software to install and real-time collaboration that actually works.
-            </p>
-
-            <h3 className="font-bold text-white mb-3" style={{ fontFamily: "var(--font-heading)" }}>What Google Workspace does well:</h3>
-            <ul className="space-y-2 mb-6">
-              {googlePros.map((pro) => (
-                <li key={pro} className="flex items-start gap-3 text-sm text-zinc-400">
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-copper flex-shrink-0" />
-                  {pro}
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="font-bold text-white mb-3" style={{ fontFamily: "var(--font-heading)" }}>Where it falls short:</h3>
-            <ul className="space-y-2 mb-10">
-              {googleCons.map((con) => (
-                <li key={con} className="flex items-start gap-3 text-sm text-zinc-400">
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-ink-2/30 flex-shrink-0" />
-                  {con}
-                </li>
-              ))}
-            </ul>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-2" style={{ fontFamily: "var(--font-heading)" }}>
-              Microsoft 365
-            </h2>
-            <p className="text-zinc-400 text-sm mb-6">$6–$22/user/month</p>
-            <p className="text-zinc-400 mb-4 leading-relaxed">
-              Microsoft 365 (formerly Office 365) includes Outlook, Word, Excel, PowerPoint, Teams, SharePoint, and OneDrive. The Business plans include full desktop app installs on up to 5 devices per user.
-            </p>
-
-            <h3 className="font-bold text-white mb-3" style={{ fontFamily: "var(--font-heading)" }}>What Microsoft 365 does well:</h3>
-            <ul className="space-y-2 mb-6">
-              {microsoftPros.map((pro) => (
-                <li key={pro} className="flex items-start gap-3 text-sm text-zinc-400">
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-copper flex-shrink-0" />
-                  {pro}
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="font-bold text-white mb-3" style={{ fontFamily: "var(--font-heading)" }}>Where it falls short:</h3>
-            <ul className="space-y-2 mb-10">
-              {microsoftCons.map((con) => (
-                <li key={con} className="flex items-start gap-3 text-sm text-zinc-400">
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-ink-2/30 flex-shrink-0" />
-                  {con}
-                </li>
-              ))}
-            </ul>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-6" style={{ fontFamily: "var(--font-heading)" }}>
-              Who should use which?
-            </h2>
-
-            <div className="grid sm:grid-cols-2 gap-4 mb-10">
-              <div className="rounded-xl border border-hairline p-5 bg-ink-0">
-                <p className="font-bold text-white mb-3 text-sm" style={{ fontFamily: "var(--font-heading)" }}>Choose Google Workspace if:</p>
-                <ul className="space-y-2">
-                  {[
-                    "Your team collaborates heavily on shared documents",
-                    "You want the simplest possible setup and admin",
-                    "Your employees mostly work in a browser already",
-                    "You're a startup or small team starting fresh",
-                  ].map((item) => (
-                    <li key={item} className="text-xs text-zinc-400 flex items-start gap-2">
-                      <span className="mt-1 w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-xl border border-hairline p-5 bg-ink-0">
-                <p className="font-bold text-white mb-3 text-sm" style={{ fontFamily: "var(--font-heading)" }}>Choose Microsoft 365 if:</p>
-                <ul className="space-y-2">
-                  {[
-                    "Your team relies on advanced Excel or Word features",
-                    "You're in a regulated industry (healthcare, legal, finance)",
-                    "You have Windows-heavy infrastructure",
-                    "Your employees are already deeply familiar with Office",
-                  ].map((item) => (
-                    <li key={item} className="text-xs text-zinc-400 flex items-start gap-2">
-                      <span className="mt-1 w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              Migration doesn&apos;t have to be painful
-            </h2>
-            <p className="text-zinc-400 mb-8 leading-relaxed">
-              Whichever direction you choose, migrating email, files, and user accounts from your old setup is the hardest part. Migrating from Gmail to Outlook (or vice versa) involves more nuance than most guides let on — especially if you have years of email history, shared drives, or calendars to preserve. Getting it wrong means lost data or days of disruption. Getting it right means you&apos;re up and running in a day.
-            </p>
-
-            <div className="mt-10 p-6 rounded-2xl bg-ink-2 text-white">
-              <p className="text-sm font-semibold mb-2 text-copper-bright" style={{ fontFamily: "var(--font-heading)" }}>Not sure which to pick?</p>
-              <p className="text-sm text-white/70 mb-4">
-                We&apos;ll help you decide based on your team&apos;s actual workflows — and handle the migration so nothing gets lost.
-              </p>
-              <Link
-                href="/#contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold text-white bg-copper hover:bg-copper-bright transition-colors"
-                style={{ fontFamily: "var(--font-heading)" }}
-              >
-                We&apos;ll help you migrate <ArrowRight size={14} />
-              </Link>
-            </div>
-
-            <div className="mt-10 pt-8 border-t border-hairline flex flex-col sm:flex-row gap-4 items-center justify-between">
-              <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-zinc-300/50 hover:text-white transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
-                <ArrowLeft size={14} /> Back to Resources
-              </Link>
-              <Link href="/#contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-semibold text-white bg-copper hover:bg-copper-bright transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
-                Free IT Consultation <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <GuidePage
+      slug={SLUG}
+      lead="Both can work for a small tax or health office. Choose Microsoft if you live in Excel and Word, or your main software needs them. Choose Google if you mostly work in a browser and want something simpler. How you set it up matters more than which one you pick."
+      sources={[G.googlePrices, G.microsoftPrices, G.microsoftPlans, G.googleHipaa, G.microsoftHipaa, G.googleTwoStep, G.microsoftTwoStep, G.ftcParts]}
+      related={["why-your-business-needs-mfa", "cloud-vs-local-server-small-business", "how-to-back-up-your-small-business-data"]}
+      next={{ title: "Already using one and not sure it's set up right?" }}
+      sections={[
+        {
+          title: "What they cost",
+          body: (
+            <>
+              <P>
+                These are United States list prices for each person, each month, on a yearly plan. We read them on December 23, 2026.
+                Paying month to month costs more, and there may be a sale for new accounts.
+              </P>
+              <Table
+                caption="List prices by plan"
+                head={["Plan", "Price", "What it adds"]}
+                body={[
+                  ["Google Business Starter", "$7", "Email, calendar and documents, with 30 GB of storage a person"],
+                  ["Google Business Standard", "$14", "More storage, and recorded video meetings"],
+                  ["Google Business Plus", "$22", "Vault, which keeps and searches old email, and more control over devices"],
+                  ["Microsoft 365 Business Basic", "$7", "Email, Teams and storage, with Word and Excel in the browser and on phones"],
+                  ["Microsoft 365 Business Standard", "$14", "Word, Excel and Outlook installed on your computers"],
+                  ["Microsoft 365 Business Premium", "$22", "Control over devices, and a business version of Defender"],
+                ]}
+              />
+              <P>
+                Sources: <Src s={G.googlePrices} />, <Src s={G.microsoftPrices} />{" "}and <Src s={G.microsoftPlans} />. The Microsoft
+                prices include Teams.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "Which one fits",
+          body: (
+            <>
+              <H>Microsoft 365 is likely the better fit if</H>
+              <List
+                items={[
+                  "Your tax or practice software opens Word, Excel or Outlook",
+                  "You have large or complicated spreadsheets",
+                  "Your computers run Windows, and you want to manage them from one place",
+                ]}
+              />
+              <H>Google Workspace is likely the better fit if</H>
+              <List
+                items={[
+                  "Everyone already uses Gmail and is happy with it",
+                  "You often work in the same document at the same time",
+                  "Nobody in the office wants to look after installed programs",
+                ]}
+              />
+              <P>Ask your main software company before you switch. That usually settles it.</P>
+            </>
+          ),
+        },
+        {
+          title: "For health offices",
+          body: (
+            <>
+              <P>
+                If HIPAA covers you, you need a business associate agreement in place before patient information goes in. Both
+                companies offer one, and they handle it differently.
+              </P>
+              <List
+                items={[
+                  <>
+                    Google: an administrator reviews and accepts it in the Admin console. It covers some Google services and not
+                    others, and it doesn&apos;t cover add-ons from other companies. <Cite s={G.googleHipaa} />
+                  </>,
+                  <>
+                    Microsoft: it&apos;s part of the online services agreement for customers HIPAA covers. Check the list of services it
+                    includes. <Cite s={G.microsoftHipaa} />
+                  </>,
+                ]}
+              />
+              <P>Save a copy with your records. The agreement doesn&apos;t set up the account safely. That part is still yours.</P>
+            </>
+          ),
+        },
+        {
+          title: "For tax and mortgage offices",
+          body: (
+            <P>
+              Whichever you choose goes on your vendor list. The FTC rule asks for a second login step, limits on who can open what,
+              and a contract that covers security. <Cite s={G.ftcParts} />{" "}A personal Gmail or Outlook account doesn&apos;t give you a way
+              to control those for the whole office.
+            </P>
+          ),
+        },
+        {
+          title: "Settings to change on day one",
+          body: (
+            <List
+              items={[
+                <>
+                  Turn on the second step for everyone. <Cite s={[G.googleTwoStep, G.microsoftTwoStep]} />
+                </>,
+                "Have two administrators, and don't use those accounts for daily email.",
+                "Stop files from being shared with “anyone with the link.”",
+                "Block automatic forwarding to outside addresses.",
+                "Decide which AI features are on, and who can use them.",
+                "Set up a separate backup. Neither one is a full backup by itself.",
+              ]}
+            />
+          ),
+        },
+        {
+          title: "If you switch",
+          body: (
+            <P>
+              Email, calendars, contacts, shared folders and permissions all have to move, and permissions are the easiest to get
+              wrong. Do it in a slow week. Keep the old account open until everyone has checked their mail, then close it so there
+              isn&apos;t a second copy that nobody watches.
+            </P>
+          ),
+        },
+      ]}
+    />
   );
 }
