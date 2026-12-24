@@ -1,4 +1,5 @@
 import { cfr } from "@/content/compliance/sources";
+import { FTC_OFFICES, HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, List, Named, Numbered, P } from "../_guides/pieces";
 import { G } from "../_guides/sources";
@@ -11,7 +12,7 @@ export default function Guide() {
     <GuidePage
       slug={SLUG}
       lead="Keep more than one copy of your files, keep one of them where your computers can't reach it, and try getting a file back. The last part is the one that gets skipped."
-      sources={[G.irs4557, G.hipaaRisk, G.hhsCloud, G.cisaRansomware, G.oneDriveRestore, G.ftcParts]}
+      sources={[G.irs4557, ...(HEALTH ? [G.hipaaRisk, G.hhsCloud] : []), G.cisaRansomware, G.oneDriveRestore, G.ftcParts]}
       related={["ransomware-protection-small-business", "cloud-vs-local-server-small-business", "first-day-lost-laptop-suspicious-login"]}
       next={{ title: "Not sure your backup works?" }}
       sections={[
@@ -35,12 +36,12 @@ export default function Guide() {
           title: "What the rules say",
           body: (
             <>
-              <P>
+              {HEALTH && <P>
                 If HIPAA covers your office, a backup you can restore from is required, and so is a plan for restoring lost data.{" "}
                 <Cite s={G.hipaaRisk}>164.308(a)(7)</Cite>
-              </P>
+              </P>}
               <P>
-                The FTC rule for tax and mortgage offices doesn&apos;t name backups. The IRS does. It tells tax offices to back up to a
+                The FTC rule for {FTC_OFFICES}{" "}offices doesn&apos;t name backups. The IRS does. It tells tax offices to back up to a
                 secure place that isn&apos;t connected to the network full time, and to encrypt the copies. <Cite s={G.irs4557} />
               </P>
             </>
@@ -55,8 +56,8 @@ export default function Guide() {
                   title: "List what you'd miss",
                   body: (
                     <p>
-                      Client or patient files, tax or practice software data, email, accounting, and x-rays or scans if you have
-                      them. Check the computers where someone saves to the desktop.
+                      Client {HEALTH && "or patient "}files, tax {HEALTH && "or practice "}software data, email, accounting, and{" "}
+                      {HEALTH && "x-rays or "}scans if you have them. Check the computers where someone saves to the desktop.
                     </p>
                   ),
                 },
@@ -65,8 +66,13 @@ export default function Guide() {
                   body: (
                     <p>
                       Use a backup service, not only a synced folder. Set it to run every day by itself and to keep older versions
-                      for at least a month. Health offices need a signed agreement with the company, even if the files are
-                      encrypted. <Cite s={G.hhsCloud} />
+                      for at least a month.
+                      {HEALTH && (
+                        <>
+                          {" "}Health offices need a signed agreement with the company, even if the files are encrypted.{" "}
+                          <Cite s={G.hhsCloud} />
+                        </>
+                      )}
                     </p>
                   ),
                 },
@@ -100,9 +106,13 @@ export default function Guide() {
           body: (
             <>
               <P>
-                CISA, the federal cybersecurity agency, says to test backups regularly and keep them offline. <Cite s={G.cisaRansomware} />{" "}
-                For health offices, testing the plan is part of the rule, marked addressable.{" "}
-                <Cite s={{ label: "164.308(a)(7)(ii)(D)", href: cfr(45, "164.308") }} />
+                CISA, the federal cybersecurity agency, says to test backups regularly and keep them offline. <Cite s={G.cisaRansomware} />
+                {HEALTH && (
+                  <>
+                    {" "}For health offices, testing the plan is part of the rule, marked addressable.{" "}
+                    <Cite s={{ label: "164.308(a)(7)(ii)(D)", href: cfr(45, "164.308") }} />
+                  </>
+                )}
               </P>
               <P>A small test takes a few minutes.</P>
               <List
@@ -125,7 +135,7 @@ export default function Guide() {
           body: (
             <Named
               items={[
-                { name: "Cloud software", body: "Ask your tax or practice software company what they back up, how far back it goes, and how you'd get a copy." },
+                { name: "Cloud software", body: `Ask your tax ${HEALTH ? "or practice " : ""}software company what they back up, how far back it goes, and how you'd get a copy.` },
                 { name: "The backup password", body: "Many services can't recover it for you. Keep it sealed, somewhere other than the office computers." },
                 { name: "Old backup drives", body: "They hold everything the computers do. Wipe or destroy them, and note the date." },
               ]}

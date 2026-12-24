@@ -1,4 +1,5 @@
 import { TextLink } from "@/components/compliance";
+import { HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, H, List, Numbered, P, Src } from "../_guides/pieces";
 import { G } from "../_guides/sources";
@@ -20,8 +21,8 @@ export default function Guide() {
             <>
               <P>
                 The message looks like it&apos;s from someone you deal with. The IRS warns tax offices about ones that pose as a tax
-                software company, a storage service, the IRS or a new client. <Cite s={G.irs4557} />{" "}In a health office it might be
-                an insurer, a lab or a supplier.
+                software company, a storage service, the IRS or a new client. <Cite s={G.irs4557} />
+                {HEALTH && " In a health office it might be an insurer, a lab or a supplier."}
               </P>
               <H>What to do</H>
               <List
@@ -71,7 +72,7 @@ export default function Guide() {
               <H>What to do</H>
               <List
                 items={[
-                  "Walk around and write down what each computer runs. Don't forget the one attached to the scanner or x-ray.",
+                  `Walk around and write down what each computer runs. Don't forget the one attached to the scanner${HEALTH ? " or x-ray" : ""}.`,
                   "Turn on automatic updates for the system and the browser, and restart when they ask.",
                   "Update the router, or replace it if the maker has stopped supporting it.",
                   "Give visitors their own guest Wi-Fi, so their phones and laptops aren't on the office network.",

@@ -11,6 +11,7 @@ vi.mock("@/components/Footer", () => ({ default: () => null }));
 
 import sitemap from "@/app/sitemap";
 import { findCopyProblems, visibleText } from "@/content/compliance/copyRules";
+import { HEALTH, HEALTH_GUIDES } from "@/content/compliance/open";
 import { menuButton } from "@/content/compliance/navigation";
 import { PRICES, dollars } from "@/content/compliance/prices";
 import Index, { metadata as indexMetadata } from "./page";
@@ -42,6 +43,8 @@ describe("the library", () => {
   });
 
   it("offers health readers a call, not the check written for tax offices", () => {
+    if (HEALTH) expect(guides.filter((g) => g.kind === "health").map((g) => `/blog/${g.slug}`)).toEqual(HEALTH_GUIDES);
+    for (const p of HEALTH_GUIDES) expect(menuButton(p).href, p).toBe("/schedule");
     for (const g of guides.filter((g) => g.kind === "health" || g.group === "health")) expect(menuButton(`/blog/${g.slug}`).href, g.slug).toBe("/schedule");
   });
 

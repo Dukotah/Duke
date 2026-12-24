@@ -1,6 +1,8 @@
 // Every price the public site shows. The WISP Check does its sums with these too.
 // Change a number here and it changes everywhere, including structured data.
 
+import { HEALTH, MORTGAGE } from "./open";
+
 /** One-time and monthly prices, in dollars. */
 export const PRICES = {
   setupSmall: 950, // 1 to 3 people
@@ -41,11 +43,13 @@ export const healthPrices: PriceRow[] = [
   moreThanTen,
 ];
 
+const upkeepFor = MORTGAGE ? "Tax or mortgage" : "Tax";
+
 /** Pages for every kind of office: the home page, /pricing and /services. */
-export const allPrices: PriceRow[] = [
+export const allPrices: PriceRow[] = !HEALTH ? officePrices : [
   ...setupRows,
-  { name: "Upkeep", who: "Tax or mortgage, 1 to 3 people", price: dollars(PRICES.upkeepSmall), unit: "a month" },
-  { name: "Upkeep", who: "Tax or mortgage, 4 to 10 people", price: dollars(PRICES.upkeepMid), unit: "a month" },
+  { name: "Upkeep", who: `${upkeepFor}, 1 to 3 people`, price: dollars(PRICES.upkeepSmall), unit: "a month" },
+  { name: "Upkeep", who: `${upkeepFor}, 4 to 10 people`, price: dollars(PRICES.upkeepMid), unit: "a month" },
   { name: "Upkeep", who: "Dental, therapy or chiropractic", price: "Ask for a price", unit: "" },
   moreThanTen,
 ];

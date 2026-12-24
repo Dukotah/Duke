@@ -1,11 +1,13 @@
 // Every guide in the library, once. The index page, the sitemap, each guide's
-// metadata and its dates all read this list.
+// metadata and its dates all read this list. `guides` leaves out the health
+// guides while content/compliance/open.ts holds them back.
 //
 // `posted` is the day the page first went into this site's code. `updated` is
 // the day someone last read the whole guide against its sources. Don't move
 // `updated` for a typo.
 
 import type { OfficeKind } from "@/content/compliance/offices";
+import { HEALTH, TAX_OR_HEALTH, listOpen } from "@/content/compliance/open";
 
 export type Guide = {
   slug: string;
@@ -32,7 +34,7 @@ export type GroupId = (typeof groups)[number]["id"];
 
 const READ = "2026-12-23";
 
-export const guides: Guide[] = [
+const all: Guide[] = [
   {
     slug: "how-to-fill-in-the-irs-security-plan-template",
     title: "How to fill in the free IRS security plan template",
@@ -93,7 +95,7 @@ export const guides: Guide[] = [
     title: "Lost laptop or strange login: what to do on the first day",
     tabTitle: "Lost Laptop or Strange Login: The First Day",
     description:
-      "Steps to take today, what to write down, and who may need to hear from you, with the deadlines for tax and health offices.",
+      `Steps to take today, what to write down, and who may need to hear from you, with the deadlines for ${listOpen("tax", HEALTH && "health")} offices.`,
     group: "everyday",
     kind: "all",
     posted: READ,
@@ -181,7 +183,7 @@ export const guides: Guide[] = [
     title: "Cloud storage or an office server?",
     tabTitle: "Cloud Storage or an Office Server?",
     description:
-      "How each one works for a small tax or health office, what you have to look after either way, and how to decide.",
+      `How each one works for a small ${TAX_OR_HEALTH} office, what you have to look after either way, and how to decide.`,
     group: "choosing",
     kind: "all",
     posted: "2026-05-30",
@@ -192,7 +194,7 @@ export const guides: Guide[] = [
     title: "Google Workspace or Microsoft 365 for a small office",
     tabTitle: "Google Workspace or Microsoft 365?",
     description:
-      "Current list prices, what each plan adds, and the settings that matter most if you hold tax or patient records.",
+      `Current list prices, what each plan adds, and the settings that matter most if you hold ${HEALTH ? "tax or patient" : "tax"} records.`,
     group: "choosing",
     kind: "all",
     posted: "2026-05-30",
@@ -211,8 +213,12 @@ export const guides: Guide[] = [
   },
 ];
 
+export const guides = all.filter((g) => HEALTH || g.group !== "health");
+export const openGroups = groups.filter((x) => guides.some((g) => g.group === x.id));
+
+/** Finds a held guide too, because its page is still built. */
 export function guideBySlug(slug: string): Guide {
-  const guide = guides.find((g) => g.slug === slug);
+  const guide = all.find((g) => g.slug === slug);
   if (!guide) throw new Error(`No guide called ${slug}`);
   return guide;
 }

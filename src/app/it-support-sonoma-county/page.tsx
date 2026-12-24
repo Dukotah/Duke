@@ -11,6 +11,7 @@ import {
   styles,
 } from "@/components/compliance";
 import { EMAIL, HOURS, PHONE, PHONE_HREF, REPLY_TIME } from "@/content/compliance/contact";
+import { OFFICE_KINDS } from "@/content/compliance/open";
 import { SITE_URL } from "@/config/site";
 
 const URL = `${SITE_URL}/it-support-sonoma-county`;
@@ -90,8 +91,8 @@ export default function ItSupportPage() {
         title="Not a client yet?"
         lead={
           <>
-            Our main work now is <TextLink href="/services">security plans and setup</TextLink>{" "}for small tax, health and
-            mortgage offices. If you need general IT help, call and ask. We&apos;ll tell you if it&apos;s something we can
+            Our main work now is <TextLink href="/services">security plans and setup</TextLink>{" "}for small{" "}
+            {OFFICE_KINDS}{" "}offices. If you need general IT help, call and ask. We&apos;ll tell you if it&apos;s something we can
             take on.
           </>
         }

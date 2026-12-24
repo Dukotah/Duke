@@ -17,13 +17,14 @@ import {
 } from "@/components/compliance";
 import { PHONE, PHONE_HREF, VISIT_AREA } from "@/content/compliance/contact";
 import { GAP_VISIT_MAX_OPEN, PRICES, dollars } from "@/content/compliance/prices";
+import { HEALTH, FTC_OFFICES, OFFICE_KINDS } from "@/content/compliance/open";
 import { keeps, services, setupIncludes, wontDo } from "@/content/compliance/services";
 import { SITE_URL } from "@/config/site";
 
 const URL = `${SITE_URL}/services`;
 const TITLE = "Setup, Gap Visit and Upkeep | Copper Bay Tech";
 const DESCRIPTION =
-  "Three services for small tax, health and mortgage offices: write the security plan and set it up, finish the last few items, or keep it current. And what we don't do.";
+  `Three services for small ${OFFICE_KINDS} offices: write the security plan and set it up, finish the last few items, or keep it current. And what we don't do.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -134,8 +135,8 @@ export default function ServicesPage() {
           <>
             <p>Optional, and monthly. Plans go stale when people leave or a new laptop shows up. We check, write down what we saw, and call you if something needs fixing.</p>
             <p>
-              For tax and mortgage offices, {dollars(PRICES.upkeepSmall)} a month for 1 to 3 people and{" "}
-              {dollars(PRICES.upkeepMid)} for 4 to 10. Dental, therapy and chiropractic offices, ask for a price.
+              {HEALTH && `For ${FTC_OFFICES} offices, `}{dollars(PRICES.upkeepSmall)} a month for 1 to 3 people and{" "}
+              {dollars(PRICES.upkeepMid)} for 4 to 10.{HEALTH && " Dental, therapy and chiropractic offices, ask for a price."}
             </p>
           </>
         }

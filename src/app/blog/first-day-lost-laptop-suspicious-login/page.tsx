@@ -1,4 +1,5 @@
 import { TextLink } from "@/components/compliance";
+import { HEALTH, MORTGAGE } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, List, Numbered, P, Src, Table } from "../_guides/pieces";
 import { G } from "../_guides/sources";
@@ -10,8 +11,8 @@ export default function Guide() {
   return (
     <GuidePage
       slug={SLUG}
-      lead="Write down the time, cut off access, then find out what was on it. Call your insurer and an attorney the same day if client or patient information might be involved. Most of what follows can be done from a phone."
-      sources={[G.ftcBreachGuide, G.irsBreach, G.irsLiaison, G.safeguardsWho, G.ftcParts, G.ftcReporting, G.hipaaBreach, G.hhsReport, G.hhsRansomware, G.caBreachLaw, G.caClinics, G.caAttorneyGeneral, G.googleHacked, G.microsoftHacked]}
+      lead={`Write down the time, cut off access, then find out what was on it. Call your insurer and an attorney the same day if client ${HEALTH ? "or patient " : ""}information might be involved. Most of what follows can be done from a phone.`}
+      sources={[G.ftcBreachGuide, G.irsBreach, G.irsLiaison, G.safeguardsWho, G.ftcParts, G.ftcReporting, ...(HEALTH ? [G.hipaaBreach, G.hhsReport, G.hhsRansomware] : []), G.caBreachLaw, ...(HEALTH ? [G.caClinics] : []), G.caAttorneyGeneral, G.googleHacked, G.microsoftHacked]}
       related={["ransomware-protection-small-business", "why-your-business-needs-mfa", "how-to-back-up-your-small-business-data"]}
       next={{
         title: "Get ready before you need this",
@@ -27,8 +28,8 @@ export default function Guide() {
                 to it as you go: what you did, when, and who you spoke to.
               </P>
               <P>
-                The date matters. Under both the FTC rule and HIPAA, the clock starts when anyone in the office knows, not only the
-                owner. HIPAA also counts the day you should have known. <Cite s={[{ ...G.ftcParts, label: "16 CFR 314.4(j)" }, G.hipaaBreach]} />
+                The date matters. Under {HEALTH ? "both the FTC rule and HIPAA" : "the FTC rule"}, the clock starts when anyone in the office knows, not only the
+                owner. {HEALTH && "HIPAA also counts the day you should have known. "}<Cite s={[{ ...G.ftcParts, label: "16 CFR 314.4(j)" }, ...(HEALTH ? [G.hipaaBreach] : [])]} />
               </P>
             </>
           ),
@@ -67,8 +68,13 @@ export default function Guide() {
                         asleep.
                       </p>
                       <p>
-                        For health offices, HHS says a laptop that was encrypted to its standard and fully powered off when it was
-                        lost doesn&apos;t call for breach notices. <Cite s={G.hhsRansomware} />{" "}The FTC rule is about unencrypted
+                        {HEALTH && (
+                          <>
+                            For health offices, HHS says a laptop that was encrypted to its standard and fully powered off when it
+                            was lost doesn&apos;t call for breach notices. <Cite s={G.hhsRansomware} />{" "}
+                          </>
+                        )}
+                        The FTC rule is about unencrypted
                         information, and it counts encrypted information as unencrypted if the key was taken too.{" "}
                         <Cite s={G.safeguardsWho}>16 CFR 314.2(m)</Cite>
                       </p>
@@ -208,9 +214,9 @@ export default function Guide() {
                       As soon as possible, and within 30 days, if 500 or more consumers&apos; unencrypted information was taken.{" "}
                       <Src s={G.ftcReporting}>How to file</Src>
                     </>,
-                    "Tax and mortgage",
+                    MORTGAGE ? "Tax and mortgage" : "Tax offices",
                   ],
-                  [
+                  ...(HEALTH ? [[
                     "Patients",
                     <>Without unreasonable delay, and within 60 days. <Cite s={G.hipaaBreach} /></>,
                     "Offices covered by HIPAA. Paper records count too",
@@ -227,12 +233,12 @@ export default function Guide() {
                     "State health department",
                     <>Within 15 business days. <Cite s={G.caClinics} /></>,
                     "Some state-licensed clinics. Ask your attorney if that's you",
-                  ],
+                  ]] : []),
                 ]}
               />
               <P>
-                If clients live in other states, those states have their own rules. News outlets may also need a notice in a large
-                HIPAA breach.
+                If clients live in other states, those states have their own rules.
+                {HEALTH && " News outlets may also need a notice in a large HIPAA breach."}
               </P>
             </>
           ),

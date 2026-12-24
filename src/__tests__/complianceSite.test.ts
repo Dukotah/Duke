@@ -12,6 +12,8 @@ import NotFound from "@/app/not-found";
 import sitemap from "@/app/sitemap";
 import { findCopyProblems, unpostedPrices, visibleText } from "@/content/compliance/copyRules";
 import { allPrices, dollars, healthPrices, officePrices, PRICES } from "@/content/compliance/prices";
+import { LLMS, LLMS_FULL } from "@/content/compliance/llms";
+import { HEALTH, OFFICE_KINDS } from "@/content/compliance/open";
 import { offices } from "@/content/compliance/offices";
 import { offerFor } from "@/lib/wisp/compare";
 import { DEFAULT_THEME, THEME_CSS, THEME_INIT_SCRIPT, resolveTheme } from "@/lib/theme";
@@ -60,7 +62,7 @@ describe("prices", () => {
   });
 
   it("never reach the files AI tools read, except as posted", () => {
-    for (const f of ["public/llms.txt", "public/llms-full.txt"]) expect(unpostedPrices(readFileSync(f, "utf8"))).toEqual([]);
+    for (const text of [LLMS, LLMS_FULL]) expect(unpostedPrices(text)).toEqual([]);
   });
 
   it("live in one file", () => {
@@ -86,7 +88,8 @@ describe("prices", () => {
 
   it("never post an Upkeep price for health offices", () => {
     expect(healthPrices.filter((p) => p.name === "Upkeep").map((p) => p.price)).toEqual(["Ask for a price"]);
-    expect(allPrices.find((p) => p.name === "Upkeep" && p.who.includes("Dental"))?.price).toBe("Ask for a price");
+    if (HEALTH) expect(allPrices.find((p) => p.name === "Upkeep" && p.who.includes("Dental"))?.price).toBe("Ask for a price");
+    else expect(allPrices).toEqual(officePrices);
     expect(officePrices.filter((p) => p.name === "Upkeep").map((p) => p.price)).toEqual(["$125", "$250"]);
   });
 });
@@ -104,7 +107,7 @@ describe("menu", () => {
 
   it("says who it's for, how to start and how to call before anything else", () => {
     const top = visibleText(home.slice(home.indexOf("<main"), home.indexOf("<section")));
-    expect(top).toMatch(/small tax, health and mortgage offices/);
+    expect(top).toContain(`small ${OFFICE_KINDS} offices`);
     expect(top).toMatch(/Start the free check/);
     expect(top).toMatch(/\(707\) 239-6725/);
   });

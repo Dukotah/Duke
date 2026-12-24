@@ -1,5 +1,7 @@
-// The five kinds of office we work with. The menu, footer and home page all read this list.
+// The five kinds of office this site has pages for. The menu, footer and home page
+// all read `offices`, which leaves out any kind held back in open.ts.
 
+import { HEALTH, MORTGAGE } from "./open";
 import { SOURCES, type Source } from "./sources";
 
 export type OfficeId = "tax" | "dental" | "therapy" | "chiropractic" | "mortgage";
@@ -24,7 +26,7 @@ const HEALTH_RULE =
   "If you send claims to health plans or check coverage electronically, or a billing service does it for you, the HIPAA Security Rule covers you. It asks for a written look at the risks to patient records, and for written policies.";
 const HEALTH_SOURCES: Source[] = [SOURCES.hipaaWho, SOURCES.hipaaRisk, SOURCES.hipaaWritten];
 
-export const offices: Office[] = [
+const all: Office[] = [
   {
     id: "tax",
     kind: "tax",
@@ -71,3 +73,7 @@ export const offices: Office[] = [
     sources: [SOURCES.safeguardsWho, SOURCES.safeguardsRule],
   },
 ];
+
+const open: Record<OfficeKind, boolean> = { tax: true, health: HEALTH, mortgage: MORTGAGE };
+
+export const offices = all.filter((o) => open[o.kind]);

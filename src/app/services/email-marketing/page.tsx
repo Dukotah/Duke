@@ -3,6 +3,7 @@ import {
   ButtonLink, CallToAction, CompliancePage, NamedList, PageHeader, PriceTable, Prose, Section, TextLink,
 } from "@/components/compliance";
 import { BOOKING_URL } from "@/content/compliance/contact";
+import { HEALTH } from "@/content/compliance/open";
 import { unlistedMetadata } from "@/content/compliance/pageMetadata";
 import { newsletterPrices } from "@/content/compliance/prices";
 
@@ -53,7 +54,7 @@ export default function NewsletterPage() {
             directly for its own fee.
           </p>
           <p>
-            Tax and health offices: don&apos;t build a list from client or patient records without checking your rules
+            {HEALTH ? "Tax and health" : "Tax"}{" "}offices: don&apos;t build a list from client {HEALTH && "or patient "}records without checking your rules
             first.
           </p>
         </Prose>

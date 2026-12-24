@@ -1,4 +1,5 @@
 import { TextLink } from "@/components/compliance";
+import { HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, List, Named, P, Table } from "../_guides/pieces";
 import { G } from "../_guides/sources";
@@ -11,7 +12,7 @@ export default function Guide() {
     <GuidePage
       slug={SLUG}
       lead="Managed IT means you pay a company a set fee each month to look after your computers, instead of calling someone when one breaks. A company that does this is often called an MSP, for managed service provider."
-      sources={[G.ftcParts, G.hipaaRisk]}
+      sources={[G.ftcParts, ...(HEALTH ? [G.hipaaRisk] : [])]}
       related={["how-to-choose-an-it-company-sonoma-county", "free-antivirus-vs-managed-security-small-business", "cloud-vs-local-server-small-business"]}
       next={{ title: "Not sure which kind of help you need?" }}
       sections={[
@@ -75,8 +76,8 @@ export default function Guide() {
             <>
               <P>
                 Not by itself. It can handle a lot of what a security plan calls for, like updates and backups. But the FTC rule
-                asks for a written plan, a person in charge and staff training. <Cite s={G.ftcParts} />{" "}HIPAA asks for a risk
-                analysis and written policies. <Cite s={G.hipaaRisk} />
+                asks for a written plan, a person in charge and staff training. <Cite s={G.ftcParts} />
+                {HEALTH && <>{" "}HIPAA asks for a risk analysis and written policies. <Cite s={G.hipaaRisk} /></>}
               </P>
               <P>
                 Ask the company if it does any of those. If it doesn&apos;t, someone in your office has to, or you can hire that part

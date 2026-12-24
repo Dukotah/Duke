@@ -3,6 +3,7 @@ import {
   ButtonLink, CallToAction, CompliancePage, NamedList, PageHeader, PlainList, Prose, Section, TextLink,
 } from "@/components/compliance";
 import { HOME_BASE, HOURS, OWNER, PHONE, PHONE_HREF, REPLY_TIME, VISIT_AREA } from "@/content/compliance/contact";
+import { OFFICE_KINDS } from "@/content/compliance/open";
 import { pageMetadata } from "@/content/compliance/pageMetadata";
 import { wontDo } from "@/content/compliance/services";
 import { BUSINESS_NAME, PHONE_E164, SITE_URL, SOCIAL } from "@/config/site";
@@ -63,7 +64,7 @@ export default function AboutPage() {
     >
       <PageHeader
         title="Copper Bay Tech is one person, Duke Hutcheon"
-        lead="Duke writes security plans with small tax, health and mortgage offices, then helps set up what's in them. When this site says “we,” it means him. The person you talk to is the person who does the work."
+        lead={`Duke writes security plans with small ${OFFICE_KINDS} offices, then helps set up what's in them. When this site says “we,” it means him. The person you talk to is the person who does the work.`}
         actions={
           <>
             <ButtonLink href={PHONE_HREF}>Call {PHONE}</ButtonLink>

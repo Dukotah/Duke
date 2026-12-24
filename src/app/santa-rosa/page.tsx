@@ -4,13 +4,14 @@ import {
 } from "@/components/compliance";
 import { HOURS, PHONE, PHONE_HREF } from "@/content/compliance/contact";
 import { offices } from "@/content/compliance/offices";
+import { OFFICE_KINDS } from "@/content/compliance/open";
 import { pageMetadata } from "@/content/compliance/pageMetadata";
 import { ONE_TIME_RANGE } from "@/content/compliance/prices";
 import { SITE_URL } from "@/config/site";
 
 const PATH = "/santa-rosa";
 const DESCRIPTION =
-  "Copper Bay Tech is based in Santa Rosa. We visit small tax, health and mortgage offices here to write their security plan and set up what's in it.";
+  `Copper Bay Tech is based in Santa Rosa. We visit small ${OFFICE_KINDS} offices here to write their security plan and set up what's in it.`;
 
 export const metadata = pageMetadata({ path: PATH, title: "Office Security Plans in Santa Rosa | Copper Bay Tech", description: DESCRIPTION });
 

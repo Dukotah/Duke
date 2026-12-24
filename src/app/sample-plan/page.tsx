@@ -13,6 +13,7 @@ import {
   styles,
 } from "@/components/compliance";
 import { PHONE, PHONE_HREF } from "@/content/compliance/contact";
+import { HEALTH, MORTGAGE, TAX_ONLY } from "@/content/compliance/open";
 import { SOURCES, type Source } from "@/content/compliance/sources";
 import { SITE_URL } from "@/config/site";
 import {
@@ -53,6 +54,12 @@ export const metadata: Metadata = {
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
 };
+
+const otherOffices = TAX_ONLY
+  ? ""
+  : HEALTH
+    ? ` A dental, therapy${MORTGAGE ? ", chiropractic or mortgage" : " or chiropractic"} office keeps the same kinds of records, but its list follows a different rule and isn't these 15 items.`
+    : " A mortgage office keeps the same kinds of records, but its list isn't these 15 items.";
 
 const PLAN = "Written security plan";
 const LIST = "What's in place and what's open";
@@ -237,7 +244,9 @@ export default function SamplePlanPage() {
 
       <Section
         title="What yours would look like"
-        lead="Yours has your people, your computers and your open items. A dental, therapy, chiropractic or mortgage office keeps the same kinds of records, but its list follows a different rule and isn't these 15 items."
+        lead={`Yours has your people, your computers and your open items.${
+          otherOffices
+        }`}
       >
         <ResponsibilityNote kind="tax" />
         <SourcesLine sources={[SOURCES.safeguardsRule, SOURCES.irsTemplate, SOURCES.caBreachLaw, taxPrivacyRule]} />

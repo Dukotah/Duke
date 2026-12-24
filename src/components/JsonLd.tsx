@@ -19,6 +19,7 @@ import {
   OPENING_HOURS,
 } from "@/config/site";
 import { ONE_TIME_RANGE, dollars } from "@/content/compliance/prices";
+import { OFFICE_NAMES } from "@/content/compliance/open";
 import { services } from "@/content/compliance/services";
 
 // Local aliases keep the builders below terse; identity now flows from the
@@ -47,7 +48,7 @@ export function localBusinessSchema(): Json {
     "@id": `${SITE}/#business`,
     name: BUSINESS_NAME,
     description:
-      "Written security plans and setup for small tax, dental, therapy, chiropractic and mortgage offices. A one-person firm based in Santa Rosa, California.",
+      `Written security plans and setup for small ${OFFICE_NAMES} offices. A one-person firm based in Santa Rosa, California.`,
     url: SITE,
     telephone: PHONE,
     email: EMAIL,

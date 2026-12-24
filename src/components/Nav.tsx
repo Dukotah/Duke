@@ -154,8 +154,9 @@ export default function Nav() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center lg:flex">
-          <OfficeMenu pathname={pathname} />
-          {mainLinks.map((l) => (
+          {/* A list of one isn't worth a menu. */}
+          {whoWeHelp.length > 1 && <OfficeMenu pathname={pathname} />}
+          {[...(whoWeHelp.length > 1 ? [] : whoWeHelp), ...mainLinks].map((l) => (
             <Link
               key={l.href}
               href={l.href}

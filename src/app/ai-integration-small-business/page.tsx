@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ButtonLink, CallToAction, CompliancePage, NamedList, PageHeader, Section, TextLink } from "@/components/compliance";
 import { BOOKING_URL } from "@/content/compliance/contact";
+import { HEALTH } from "@/content/compliance/open";
 import { unlistedMetadata } from "@/content/compliance/pageMetadata";
 
 // Reachable by its address only. Not in the menu or sitemap, and kept out of search.
@@ -18,7 +19,7 @@ const jobs = [
 
 const limits = [
   { name: "It makes mistakes", body: "Any AI tool can be wrong and sound sure. Keep a person in charge of anything that matters." },
-  { name: "Private files need care", body: "Don't put client or patient information into a tool until you've checked its contract and the rule for your office." },
+  { name: "Private files need care", body: `Don't put client ${HEALTH ? "or patient " : ""}information into a tool until you've checked its contract and the rule for your office.` },
 ];
 
 export default function AiPage() {
@@ -40,8 +41,8 @@ export default function AiPage() {
       <Section tint title="Before you use one">
         <NamedList items={limits} />
         <p className="max-w-[65ch] leading-relaxed text-zinc-300">
-          We wrote a guide for <TextLink href="/blog/ai-for-professional-services-sonoma-county">tax offices</TextLink>{" "}
-          and one for <TextLink href="/blog/ai-for-healthcare-practices-sonoma-county">health offices</TextLink>.
+          We wrote a guide for <TextLink href="/blog/ai-for-professional-services-sonoma-county">tax offices</TextLink>
+          {HEALTH && <>{" "}and one for <TextLink href="/blog/ai-for-healthcare-practices-sonoma-county">health offices</TextLink></>}.
         </p>
       </Section>
       <CallToAction check="phone" title="Talk it through" body="Call, or book a time. The first call is free, and any work is priced in writing first." />

@@ -4,6 +4,12 @@
 // A page with no close match isn't listed, so it returns "not found". Google
 // advises against sending many old pages to one unrelated page.
 // src/__tests__/siteMap.test.ts checks all of this.
+//
+// Pages held back in content/compliance/open.ts, and old addresses that lead to
+// one, go to /industries for now. Those are temporary, so browsers and search
+// engines don't keep them after the page opens.
+
+import { heldPages } from "../content/compliance/open";
 
 const towns = [
   "bodega-bay", "cotati", "glen-ellen", "guerneville", "healdsburg", "novato",
@@ -54,6 +60,12 @@ const moved: Record<string, string[]> = {
   ],
 };
 
-export const redirects = Object.entries(moved).flatMap(([destination, sources]) =>
-  sources.map((source) => ({ source, destination, permanent: true })),
-);
+const HELD_TO = "/industries";
+
+export const redirects = [
+  ...Object.entries(moved).flatMap(([destination, sources]) => {
+    const held = heldPages.includes(destination);
+    return sources.map((source) => ({ source, destination: held ? HELD_TO : destination, permanent: !held }));
+  }),
+  ...heldPages.map((source) => ({ source, destination: HELD_TO, permanent: false })),
+];

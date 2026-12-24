@@ -14,6 +14,7 @@ import WhoWeHelp, { metadata as whoWeHelp } from "./industries/page";
 import { findCopyProblems, unpostedPrices, visibleText } from "@/content/compliance/copyRules";
 import { PRICES, dollars } from "@/content/compliance/prices";
 import { SITE_URL } from "@/config/site";
+import { HEALTH, heldPages } from "@/content/compliance/open";
 import { menuButton } from "@/content/compliance/navigation";
 import sitemap from "./sitemap";
 
@@ -33,10 +34,10 @@ describe.each(pages)("$path", ({ path, kind, html, meta }) => {
     expect(unpostedPrices(html)).toEqual([]);
   });
 
-  it("has one main heading, its own canonical address and a place in the sitemap", () => {
+  it("has one main heading, its own canonical address and a place in the sitemap unless held", () => {
     expect(html.match(/<h1/g)).toHaveLength(1);
     expect(meta.alternates?.canonical).toBe(`${SITE_URL}${path}`);
-    expect(sitemap().filter((r) => r.url.endsWith(path))).toHaveLength(1);
+    expect(sitemap().filter((r) => r.url.endsWith(path))).toHaveLength(heldPages.includes(path) ? 0 : 1);
   });
 
   it("offers a call, not the check written for tax offices", () => {
@@ -79,7 +80,7 @@ describe("the office pages together", () => {
     const [, t, c, , all] = pages.map((p) => text(p.html));
     expect(t).toMatch(/cash-only practices may fall outside HIPAA. Check/);
     expect(c).toMatch(/HIPAA may not cover you.*Check before you count on it/);
-    expect(all).toMatch(/cash-only offices may fall outside it and should check/);
+    if (HEALTH) expect(all).toMatch(/cash-only offices may fall outside it and should check/);
   });
 
   it("never send a health office to the online check", () => {

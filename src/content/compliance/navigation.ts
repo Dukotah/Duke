@@ -2,6 +2,7 @@
 
 import { BOOKING_URL, CHECK_URL } from "./contact";
 import { offices } from "./offices";
+import { HEALTH_GUIDES, HEALTH_PAGES, MORTGAGE_PAGES } from "./open";
 
 export type NavLink = { label: string; href: string };
 
@@ -15,13 +16,7 @@ export const mainLinks: NavLink[] = [
   { label: "About", href: "/about" },
 ];
 
-// Listed here, not read from the guide library, so the library stays out of every
-// page's scripts. guides.test.ts checks that no health guide is missing.
-const healthGuides = [
-  "/blog/hipaa-security-checklist-sonoma-county-healthcare",
-  "/blog/ai-for-healthcare-practices-sonoma-county",
-];
-const notForTheCheck = [...offices.filter((o) => o.kind !== "tax").map((o) => o.href), "/industries", ...healthGuides];
+const notForTheCheck = [...HEALTH_PAGES, ...MORTGAGE_PAGES, "/industries", ...HEALTH_GUIDES];
 
 /**
  * The menu's main button. The online check asks tax questions, so health and

@@ -1,4 +1,5 @@
 import { TextLink } from "@/components/compliance";
+import { FTC_OFFICES, HEALTH, TAX_ONLY } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, List, P, Table } from "../_guides/pieces";
 import { G } from "../_guides/sources";
@@ -11,7 +12,7 @@ export default function Guide() {
     <GuidePage
       slug={SLUG}
       lead="The antivirus that comes with Windows is a real one, and for one or two well-kept computers it may be all the antivirus you need. What it can't do is look after your passwords, backups or old accounts. Paying for more antivirus won't fix those either."
-      sources={[G.irs4557, G.ftcParts, G.hipaaRisk, G.microsoftPlans]}
+      sources={[G.irs4557, G.ftcParts, ...(HEALTH ? [G.hipaaRisk] : []), G.microsoftPlans]}
       related={["small-business-cybersecurity-threats-sonoma-county", "what-is-managed-it-support", "how-to-back-up-your-small-business-data"]}
       sections={[
         {
@@ -65,7 +66,7 @@ export default function Guide() {
                   ["One or two computers, one person", "The built-in antivirus, automatic updates, encryption and a tested backup"],
                   ["Several people, no IT help", "The same, plus a business version that shows every computer in one list"],
                   [
-                    "5,000 or more consumers on file, for a tax or mortgage office",
+                    `5,000 or more consumers on file${TAX_ONLY ? "" : `, for a ${FTC_OFFICES.replace(" and ", " or ")} office`}`,
                     <>
                       The FTC rule asks for continuous monitoring, or yearly and six-month testing.{" "}
                       <Cite s={G.ftcParts}>314.4(d)(2)</Cite>
@@ -82,10 +83,16 @@ export default function Guide() {
           ),
         },
         {
-          title: "Do the rules name a product?",
+          title: HEALTH ? "Do the rules name a product?" : "Does the FTC rule name a product?",
           body: (
             <P>
-              No. HIPAA talks about guarding against harmful software, and marks it addressable. <Cite s={G.hipaaRisk}>164.308(a)(5)</Cite>{" "}
+              No.{" "}
+              {HEALTH && (
+                <>
+                  HIPAA talks about guarding against harmful software, and marks it addressable.{" "}
+                  <Cite s={G.hipaaRisk}>164.308(a)(5)</Cite>{" "}
+                </>
+              )}
               The FTC rule talks about watching for misuse and testing that your protections work. <Cite s={G.ftcParts}>314.4(c)(8) and (d)</Cite>{" "}
               If a seller tells you a rule calls for their brand, ask them to show you where.
             </P>

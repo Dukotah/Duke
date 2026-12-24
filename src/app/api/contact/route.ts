@@ -140,14 +140,14 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify({
           from: "Duke @ Copper Bay Tech <contact@copperbaytech.com>",
           to: [email],
-          subject: "Got your message — Copper Bay Tech",
+          subject: "Copper Bay Tech got your message",
           html: `
             <p>Hi ${greetingName(name)},</p>
-            <p>Thanks for reaching out — I got your message and will be back to you within one business day.</p>
-            <p>If anything's urgent, feel free to call or text me directly at <strong>(707) 239-6725</strong>.</p>
-            <p>Talk soon,<br>Duke<br>Copper Bay Tech · Sonoma County, CA</p>
+            <p>Thanks for getting in touch. I got your message and will get back to you within one business day.</p>
+            <p>If it can't wait, call or text me at <strong>(707) 239-6725</strong>. Please don't reply with passwords, or anything about a client or patient.</p>
+            <p>Duke<br>Copper Bay Tech, Santa Rosa, California</p>
             <hr style="border:none;border-top:1px solid #eee;margin:20px 0">
-            <p style="font-size:12px;color:#999;">Copper Bay Tech · Sonoma County, CA · copperbaytech.com</p>
+            <p style="font-size:12px;color:#999;">Written security plans and setup for small offices. copperbaytech.com</p>
           `,
         }),
       }),

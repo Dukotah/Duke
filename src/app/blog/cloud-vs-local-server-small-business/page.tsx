@@ -1,4 +1,5 @@
 import { TextLink } from "@/components/compliance";
+import { HEALTH, listOpen, MORTGAGE } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, List, Numbered, P, Table } from "../_guides/pieces";
 import { G } from "../_guides/sources";
@@ -11,7 +12,7 @@ export default function Guide() {
     <GuidePage
       slug={SLUG}
       lead="For most offices of ten or fewer, cloud storage is less to look after. An office server still makes sense if a program you depend on needs one, or if your internet isn't reliable. Neither one is safe by itself."
-      sources={[G.ftcParts, G.hipaaPhysical, G.hipaaTechnical, G.hhsCloud]}
+      sources={[G.ftcParts, ...(HEALTH ? [G.hipaaPhysical, G.hipaaTechnical, G.hhsCloud] : [])]}
       related={["how-to-back-up-your-small-business-data", "google-workspace-vs-microsoft-365-small-business", "how-to-choose-an-it-company-sonoma-county"]}
       next={{ title: "Want a second opinion on your setup?" }}
       sections={[
@@ -20,12 +21,12 @@ export default function Guide() {
           body: (
             <>
               <P>
-                An office server is a computer in your building that holds the files everyone shares. Sometimes it also runs your tax
-                or practice software.
+                An office server is a computer in your building that holds the files everyone shares. Sometimes it also runs your tax{" "}
+                {HEALTH && "or practice "}software.
               </P>
               <P>
                 With cloud storage, those files are on another company&apos;s computers and you reach them over the internet. Microsoft
-                365, Google Workspace and a lot of tax and practice software work this way.
+                365, Google Workspace and a lot of tax {HEALTH && "and practice "}software work this way.
               </P>
             </>
           ),
@@ -69,16 +70,16 @@ export default function Guide() {
             <List
               items={[
                 <>
-                  Tax and mortgage offices: the storage company is one of your vendors. Check that it can protect client
+                  {listOpen("Tax", MORTGAGE && "mortgage")}{" "}offices: the storage company is one of your vendors. Check that it can protect client
                   information, and that the contract says so. <Cite s={G.ftcParts}>314.4(f)</Cite>
                 </>,
-                <>
+                HEALTH && <>
                   Health offices covered by HIPAA: get a business associate agreement first. HHS says you need one even if the
                   company holds only encrypted files and can&apos;t open them. <Cite s={G.hhsCloud} />
                 </>,
-                "Use a business account. Don't keep client or patient files in someone's personal one.",
+                `Use a business account. Don't keep client ${HEALTH ? "or patient " : ""}files in someone's personal one.`,
                 "Look at the sharing settings. Turn off links that anyone can open.",
-              ]}
+              ].filter((i) => i !== false)}
             />
           ),
         },
@@ -88,8 +89,12 @@ export default function Guide() {
             <List
               items={[
                 <>
-                  Lock the room or cabinet. For health offices, limiting who can get to the equipment is part of the rule.{" "}
-                  <Cite s={G.hipaaPhysical} />
+                  Lock the room or cabinet.
+                  {HEALTH && (
+                    <>
+                      {" "}For health offices, limiting who can get to the equipment is part of the rule. <Cite s={G.hipaaPhysical} />
+                    </>
+                  )}
                 </>,
                 "Encrypt its drives, and the backup drives too.",
                 "Name the person who installs updates, and have them write down when.",
@@ -105,7 +110,7 @@ export default function Guide() {
             <Numbered
               items={[
                 { title: "Ask your main software company", body: <p>Some programs need a server. Others have an online version, and it may cost more or do less.</p> },
-                { title: "Test your internet on a busy day", body: <p>If you work with x-rays or large scans, try opening and saving one from the cloud before you commit.</p> },
+                { title: "Test your internet on a busy day", body: <p>If you work with {HEALTH && "x-rays or "}large scans, try opening and saving one from the cloud before you commit.</p> },
                 { title: "Add up five years", body: <p>Put the monthly fees on one side. Put the server, its replacement and the person who looks after it on the other.</p> },
                 { title: "Consider using both", body: <p>Keep the server for the one program that needs it, and move email and documents to the cloud.</p> },
               ]}

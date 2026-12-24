@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import StickyCTA from "@/components/StickyCTA";
 import AttributionTracker from "@/components/AttributionTracker";
 import { ToolThemeToggle } from "@/components/ThemeToggle";
+import { HEALTH, OFFICE_KINDS, OFFICE_NAMES, listOpen, MORTGAGE } from "@/content/compliance/open";
 import { DEFAULT_THEME, THEME_CSS, THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -30,9 +31,12 @@ export const viewport: Viewport = {
     viewportFit: "cover",
 };
 
-const TITLE = "Security Plans for Small Tax and Health Offices | Copper Bay Tech";
+// Short enough for search results, so it names two kinds of office at most.
+const TITLE = HEALTH
+    ? "Security Plans for Small Tax and Health Offices | Copper Bay Tech"
+    : `Written Security Plans for Small ${listOpen("Tax", MORTGAGE && "Mortgage")} Offices | Copper Bay Tech`;
 const DESCRIPTION =
-    "We write your office's security plan with you, then set up what's in it. For small tax, dental, therapy, chiropractic and mortgage offices in Sonoma and Marin.";
+    `We write your office's security plan with you, then set up what's in it. For small ${OFFICE_NAMES} offices in Sonoma and Marin.`;
 
 export const metadata: Metadata = {
     metadataBase: new URL("https://copperbaytech.com"),
@@ -69,7 +73,7 @@ export const metadata: Metadata = {
                       url: "/og-image.png",
                       width: 1200,
                       height: 630,
-                      alt: "Copper Bay Tech. Written security plans for small tax, health and mortgage offices.",
+                      alt: `Copper Bay Tech. Written security plans for small ${OFFICE_KINDS} offices.`,
             },
                 ],
     },

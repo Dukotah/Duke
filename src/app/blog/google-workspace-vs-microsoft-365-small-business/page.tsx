@@ -1,3 +1,4 @@
+import { FTC_OFFICES, HEALTH, TAX_OR_HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, H, List, P, Src, Table } from "../_guides/pieces";
 import { G } from "../_guides/sources";
@@ -9,8 +10,8 @@ export default function Guide() {
   return (
     <GuidePage
       slug={SLUG}
-      lead="Both can work for a small tax or health office. Choose Microsoft if you live in Excel and Word, or your main software needs them. Choose Google if you mostly work in a browser and want something simpler. How you set it up matters more than which one you pick."
-      sources={[G.googlePrices, G.microsoftPrices, G.microsoftPlans, G.googleHipaa, G.microsoftHipaa, G.googleTwoStep, G.microsoftTwoStep, G.ftcParts]}
+      lead={`Both can work for a small ${TAX_OR_HEALTH} office. Choose Microsoft if you live in Excel and Word, or your main software needs them. Choose Google if you mostly work in a browser and want something simpler. How you set it up matters more than which one you pick.`}
+      sources={[G.googlePrices, G.microsoftPrices, G.microsoftPlans, ...(HEALTH ? [G.googleHipaa, G.microsoftHipaa] : []), G.googleTwoStep, G.microsoftTwoStep, G.ftcParts]}
       related={["why-your-business-needs-mfa", "cloud-vs-local-server-small-business", "how-to-back-up-your-small-business-data"]}
       next={{ title: "Already using one and not sure it's set up right?" }}
       sections={[
@@ -48,7 +49,7 @@ export default function Guide() {
               <H>Microsoft 365 is likely the better fit if</H>
               <List
                 items={[
-                  "Your tax or practice software opens Word, Excel or Outlook",
+                  `Your tax ${HEALTH ? "or practice " : ""}software opens Word, Excel or Outlook`,
                   "You have large or complicated spreadsheets",
                   "Your computers run Windows, and you want to manage them from one place",
                 ]}
@@ -65,7 +66,7 @@ export default function Guide() {
             </>
           ),
         },
-        {
+        ...(HEALTH ? [{
           title: "For health offices",
           body: (
             <>
@@ -88,9 +89,9 @@ export default function Guide() {
               <P>Save a copy with your records. The agreement doesn&apos;t set up the account safely. That part is still yours.</P>
             </>
           ),
-        },
+        }] : []),
         {
-          title: "For tax and mortgage offices",
+          title: `For ${FTC_OFFICES} offices`,
           body: (
             <P>
               Whichever you choose goes on your vendor list. The FTC rule asks for a second login step, limits on who can open what,

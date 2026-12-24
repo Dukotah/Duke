@@ -17,6 +17,7 @@ import {
   styles,
 } from "@/components/compliance";
 import { PHONE, PHONE_HREF } from "@/content/compliance/contact";
+import { HEALTH, MORTGAGE, OFFICE_KINDS, TAX_ONLY, listOpen } from "@/content/compliance/open";
 import { offices } from "@/content/compliance/offices";
 import { ONE_TIME_RANGE } from "@/content/compliance/prices";
 import { sharedQuestions } from "@/content/compliance/questions";
@@ -28,7 +29,9 @@ import { SAFEGUARDS_VS_HIPAA } from "./content";
 const URL = `${SITE_URL}/cybersecurity-small-business`;
 const TITLE = "Computer Security for Small Offices | Copper Bay Tech";
 const DESCRIPTION =
-  "Seven things to check in a small office, how the FTC and HIPAA security rules differ, and what to do first if something looks wrong. With links to the rules.";
+  `Seven things to check in a small office, ${
+    HEALTH ? "how the FTC and HIPAA security rules differ" : "what the FTC security rule asks for"
+  }, and what to do first if something looks wrong. With links to the ${HEALTH ? "rules" : "rule"}.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -60,7 +63,7 @@ const checks = [
 ];
 
 const firstSteps: Step[] = [
-  { title: "Take the computer off the internet", body: "Unplug the cable or turn off its Wi-Fi. Leave it on, and don't delete anything. If it runs equipment in use on a patient, look after the patient first. If a laptop or phone is lost, lock it from another device." },
+  { title: "Take the computer off the internet", body: `Unplug the cable or turn off its Wi-Fi. Leave it on, and don't delete anything.${HEALTH ? " If it runs equipment in use on a patient, look after the patient first." : ""} If a laptop or phone is lost, lock it from another device.` },
   { title: "Write down the time and what you saw", body: "A few lines on paper will do." },
   { title: "Get help", body: "Call your IT person from a different phone or computer. If money may have gone to the wrong place, call your bank first." },
   { title: "Change passwords from a different computer", body: "Start with email." },
@@ -78,7 +81,7 @@ const questions = [
     a: "No. Upkeep is a monthly check. If you need someone watching day and night, you need a bigger firm, and we'll say so.",
   },
   {
-    q: "We're not a tax, health or mortgage office. Can you still help?",
+    q: `We're not a ${OFFICE_KINDS.replace(" and ", " or ")} office. Can you still help?`,
     a: "Call and ask. The seven checks on this page fit any small office. The rules on this page may not, and we'll tell you if we don't know yours.",
   },
 ];
@@ -114,14 +117,15 @@ export default function SecurityPage() {
 
       <Section
         tint
-        title="What the two rules ask for"
+        title={HEALTH ? "What the two rules ask for" : "What the FTC rule asks for"}
         lead={
           <>
             <p>
-              Tax preparers and mortgage brokers follow the FTC Safeguards Rule. Health offices that send claims to health
-              plans or check coverage electronically, or have a billing service do it, follow the HIPAA Security Rule.
+              {listOpen("Tax preparers", MORTGAGE && "mortgage brokers")}{" "}follow the FTC Safeguards Rule.
+              {HEALTH &&
+                " Health offices that send claims to health plans or check coverage electronically, or have a billing service do it, follow the HIPAA Security Rule."}
             </p>
-            <p>They overlap, but they aren&apos;t the same. Each entry links to the rule.</p>
+            <p>{HEALTH && "They overlap, but they aren't the same. "}Each entry links to the rule.</p>
           </>
         }
       >
@@ -129,10 +133,10 @@ export default function SecurityPage() {
           {SAFEGUARDS_VS_HIPAA.map((r) => (
             <section key={r.topic} className="py-6">
               <h3 className={styles.H3}>{r.topic}</h3>
-              <dl className="mt-2.5 grid gap-x-10 gap-y-4 md:grid-cols-2">
-                {[{ rule: "FTC rule", ...r.ftc }, { rule: "HIPAA", ...r.hipaa }].map((side) => (
+              <dl className={`mt-2.5 grid gap-x-10 gap-y-4 ${HEALTH ? "md:grid-cols-2" : ""}`}>
+                {[{ rule: "FTC rule", ...r.ftc }, ...(HEALTH ? [{ rule: "HIPAA", ...r.hipaa }] : [])].map((side) => (
                   <div key={side.rule}>
-                    <dt className="text-[0.9375rem] font-semibold text-zinc-400">{side.rule}</dt>
+                    <dt className={HEALTH ? "text-[0.9375rem] font-semibold text-zinc-400" : "sr-only"}>{side.rule}</dt>
                     <dd className="mt-0.5 leading-relaxed text-zinc-300">
                       {side.says}{" "}
                       <span className="block text-sm">
@@ -145,7 +149,7 @@ export default function SecurityPage() {
             </section>
           ))}
         </div>
-        <SubSection title="Read more for your office">
+        <SubSection title={TAX_ONLY ? "Read more" : "Read more for your office"}>
           <OfficeList items={offices} />
         </SubSection>
       </Section>
@@ -170,10 +174,9 @@ export default function SecurityPage() {
           read={ALL_SOURCES_READ}
           sources={[
             SOURCES.safeguardsRule,
-            SOURCES.hipaaWho,
-            SOURCES.hipaaRisk,
-            { label: "45 CFR 164.312", href: cfr(45, "164.312") },
-            SOURCES.hipaaWritten,
+            ...(HEALTH
+              ? [SOURCES.hipaaWho, SOURCES.hipaaRisk, { label: "45 CFR 164.312", href: cfr(45, "164.312") }, SOURCES.hipaaWritten]
+              : []),
             SOURCES.caBreachLaw,
             FTC_BREACH_GUIDE,
             IRS_4557,

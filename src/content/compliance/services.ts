@@ -1,6 +1,8 @@
 // What we sell, how it goes, what the office keeps, and what we don't do.
 // These lists are used on several pages. Don't retype them in a page.
 
+import { HEALTH } from "./open";
+
 export type NamedText = { name: string; body: string };
 export type Step = { title: string; body: string };
 
@@ -23,7 +25,7 @@ export const services: NamedText[] = [
 /** What the written plan covers. */
 export const planCovers: string[] = [
   "Who is in charge of security in your office",
-  "Where client or patient information is kept, and who can open it",
+  `Where client ${HEALTH ? "or patient " : ""}information is kept, and who can open it`,
   "What could go wrong, and what you do about each thing",
   "How your staff log in, send files and get rid of old ones",
   "Who to call if a laptop or a file goes missing",

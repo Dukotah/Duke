@@ -102,13 +102,24 @@ Need a new piece? Keep it in your own page folder unless two pages use it.
 |---|---|
 | `prices.ts` | Every price. The WISP Check uses it too. Never type a price into a page |
 | `services.ts` | Services, the five stages, what the plan covers, what you keep, what we don't do |
-| `offices.ts` | The five office types, with their rule and sources |
+| `open.ts` | Which offices the site is open to. Health and mortgage are held until their setting is "on" |
+| `offices.ts` | The five office types, with their rule and sources. `offices` lists the open ones |
+| `llms.ts` | What `/llms.txt` and `/llms-full.txt` say |
 | `questions.ts` | Questions that fit any office |
 | `sources.ts` | Links to rules. `cfr(45, "164.308")` makes one |
 | `notes.ts` | The "stays responsible" notes |
 | `contact.ts` | Phone, email, hours, the check and booking links |
 | `navigation.ts` | The menu and footer links |
 | `copyRules.ts` | `findCopyProblems(html)`, for tests |
+
+## Opening health or mortgage
+
+Both are held by default, so the site speaks to tax offices only. Their pages redirect to `/industries` for now, and nothing links to them.
+
+- `NEXT_PUBLIC_HEALTH_OFFICES=on` opens dental, therapy, chiropractic and the health guides.
+- `NEXT_PUBLIC_MORTGAGE_OFFICES=on` opens mortgage.
+
+Set it where the site is built, then redeploy. Any other value means held. When you write words that offer work to, or state a rule for, a held kind of office, put them behind `HEALTH` or `MORTGAGE` from `open.ts`. Warnings such as "please don't send anything about a client or patient" stay either way. `src/__tests__/heldOffices.test.ts` checks all four combinations. A social image for each is in `public/og`, served by `next.config.ts`.
 
 ## Look
 
@@ -132,7 +143,7 @@ Need a new piece? Keep it in your own page folder unless two pages use it.
 
 ## Adding, moving or removing a page
 
-- A new page goes in `src/app/sitemap.ts` and `public/llms-full.txt`, and something on the site links to it.
+- A new page goes in `src/app/sitemap.ts` and `src/content/compliance/llms.ts`, and something on the site links to it.
 - A page that moves goes in `src/config/redirects.ts`, pointing straight at the final page. Delete its files.
 - A page with no close match just goes. Its address returns "not found."
 - For a page people can open by address but not find, use `unlistedMetadata` and add it to the list in `src/__tests__/siteMap.test.ts`. That test checks all of this.

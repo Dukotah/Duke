@@ -3,13 +3,14 @@ import Link from "next/link";
 import { breadcrumbSchema } from "@/components/JsonLd";
 import { CallToAction, CompliancePage, PageHeader, Section } from "@/components/compliance";
 import { BODY, H3, LINK, SMALL } from "@/components/compliance/styles";
+import { HEALTH, TAX_OR_HEALTH } from "@/content/compliance/open";
 import { SITE_URL } from "@/config/site";
-import { groups, guides, longDate } from "./_guides/library";
+import { guides, longDate, openGroups } from "./_guides/library";
 
 const URL = `${SITE_URL}/blog`;
-const TITLE = "Security Guides for Tax and Health Offices | Copper Bay Tech";
+const TITLE = `Security Guides for ${HEALTH ? "Tax and Health" : "Small Tax"} Offices | Copper Bay Tech`;
 const DESCRIPTION =
-  "Plain guides to security plans, logins, backups and bad days, written for small tax and health offices. The rules are linked, so you can check us.";
+  `Plain guides to security plans, logins, backups and bad days, written for small ${TAX_OR_HEALTH.replace(" or ", " and ")} offices. The rules are linked, so you can check us.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -51,7 +52,7 @@ export default function GuidesPage() {
         title="Security guides for small offices"
         lead="Written for the person who runs the office, not for a computer expert. Where a guide says what a rule asks for, it links to the rule. You can do everything in here without hiring us."
       />
-      {groups.map((group) => (
+      {openGroups.map((group) => (
         <Section key={group.id} title={group.title}>
           <ul className="divide-y divide-hairline border-y border-hairline">
             {guides

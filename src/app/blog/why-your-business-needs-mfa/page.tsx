@@ -1,4 +1,5 @@
 import { TextLink } from "@/components/compliance";
+import { FTC_OFFICES, HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, H, List, Named, Numbered, P } from "../_guides/pieces";
 import { G } from "../_guides/sources";
@@ -10,8 +11,8 @@ export default function Guide() {
   return (
     <GuidePage
       slug={SLUG}
-      lead="A second step means a password alone won't open the account. You also need something you have, like your phone or a small key. Start with email, then do every program that holds client or patient records."
-      sources={[G.ftcParts, G.safeguardsWho, G.hipaaTechnical, G.cisaRansomware, G.irs4557, G.googleTwoStep, G.microsoftTwoStep]}
+      lead={`A second step means a password alone won't open the account. You also need something you have, like your phone or a small key. Start with email, then do every program that holds client ${HEALTH ? "or patient " : ""}records.`}
+      sources={[G.ftcParts, G.safeguardsWho, ...(HEALTH ? [G.hipaaTechnical] : []), G.cisaRansomware, G.irs4557, G.googleTwoStep, G.microsoftTwoStep]}
       related={["seasonal-staff-logins-tax-season", "small-business-cybersecurity-threats-sonoma-county", "first-day-lost-laptop-suspicious-login"]}
       next={{ title: "See which of your logins still need one" }}
       sections={[
@@ -20,13 +21,13 @@ export default function Guide() {
           body: (
             <>
               <P>
-                For tax and mortgage offices, yes. The FTC Safeguards Rule asks for it for anyone getting into any information
+                For {FTC_OFFICES}{" "}offices, yes. The FTC Safeguards Rule asks for it for anyone getting into any information
                 system. The person in charge can approve something equal or stronger, in writing. <Cite s={G.ftcParts}>314.4(c)(5)</Cite>
               </P>
-              <P>
+              {HEALTH && <P>
                 For health offices, the HIPAA Security Rule doesn&apos;t name it. It says to confirm that people are who they claim to
                 be, and leaves the method to you. <Cite s={G.hipaaTechnical}>164.312(d)</Cite>{" "}We recommend a second step.
-              </P>
+              </P>}
               <P>
                 You may see it called MFA, two-factor, 2FA or 2-Step Verification. Two passwords don&apos;t count. It has to be two
                 different kinds of proof. <Cite s={G.safeguardsWho}>16 CFR 314.2(k)</Cite>
@@ -41,7 +42,7 @@ export default function Guide() {
               items={[
                 { title: "Email", body: <p>Someone in your email can reset the password on almost everything else.</p> },
                 { title: "The password manager, if you use one", body: <p>It opens every other door.</p> },
-                { title: "Tax or practice software", body: <p>And the client or patient portal that goes with it.</p> },
+                { title: "Tax or practice software", body: <p>And the client {HEALTH && "or patient "}portal that goes with it.</p> },
                 { title: "Cloud storage and backup", body: <p>Include the account that can delete the backups.</p> },
                 { title: "Remote access", body: <p>Anything that lets you use an office computer from somewhere else.</p> },
                 { title: "Bank, payroll and your web address", body: <p>Whoever controls your web address can take over its email.</p> },

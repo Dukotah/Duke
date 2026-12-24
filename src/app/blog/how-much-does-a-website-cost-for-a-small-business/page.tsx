@@ -1,5 +1,6 @@
 import { TextLink } from "@/components/compliance";
 import { EMAIL } from "@/content/compliance/contact";
+import { FTC_OFFICES, HEALTH, TAX_OR_HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, List, Named, P, Table } from "../_guides/pieces";
 import { G } from "../_guides/sources";
@@ -11,8 +12,8 @@ export default function Guide() {
   return (
     <GuidePage
       slug={SLUG}
-      lead="If you build it yourself, a few hundred dollars a year. If you hire someone, it depends on how many pages you need, who writes them, and what the site has to do. Most small tax and health offices need less website than they're quoted for."
-      sources={[G.squarespacePrices, G.hipaaWho, G.hipaaRisk, G.ftcParts]}
+      lead={`If you build it yourself, a few hundred dollars a year. If you hire someone, it depends on how many pages you need, who writes them, and what the site has to do. Most small ${TAX_OR_HEALTH.replace(" or ", " and ")} offices need less website than they're quoted for.`}
+      sources={[G.squarespacePrices, ...(HEALTH ? [G.hipaaWho, G.hipaaRisk] : []), G.ftcParts]}
       related={["how-to-choose-an-it-company-sonoma-county", "small-business-cybersecurity-threats-sonoma-county", "google-workspace-vs-microsoft-365-small-business"]}
       next={{
         title: "Already a client and need website help?",
@@ -80,23 +81,23 @@ export default function Guide() {
           body: (
             <>
               <P>
-                For a tax or health office, this matters more than the design. A form on your site can end up in an email inbox, with
+                For a {TAX_OR_HEALTH}{" "}office, this matters more than the design. A form on your site can end up in an email inbox, with
                 the form company, and with the company that hosts the site.
               </P>
               <List
                 items={[
                   "Ask for a name, a phone number and a good time to call. That's all most offices need.",
-                  "Don't ask for Social Security numbers, tax papers, symptoms or insurance details on a regular contact form.",
-                  "Send people to your client or patient portal for anything private.",
-                  <>
+                  `Don't ask for Social Security numbers${HEALTH ? ", tax papers, symptoms or insurance details" : " or tax papers"} on a regular contact form.`,
+                  `Send people to your client ${HEALTH ? "or patient " : ""}portal for anything private.`,
+                  HEALTH && <>
                     If HIPAA covers your office and a form does collect patient information, the form company may need a business
                     associate agreement. <Cite s={G.hipaaRisk}>164.308(b)</Cite>
                   </>,
                   <>
-                    For tax and mortgage offices, a company that receives client information through your site is a vendor you have to
+                    For {FTC_OFFICES}{" "}offices, a company that receives client information through your site is a vendor you have to
                     check. <Cite s={G.ftcParts}>314.4(f)</Cite>
                   </>,
-                ]}
+                ].filter((i) => i !== false)}
               />
             </>
           ),

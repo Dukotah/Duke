@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createElement, type ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -13,6 +13,8 @@ import Newsletter, { metadata as newsletter } from "@/app/services/email-marketi
 import sitemap from "@/app/sitemap";
 import { redirects } from "@/config/redirects";
 import { SITE_URL } from "@/config/site";
+import { LLMS, LLMS_FULL } from "@/content/compliance/llms";
+import { heldPages } from "@/content/compliance/open";
 import { findCopyProblems } from "@/content/compliance/copyRules";
 
 const APP = join(process.cwd(), "src/app");
@@ -32,16 +34,16 @@ const unlisted = [
 ];
 
 describe("the sitemap", () => {
-  it("lists every page once, except the ones kept out of search", () => {
-    expect([...listed].sort()).toEqual(pages.filter((p) => !unlisted.includes(p)).sort());
+  it("lists every page once, except the ones kept out of search or held back", () => {
+    expect([...listed].sort()).toEqual(pages.filter((p) => !unlisted.includes(p) && !heldPages.includes(p)).sort());
     expect(pages).toEqual(expect.arrayContaining(unlisted));
   });
 
   it("matches llms-full.txt, and llms.txt links to nothing else", () => {
     const links = (file: string) =>
-      [...readFileSync(file, "utf8").matchAll(/\]\((https:[^)]+)\)/g)].map((m) => m[1].replace(SITE_URL, ""));
-    expect(links("public/llms-full.txt").sort()).toEqual(listed.filter((p) => p !== "/").sort());
-    expect(links("public/llms.txt").filter((p) => !listed.includes(p) && p !== "/llms-full.txt")).toEqual([]);
+      [...file.matchAll(/\]\((https:[^)]+)\)/g)].map((m) => m[1].replace(SITE_URL, ""));
+    expect(links(LLMS_FULL).sort()).toEqual(listed.filter((p) => p !== "/").sort());
+    expect(links(LLMS).filter((p) => !listed.includes(p) && p !== "/llms-full.txt")).toEqual([]);
   });
 });
 
@@ -57,8 +59,8 @@ describe("addresses that moved", () => {
     }
   });
 
-  it("have no page file left behind", () => {
-    for (const s of sources) expect(existsSync(join(APP, s, "page.tsx")), s).toBe(false);
+  it("have no page file left behind, unless the page is held back for now", () => {
+    for (const s of sources.filter((s) => !heldPages.includes(s))) expect(existsSync(join(APP, s, "page.tsx")), s).toBe(false);
   });
 });
 

@@ -1,6 +1,7 @@
 // Questions that fit every kind of office. Pages add their own beside these.
 
 import { PHONE, VISIT_AREA } from "./contact";
+import { TAX_ONLY } from "./open";
 
 /** `a` is plain text, because the same words go into the page's structured data. */
 export type QA = { q: string; a: string };
@@ -13,7 +14,9 @@ const ownSelf = {
 export const sharedQuestions = {
   ownSelf: {
     ...ownSelf,
-    a: `${ownSelf.a} The free check shows you which ones they are. It's online for tax offices, and by phone for everyone else.`,
+    a: `${ownSelf.a} The free check shows you which ones they are. ${
+      TAX_ONLY ? "You can do it online, or by phone with us." : "It's online for tax offices, and by phone for everyone else."
+    }`,
   },
   /** For health and mortgage pages. The online check only covers tax offices. */
   ownSelfByPhone: { ...ownSelf, a: `${ownSelf.a} Call and we'll go through the list with you, free.` },

@@ -1,6 +1,7 @@
 import { breadcrumbSchema } from "@/components/JsonLd";
 import { ButtonLink, CallToAction, CompliancePage, PageHeader, PlainList, Section, TextLink } from "@/components/compliance";
 import { CHECK_URL, PHONE, PHONE_HREF } from "@/content/compliance/contact";
+import { TAX_ONLY } from "@/content/compliance/open";
 import { SITE_URL } from "@/config/site";
 
 // The title and description are in ./layout.tsx.
@@ -25,9 +26,9 @@ export default function ToolsPage() {
         <PlainList items={checkFacts} />
         <ButtonLink href={CHECK_URL}>Start the free check</ButtonLink>
         <p className="max-w-[65ch] leading-relaxed text-zinc-300">
-          Not a tax office? The questions online are about the tax rule. Call{" "}
+          {TAX_ONLY ? "Rather do it by phone? Call" : "Not a tax office? The questions online are about the tax rule. Call"}{" "}
           <TextLink href={PHONE_HREF} className="whitespace-nowrap">{PHONE}</TextLink>{" "}
-          and we&apos;ll go through ones that fit your office, also free.
+          and we&apos;ll go through {TAX_ONLY ? "the questions with you" : "ones that fit your office"}, also free.
         </p>
       </Section>
       <Section

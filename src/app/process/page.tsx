@@ -16,6 +16,7 @@ import {
   styles,
 } from "@/components/compliance";
 import { BOOKING_URL, PHONE, PHONE_HREF, VISIT_AREA } from "@/content/compliance/contact";
+import { HEALTH } from "@/content/compliance/open";
 import { stages } from "@/content/compliance/services";
 import { ALL_SOURCES_READ, SOURCES, cfr } from "@/content/compliance/sources";
 import { SITE_URL } from "@/config/site";
@@ -42,7 +43,7 @@ const haveReady = [
   "Any security plan or policies you already have",
   "A list of everyone who works there, including seasonal and part-time help",
   "A list of the computers, phones and equipment used for work",
-  "A list of the software and outside companies that handle client or patient information",
+  `A list of the software and outside companies that handle client ${HEALTH ? "or patient " : ""}information`,
   "Someone who can sign in to your main accounts and change settings, with the phone that gets the login codes",
 ];
 
@@ -83,14 +84,14 @@ export default function ProcessPage() {
         </SubSection>
       </Section>
 
-      <Section title="If you're a health office">
+      {HEALTH && <Section title="If you're a health office">
         <p className={styles.BODY}>
           If HIPAA covers you, it calls for a written contract with outside companies that handle patient information for
           you (<TextLink href={cfr(45, "164.308")}>45 CFR 164.308(b)</TextLink>). That can include us, so ask us about it
           before you book a visit. Our questions are never about a patient. When we&apos;re there, please close patient
           records before we sit down at a screen.
         </p>
-      </Section>
+      </Section>}
 
       <Section
         title="After handover"
@@ -103,7 +104,7 @@ export default function ProcessPage() {
       >
         <NamedList items={afterwards} />
         <ResponsibilityNote kind="all" />
-        <SourcesLine read={ALL_SOURCES_READ} sources={[SOURCES.irsTemplate, SOURCES.hipaaRisk]} />
+        <SourcesLine read={ALL_SOURCES_READ} sources={[SOURCES.irsTemplate, ...(HEALTH ? [SOURCES.hipaaRisk] : [])]} />
       </Section>
 
       <CallToAction check="phone" title="Start with the free call" />

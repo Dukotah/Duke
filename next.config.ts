@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { redirects } from "./src/config/redirects";
+import { HEALTH, MORTGAGE } from "./src/content/compliance/open";
 
 // Baseline security headers applied to every route. Intentionally NOT setting a
 // strict Content-Security-Policy yet: the site uses inline styles (style={{…}}),
@@ -42,6 +43,10 @@ const securityHeaders = [
 // non-Google bots only read X-Robots-Tag, not the <meta> noindex).
 const noindexHeader = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 
+// The social image names the offices we work with. /og-image.png itself names all
+// of them. While some are held back, the same address serves one that doesn't.
+const socialImage = HEALTH ? (MORTGAGE ? null : "/og/tax-health.png") : MORTGAGE ? "/og/tax-mortgage.png" : "/og/tax.png";
+
 const nextConfig: NextConfig = {
   async headers() {
     return [
@@ -52,6 +57,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return redirects;
+  },
+  async rewrites() {
+    return {
+      beforeFiles: socialImage ? [{ source: "/og-image.png", destination: socialImage }] : [],
+      afterFiles: [],
+      fallback: [],
+    };
   },
 };
 

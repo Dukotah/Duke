@@ -27,6 +27,7 @@ import {
   TextLink,
 } from "@/components/compliance";
 import { CHECK_URL, PHONE, PHONE_HREF } from "@/content/compliance/contact";
+import { HEALTH, OFFICE_KINDS, TAX_ONLY } from "@/content/compliance/open";
 import { offices } from "@/content/compliance/offices";
 import { allPrices } from "@/content/compliance/prices";
 import { sharedQuestions } from "@/content/compliance/questions";
@@ -48,7 +49,10 @@ const questions = [
   sharedQuestions.realBusiness,
 ];
 
-const ruleFor = (id: string) => offices.find((o) => o.id === id)!;
+/** One row for each rule, for the offices that are open. */
+const rules = ([["tax", "Tax"], ["mortgage", "Mortgage"], ["dental", "Dental, therapy and chiropractic"]] as const).flatMap(
+  ([id, name]) => offices.filter((o) => o.id === id).map((o) => ({ name, rule: o.rule, sources: o.sources })),
+);
 
 export default function Home() {
   // Null until real, approved reviews exist (src/lib/reviews.ts).
@@ -67,7 +71,7 @@ export default function Home() {
       after={<ChatWidget />}
     >
       <PageHeader
-        title="Written security plans for small tax, health and mortgage offices"
+        title={`Written security plans for small ${OFFICE_KINDS} offices`}
         lead="We write the plan with you, then set up what's in it: logins, encrypted laptops, backups and staff training. You keep the plan and the records that show it's done."
         actions={
           <>
@@ -75,23 +79,29 @@ export default function Home() {
             <ButtonLink href={PHONE_HREF} look="second">Call {PHONE}</ButtonLink>
           </>
         }
-        note="The online check is written for tax offices. For any other office, call and we'll go through the questions with you, also free."
+        note={
+          TAX_ONLY
+            ? "The check is 15 plain questions, with no email needed. Rather talk? Call and we'll go through them with you, also free."
+            : "The online check is written for tax offices. For any other office, call and we'll go through the questions with you, also free."
+        }
         aside={<PlanSheet />}
       />
 
       <Section
         title="Who we help"
-        lead="Offices of about 1 to 10 people that hold other people's private information. Pick yours to see what the rules ask for and what we'd go through with you."
+        lead={
+          TAX_ONLY
+            ? "Tax offices of about 1 to 10 people. See what the rule asks for and what we'd go through with you."
+            : "Offices of about 1 to 10 people that hold other people's private information. Pick yours to see what the rules ask for and what we'd go through with you."
+        }
       >
         <OfficeList items={offices} />
         <SubSection title="Why a written plan">
           <div className="max-w-[65ch] space-y-3 leading-relaxed text-zinc-300">
-            {(["tax", "mortgage", "dental"] as const).map((id) => (
-              <p key={id}>
-                <strong className="font-semibold text-white">
-                  {{ tax: "Tax", mortgage: "Mortgage", dental: "Dental, therapy and chiropractic" }[id]}.
-                </strong>{" "}
-                {ruleFor(id).rule} Source: <SourceList sources={ruleFor(id).sources} />.
+            {rules.map((r) => (
+              <p key={r.name}>
+                {!TAX_ONLY && <><strong className="font-semibold text-white">{r.name}.</strong>{" "}</>}
+                {r.rule} Source: <SourceList sources={r.sources} />.
               </p>
             ))}
           </div>
@@ -141,13 +151,11 @@ export default function Home() {
         <QuestionList items={questions} />
         <ResponsibilityNote kind="all" />
         <SourcesLine
-          read={ALL_SOURCES_READ}
+          read={TAX_ONLY ? undefined : ALL_SOURCES_READ}
           sources={[
             SOURCES.safeguardsRule,
             SOURCES.safeguardsWho,
-            SOURCES.hipaaWho,
-            SOURCES.hipaaRisk,
-            SOURCES.hipaaWritten,
+            ...(HEALTH ? [SOURCES.hipaaWho, SOURCES.hipaaRisk, SOURCES.hipaaWritten] : []),
           ]}
         />
       </Section>

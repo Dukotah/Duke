@@ -18,6 +18,7 @@ import Services, { metadata as servicesMeta } from "@/app/services/page";
 import WebsiteHelp, { metadata as webMeta } from "@/app/web-design-sonoma-county/page";
 import sitemap from "@/app/sitemap";
 import { findCopyProblems, unpostedPrices, visibleText } from "@/content/compliance/copyRules";
+import { HEALTH } from "@/content/compliance/open";
 import { QUESTIONS } from "@/lib/wisp/questions";
 
 const pages: [string, ComponentType, typeof servicesMeta][] = [
@@ -65,7 +66,7 @@ it("gives every page its own title and description", () => {
   expect(new Set(pages.map(([, , m]) => m.description)).size).toBe(pages.length);
 });
 
-it("never posts an Upkeep price for health offices", () => {
+it.runIf(HEALTH)("never posts an Upkeep price for health offices", () => {
   expect(visibleText(render(Services))).toMatch(/Dental, therapy and chiropractic offices, ask for a price/);
   expect(render(Pricing)).toContain("Ask for a price");
 });

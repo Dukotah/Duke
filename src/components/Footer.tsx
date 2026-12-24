@@ -4,6 +4,7 @@ import { SOCIAL } from "@/config/site";
 import JsonLd, { localBusinessSchema } from "@/components/JsonLd";
 import ThemeToggle from "@/components/ThemeToggle";
 import { BOOKING_URL, CHECK_URL, EMAIL, HOME_BASE, HOURS, PHONE, PHONE_HREF } from "@/content/compliance/contact";
+import { OFFICE_KINDS } from "@/content/compliance/open";
 import { currentClientLinks, fitLink, mainLinks, whoWeHelp, type NavLink } from "@/content/compliance/navigation";
 
 const socials: NavLink[] = [
@@ -46,7 +47,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-3 text-[0.9375rem] leading-relaxed text-warm-2">
-              Written security plans and setup for small tax, health and mortgage offices.
+              Written security plans and setup for small {OFFICE_KINDS}{" "}offices.
             </p>
             <address className="mt-5 space-y-1 text-[0.9375rem] not-italic leading-relaxed text-warm-2">
               <a href={PHONE_HREF} className="inline-flex min-h-8 items-center text-lg font-semibold tabular-nums text-warm hover:underline underline-offset-4">

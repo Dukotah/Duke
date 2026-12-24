@@ -1,4 +1,5 @@
 import { TextLink } from "@/components/compliance";
+import { FTC_OFFICES, HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, List, Numbered, P, Src } from "../_guides/pieces";
 import { G } from "../_guides/sources";
@@ -11,7 +12,7 @@ export default function Guide() {
     <GuidePage
       slug={SLUG}
       lead="Ransomware is software that locks up your files and asks for money to unlock them. A backup it can't reach matters most. If it's on a screen right now, go straight to the first hour."
-      sources={[G.cisaRansomware, G.hhsRansomware, G.ftcBreachGuide, G.irs4557, G.safeguardsWho, G.hipaaBreach, G.fbi]}
+      sources={[G.cisaRansomware, ...(HEALTH ? [G.hhsRansomware] : []), G.ftcBreachGuide, G.irs4557, G.safeguardsWho, ...(HEALTH ? [G.hipaaBreach] : []), G.fbi]}
       related={["how-to-back-up-your-small-business-data", "first-day-lost-laptop-suspicious-login", "why-your-business-needs-mfa"]}
       next={{
         title: "Check your office before you need to",
@@ -87,12 +88,16 @@ export default function Guide() {
           body: (
             <>
               <P>
-                It may be, even if you get every file back. For offices covered by HIPAA, HHS says ransomware that locks up
-                patient records is presumed to be a breach, unless you can show a low chance that the information was compromised.{" "}
-                <Cite s={G.hhsRansomware} />
+                It may be, even if you get every file back.
+                {HEALTH && (
+                  <>
+                    {" "}For offices covered by HIPAA, HHS says ransomware that locks up patient records is presumed to be a breach,
+                    unless you can show a low chance that the information was compromised. <Cite s={G.hhsRansomware} />
+                  </>
+                )}
               </P>
               <P>
-                For tax and mortgage offices, the FTC rule also presumes the information was taken once someone got into it without
+                For {FTC_OFFICES}{" "}offices, the FTC rule {HEALTH && "also "}presumes the information was taken once someone got into it without
                 permission, unless you have reliable evidence that it wasn&apos;t. <Cite s={G.safeguardsWho}>16 CFR 314.2(m)</Cite>
               </P>
               <P>

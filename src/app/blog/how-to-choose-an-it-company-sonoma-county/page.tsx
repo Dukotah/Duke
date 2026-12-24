@@ -1,4 +1,5 @@
 import { TextLink } from "@/components/compliance";
+import { HEALTH, listOpen, MORTGAGE } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, List, Named, P, Table } from "../_guides/pieces";
 import { G } from "../_guides/sources";
@@ -11,7 +12,7 @@ export default function Guide() {
     <GuidePage
       slug={SLUG}
       lead="You're about to give someone the keys to your office. Ask what they'll do, what it costs, who else can see your files, and how you'd leave. A good company won't mind the questions."
-      sources={[G.ftcParts, G.hipaaRisk, G.hhsVendor]}
+      sources={[G.ftcParts, ...(HEALTH ? [G.hipaaRisk, G.hhsVendor] : [])]}
       related={["what-is-managed-it-support", "cloud-vs-local-server-small-business", "why-your-business-needs-mfa"]}
       next={{ title: "Ask us the same questions" }}
       sections={[
@@ -35,23 +36,23 @@ export default function Guide() {
           ),
         },
         {
-          title: "If you hold tax or patient records",
+          title: `If you hold tax ${HEALTH ? "or patient " : ""}records`,
           body: (
             <>
               <P>Ask these too.</P>
               <List
                 items={[
                   <>
-                    Tax and mortgage offices: will the contract say they&apos;ll protect client information? The FTC rule asks you to
+                    {listOpen("Tax", MORTGAGE && "mortgage")}{" "}offices: will the contract say they&apos;ll protect client information? The FTC rule asks you to
                     choose companies that can, put it in the contract and check on them again. <Cite s={G.ftcParts}>314.4(f)</Cite>
                   </>,
-                  <>
+                  HEALTH && <>
                     Health offices covered by HIPAA: will they sign a business associate agreement before they get access? HHS
                     gives a company that sees patient information while fixing software as an example of who needs one.{" "}
                     <Cite s={G.hhsVendor} />
                   </>,
                   "Have they read our security plan, and will they work the way it says?",
-                ]}
+                ].filter((i) => i !== false)}
               />
               <P>
                 Fixing computers and writing a security plan are different jobs. Ask which of them they do. Either way, the duty

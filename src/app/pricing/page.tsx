@@ -16,6 +16,7 @@ import {
 } from "@/components/compliance";
 import { CHECK_URL, PHONE, PHONE_HREF } from "@/content/compliance/contact";
 import { GAP_VISIT_MAX_OPEN, ONE_TIME_RANGE, allPrices } from "@/content/compliance/prices";
+import { HEALTH, MORTGAGE, OFFICE_KINDS } from "@/content/compliance/open";
 import type { QA } from "@/content/compliance/questions";
 import { SOURCES } from "@/content/compliance/sources";
 import { SITE_URL } from "@/config/site";
@@ -23,7 +24,7 @@ import { SITE_URL } from "@/config/site";
 const URL = `${SITE_URL}/pricing`;
 const TITLE = "Prices for Security Plans and Setup | Copper Bay Tech";
 const DESCRIPTION =
-  "Posted prices for small tax, health and mortgage offices, what each one includes and leaves out, when you don't need us, and how to do it yourself for free.";
+  `Posted prices for small ${OFFICE_KINDS} offices, what each one includes and leaves out, when you don't need us, and how to do it yourself for free.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -98,7 +99,7 @@ const freeGuides = [
       </>
     ),
   },
-  {
+  MORTGAGE && {
     name: "Mortgage offices",
     body: (
       <>
@@ -107,7 +108,7 @@ const freeGuides = [
       </>
     ),
   },
-  {
+  HEALTH && {
     name: "Dental, therapy and chiropractic offices",
     body: (
       <>
@@ -120,7 +121,7 @@ const freeGuides = [
       </>
     ),
   },
-];
+].filter((g) => g !== false);
 
 const questions: QA[] = [
   {
@@ -139,10 +140,12 @@ const questions: QA[] = [
     q: "Do we have to buy Upkeep?",
     a: "No. The plan and the records are yours, and you can do the monthly checks and the yearly review yourself.",
   },
-  {
-    q: "Why is there no Upkeep price for health offices?",
-    a: "We haven't set one yet. Ask, and you'll have it in writing before you decide.",
-  },
+  ...(HEALTH
+    ? [{
+        q: "Why is there no Upkeep price for health offices?",
+        a: "We haven't set one yet. Ask, and you'll have it in writing before you decide.",
+      }]
+    : []),
 ];
 
 export default function PricingPage() {

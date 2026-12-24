@@ -1,9 +1,11 @@
 // The booking form on /schedule: its choices, its checks, and the message it sends.
 // The form posts to /api/contact, which hands the lead to the CRM.
 
+import { OFFICE_KINDS } from "@/content/compliance/open";
+
 /** `sent` goes to the inbox and the CRM. Change `label` and `hint` freely, not `sent`. */
 export const TOPICS = [
-  { id: "security-compliance", sent: "Security compliance", label: "A written security plan or setup", hint: "For tax, health and mortgage offices." },
+  { id: "security-compliance", sent: "Security compliance", label: "A written security plan or setup", hint: `For ${OFFICE_KINDS} offices.` },
   { id: "it-support", sent: "IT Support & Setup", label: "IT support", hint: "For offices we already work with." },
   { id: "website", sent: "Website Design / Rebuild", label: "Website help", hint: "For offices we already work with." },
   { id: "general", sent: "General Consultation", label: "Something else", hint: "Or you're not sure yet." },
