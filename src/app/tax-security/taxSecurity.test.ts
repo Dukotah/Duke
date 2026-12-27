@@ -48,13 +48,15 @@ describe("/tax-security", () => {
   });
 
   it("shows each price beside the right office size", () => {
-    const rows = [...html.matchAll(/<tr.*?<\/tr>/g)].map((m) => m[0].replace(/<[^>]+>/g, "|"));
-    const row = (name: string, who: string) => rows.find((r) => r.includes(name) && r.includes(who));
+    // One card for each service, with a row for each office size.
+    const card = (name: string) => html.match(new RegExp(`<h3[^>]*>${name}</h3>.*?</dl>`))?.[0] ?? "";
+    const row = (name: string, who: string) =>
+      [...card(name).matchAll(/<dt.*?<\/dd>/g)].map((m) => m[0].replace(/<[^>]+>/g, "|")).find((r) => r.includes(who));
     expect(row("Setup", "1 to 3")).toContain("$950");
     expect(row("Setup", "4 to 10")).toContain("$1,500");
     expect(row("Gap Visit", "3 or fewer")).toContain("$350");
     expect(row("Upkeep", "1 to 3")).toContain("$125");
     expect(row("Upkeep", "4 to 10")).toContain("$250");
-    expect(row("Any of these", "More than 10")).toContain("Quote");
+    expect(html.replace(/<[^>]+>/g, "")).toContain("More than 10 people: ask for a quote.");
   });
 });

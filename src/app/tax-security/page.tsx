@@ -5,10 +5,10 @@ import {
   CallToAction,
   CompliancePage,
   KeepList,
-  NamedList,
+  JumpLinks,
   PageHeader,
   PlainList,
-  PriceTable,
+  PriceCards,
   QuestionList,
   ResponsibilityNote,
   RuleList,
@@ -71,7 +71,18 @@ export default function TaxSecurityPage() {
         }
       />
 
+      <JumpLinks
+        items={[
+          { id: "rule", label: "What the rule asks for" },
+          { id: "skip", label: "What you can skip" },
+          { id: "template", label: "The free IRS template" },
+          { id: "prices", label: "Prices" },
+          { id: "questions", label: "Common questions" },
+        ]}
+      />
+
       <Section
+        id="rule"
         title="What the rule asks for"
         lead={
           <>
@@ -93,6 +104,7 @@ export default function TaxSecurityPage() {
 
       <Section
         tint
+        id="skip"
         title="What you can skip under 5,000 consumers"
         lead="If you hold information on fewer than 5,000 consumers, four parts are optional under the FTC rule. Everything above still applies, including the written plan."
       >
@@ -109,6 +121,7 @@ export default function TaxSecurityPage() {
       </Section>
 
       <Section
+        id="template"
         title="Start with the free IRS template"
         lead={
           <>
@@ -129,24 +142,22 @@ export default function TaxSecurityPage() {
       </Section>
 
       <Section
+        id="prices"
         tint
-        title="What Copper Bay does"
+        wide
+        title="What Copper Bay does, and what it costs"
         lead="We help small offices make the plan true. That means writing it, then setting up the logins, encryption, training and records it describes."
       >
-        <NamedList items={services} />
-      </Section>
-
-      <Section id="prices" title="Prices">
-        <PriceTable rows={officePrices} caption="Prices for tax offices" />
-        <ResponsibilityNote kind="tax" />
+        <PriceCards rows={officePrices} services={services} />
       </Section>
 
       <Section title="What you keep">
         <KeepList items={keeps} />
       </Section>
 
-      <Section title="Common questions">
+      <Section id="questions" title="Common questions">
         <QuestionList items={faqs} />
+        <ResponsibilityNote kind="tax" />
         <SourcesLine
           sources={[SOURCES.safeguardsRule, SOURCES.ftcGuide, SOURCES.irsTemplate, SOURCES.formW12]}
         />

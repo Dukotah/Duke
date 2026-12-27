@@ -74,7 +74,9 @@ export default function Page() {
 | Piece | Use it for |
 |---|---|
 | `PageHeader` | The top of the page, and its only h1. `note` is one small line under the buttons. `aside` sits beside it on wide screens |
-| `Section`, `SubSection` | Every part after the header. `tint` groups a part. Don't use it on two in a row |
+| `Section`, `SubSection` | Every part after the header. `tint` groups a part. Don't use it on two in a row. `wide` puts the heading on top, for things read side by side |
+| `FactStrip` | Four short facts under the home page header |
+| `JumpLinks` | Links to the parts of a long page, right under its header |
 | `RuleList` | What a rule asks for. Each item needs `cite` and `href`, a link to the rule itself |
 | `FactTable` | Two columns: a situation, and what it means. Each row can carry its source |
 | `NamedList` | A name and a sentence: services, what we don't do |
@@ -82,8 +84,12 @@ export default function Page() {
 | `KeepList` | What the office has when the work is done (`keeps`) |
 | `PlainList` | Short items in no order |
 | `Steps` | Things that happen in order, and nothing else |
+| `StepsAcross` | `Steps` side by side on wide screens, in a `wide` section |
+| `QuestionFold` | Questions that open one at a time. Home page only |
 | `QuestionList` | Questions. Pass the same list to `faqSchema`. Add `sources` to an item that states a rule |
 | `PriceTable` | Prices. `officePrices` for tax and mortgage, `healthPrices` for health, `allPrices` for general pages |
+| `PriceCards` | Each service once, with what it is and its prices |
+| `PriceLine` | One service's prices, large, in the part about it |
 | `OfficeList` | Links to the five office pages |
 | `PlanSheet` | The example plan. Home page only, or once on `/services` |
 | `ResponsibilityNote` | Once on every page that mentions a rule. `kind` is `tax`, `mortgage`, `health` or `all` |

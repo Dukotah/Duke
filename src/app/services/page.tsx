@@ -9,6 +9,7 @@ import {
   PageHeader,
   PlainList,
   PlanSheet,
+  PriceLine,
   ResponsibilityNote,
   Section,
   SubSection,
@@ -16,8 +17,8 @@ import {
   styles,
 } from "@/components/compliance";
 import { PHONE, PHONE_HREF, VISIT_AREA } from "@/content/compliance/contact";
-import { GAP_VISIT_MAX_OPEN, PRICES, dollars } from "@/content/compliance/prices";
-import { HEALTH, FTC_OFFICES, OFFICE_KINDS } from "@/content/compliance/open";
+import { GAP_VISIT_MAX_OPEN, PRICES, allPrices } from "@/content/compliance/prices";
+import { OFFICE_KINDS } from "@/content/compliance/open";
 import { keeps, services, setupIncludes, wontDo } from "@/content/compliance/services";
 import { SITE_URL } from "@/config/site";
 
@@ -57,6 +58,7 @@ const others = [
   { name: "IT support", body: "For our current IT clients.", href: "/it-support-sonoma-county" },
 ];
 
+const priceOf = (name: string) => allPrices.filter((p) => p.name === name);
 const text = (name: string) => services.find((s) => s.name === name)!.body;
 
 export default function ServicesPage() {
@@ -99,12 +101,10 @@ export default function ServicesPage() {
         lead={
           <>
             <p>For an office with no written plan, or a plan nobody follows. We learn how you work, by visit or screen share, and write it with you. Then we set up what&apos;s in it.</p>
-            <p>
-              {dollars(PRICES.setupSmall)} for 1 to 3 people. {dollars(PRICES.setupMid)} for 4 to 10. One time.
-            </p>
           </>
         }
       >
+        <PriceLine rows={priceOf("Setup")} />
         <SubSection title="What we set up with you">
           <PlainList items={setupIncludes} />
         </SubSection>
@@ -123,10 +123,12 @@ export default function ServicesPage() {
               For an office that has a written plan and {GAP_VISIT_MAX_OPEN} or fewer open items. We work through them
               with you, save the proof, and update the plan.
             </p>
-            <p>{dollars(PRICES.gapVisit)}, one time. If an item needs more than one visit, we tell you before you pay.</p>
+            <p>If an item needs more than one visit, we tell you before you pay.</p>
           </>
         }
-      />
+      >
+        <PriceLine rows={priceOf("Gap Visit")} />
+      </Section>
 
       <Section
         id="upkeep"
@@ -134,13 +136,10 @@ export default function ServicesPage() {
         lead={
           <>
             <p>Optional, and monthly. Plans go stale when people leave or a new laptop shows up. We check, write down what we saw, and call you if something needs fixing.</p>
-            <p>
-              {HEALTH && `For ${FTC_OFFICES} offices, `}{dollars(PRICES.upkeepSmall)} a month for 1 to 3 people and{" "}
-              {dollars(PRICES.upkeepMid)} for 4 to 10.{HEALTH && " Dental, therapy and chiropractic offices, ask for a price."}
-            </p>
           </>
         }
       >
+        <PriceLine rows={priceOf("Upkeep")} />
         <NamedList items={upkeepSchedule} />
         <p className={styles.BODY}>
           The <TextLink href="/sample-plan#monthly">sample monthly record</TextLink>{" "}

@@ -203,7 +203,12 @@ export default function WispResult({
         <h2 ref={headingRef} tabIndex={-1} className="scroll-mt-6 font-[family-name:var(--font-body)] text-4xl font-medium text-white outline-none sm:text-5xl">
           {s.applicableInPlace} of {s.applicable} in place
         </h2>
-        <p className="mt-3 text-lg text-zinc-300">
+        <div aria-hidden="true" className="mt-5 flex max-w-xl gap-1">
+          {Array.from({ length: s.applicable }, (_, i) => (
+            <span key={i} className={`h-2.5 flex-1 rounded-[2px] ${i < s.applicableInPlace ? "bg-copper" : "border border-zinc-500"}`} />
+          ))}
+        </div>
+        <p className="mt-4 text-lg text-zinc-300">
           {s.exempt
             ? `That's out of the ${s.applicable} items that apply to your office. The other ${s.total - s.applicable} are optional for you, and you have ${s.inPlace - s.applicableInPlace || "none"} of those in place.`
             : state.under5k === "unsure"

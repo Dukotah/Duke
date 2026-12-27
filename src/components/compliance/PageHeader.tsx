@@ -20,8 +20,8 @@ export default function PageHeader({
   return (
     <header className="border-b border-hairline">
       <div
-        className={`${WIDTH} py-12 sm:py-16 lg:py-20 ${
-          aside ? "grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16" : ""
+        className={`${WIDTH} py-12 sm:py-16 ${
+          aside ? "grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:py-20" : ""
         }`}
       >
         <div className="max-w-3xl">

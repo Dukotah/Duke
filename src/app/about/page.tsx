@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { breadcrumbSchema } from "@/components/JsonLd";
 import {
   ButtonLink, CallToAction, CompliancePage, NamedList, PageHeader, PlainList, Prose, Section, TextLink,
@@ -70,6 +71,17 @@ export default function AboutPage() {
             <ButtonLink href={PHONE_HREF}>Call {PHONE}</ButtonLink>
             <ButtonLink href="/schedule" look="second">Book a call</ButtonLink>
           </>
+        }
+        aside={
+          <Image
+            src="/team/duke.webp"
+            alt="Duke Hutcheon"
+            width={640}
+            height={640}
+            priority
+            sizes="(min-width: 1024px) 22rem, 16rem"
+            className="aspect-square w-64 rounded-md object-cover lg:w-[22rem] lg:justify-self-end"
+          />
         }
       />
       <Section title="The basics">

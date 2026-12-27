@@ -65,7 +65,7 @@ function Choices<T extends string>({
     <fieldset
       id={`q-${id}`}
       aria-describedby={describedBy}
-      className={`${CARD} min-w-0 ${compact ? "py-4" : "py-6"} ${missing ? "border-copper-bright" : ""}`}
+      className={`${CARD} min-w-0 scroll-mt-20 ${compact ? "py-4" : "py-6"} ${missing ? "border-copper-bright" : ""}`}
     >
       <legend className="float-left mb-1 w-full">
         {label && <span className="mb-1 block text-xs font-semibold text-copper-bright">{label}</span>}
@@ -85,7 +85,7 @@ function Choices<T extends string>({
           <label
             key={o.value}
             className={`flex min-h-11 cursor-pointer items-center gap-2.5 rounded-md border px-3 py-2 text-sm font-medium text-white transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-copper-bright ${
-              value === o.value ? "border-copper-bright bg-ink-3" : "border-zinc-500 hover:border-copper"
+              value === o.value ? "border-copper-bright bg-ink-2 shadow-[inset_0_0_0_1px_var(--copper-bright)]" : "border-zinc-500 hover:border-copper"
             }`}
           >
             <input
@@ -221,7 +221,21 @@ export default function WispCheck({ mode, reminders = false }: { mode: "public" 
             onChange={(size) => store.set({ size })}
           />
 
-          <h2 className={`${HEADING} mb-4 border-t border-hairline pt-10`}>The 15 questions</h2>
+          {/* Stays under the menu while the questions scroll by. The count at the end is the one read aloud. */}
+          <div aria-hidden="true" className="sticky top-16 z-30 -mx-1 border-b border-hairline bg-ink-0 px-1 py-3 print:hidden">
+            <div className="flex items-center gap-4">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-3">
+                <div
+                  className="h-full rounded-full bg-copper transition-[width] duration-300"
+                  style={{ width: `${(answered / QUESTIONS.length) * 100}%` }}
+                />
+              </div>
+              <p className="text-sm font-medium tabular-nums text-zinc-300">
+                {answered} of {QUESTIONS.length}
+              </p>
+            </div>
+          </div>
+          <h2 className={`${HEADING} mb-4 pt-8`}>The 15 questions</h2>
           {!compact && (
             <p className="mb-6 text-zinc-300">Only &ldquo;yes&rdquo; counts as in place. If you don&apos;t know, say so.</p>
           )}

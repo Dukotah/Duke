@@ -84,6 +84,29 @@ export function Steps({ items }: { items: Step[] }) {
   );
 }
 
+/** The same steps side by side on wide screens, for a `wide` section. Stacked on small ones. */
+export function StepsAcross({ items }: { items: Step[] }) {
+  return (
+    <>
+      <div className="lg:hidden"><Steps items={items} /></div>
+      <ol className="hidden gap-x-8 lg:grid lg:auto-cols-fr lg:grid-flow-col">
+        {items.map((s, i) => (
+          <li key={s.title}>
+            <div aria-hidden="true" className="flex items-center">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-copper-bright text-base font-semibold tabular-nums text-copper-bright">
+                {i + 1}
+              </span>
+              {i < items.length - 1 && <span className="-mr-8 ml-0 h-px flex-1 bg-hairline" />}
+            </div>
+            <h3 className={`${H3} mt-4`}>{s.title}</h3>
+            <p className="mt-1.5 leading-relaxed text-zinc-300">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
 /** A plain list with small square markers. */
 export function PlainList({ items }: { items: readonly string[] }) {
   return (
@@ -112,5 +135,28 @@ export function QuestionList({ items }: { items: (QA & { sources?: readonly Sour
         </div>
       ))}
     </dl>
+  );
+}
+
+/**
+ * Questions that open one at a time, for a page that is already long. The answers
+ * are in the page either way, so search engines and "find on page" still reach them.
+ */
+export function QuestionFold({ items }: { items: QA[] }) {
+  return (
+    <div className={rows}>
+      {items.map((f, i) => (
+        <details key={f.q} open={i === 0} className="group">
+          <summary className={`${H3} flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 hover:text-copper-bright [&::-webkit-details-marker]:hidden`}>
+            {f.q}
+            <span aria-hidden="true" className="relative h-3.5 w-3.5 shrink-0 text-copper-bright">
+              <span className="absolute left-0 top-1/2 h-0.5 w-full -translate-y-1/2 bg-current" />
+              <span className="absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-current group-open:hidden" />
+            </span>
+          </summary>
+          <p className={`${BODY} pb-6`}>{f.a}</p>
+        </details>
+      ))}
+    </div>
   );
 }
