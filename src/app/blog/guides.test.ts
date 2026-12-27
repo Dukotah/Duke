@@ -27,6 +27,12 @@ const allowedHosts = [
   // Product makers, on their own products and prices
   "support.google.com", "workspace.google.com", "learn.microsoft.com", "support.microsoft.com", "www.microsoft.com",
   "www.squarespace.com", "kb.drakesoftware.com", "www.drakesoftware.com", "accountants.intuit.com", "proconnect.intuit.com",
+  "support.apple.com", "help.dropbox.com", "www.dropbox.com", "www.box.com", "support.box.com", "www.jotform.com",
+  "www.thomsonreuters.com", "support.cch.com", "www.taxact.com", "www.taxslayerpro.com", "support.taxslayerpro.com",
+  "help.zoom.us", "support.zoom.com", "proseries.intuit.com", "lacerte.intuit.com", "www.intuit.com", "security.intuit.com",
+  "openai.com", "help.openai.com", "privacy.claude.com", "www.aicpa-cima.com", "www.aicpa.org", "taxadmin.memberclicks.net",
+  // States, on their own laws
+  "blog.drakesoftware.com", "www.tax.ny.gov", "www.sec.state.ma.us", "www.leg.state.nv.us", "capitol.texas.gov", "www.mass.gov", "malegislature.gov", "ag.ny.gov", "www.nysenate.gov", "www.ncsl.org", "www.cslb.ca.gov", "www.dca.ca.gov",
   "uscode.house.gov", "csrc.nist.gov", "www.nist.gov", "ctec.org",
 ];
 
