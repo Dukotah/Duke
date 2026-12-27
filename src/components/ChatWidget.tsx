@@ -331,7 +331,7 @@ export default function ChatWidget() {
         ref={toggleRef}
         type="button"
         onClick={() => (open ? close() : setOpen(true))}
-        className="relative w-14 h-14 rounded-full bg-copper text-ink-0 shadow-lg hover:bg-copper-bright transition-colors flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-ink-0"
+        className="relative h-12 w-12 md:h-14 md:w-14 rounded-full bg-copper text-ink-0 shadow-lg hover:bg-copper-bright transition-colors flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:ring-offset-ink-0"
         aria-label={open ? "Close chat" : "Open chat"}
         aria-expanded={open}
         aria-controls="chat-panel"
