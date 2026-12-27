@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import { PHONE, PHONE_HREF } from "@/config/site";
@@ -24,8 +25,19 @@ function tapHaptic() {
 // and the free check reachable without scrolling back to the hero. Hidden on md+ where
 // the sticky Nav CTA already covers this. Sits at z-40 — below the ChatWidget
 // FAB (z-50), which is nudged up on mobile so the two don't collide.
+//
+// It waits until the visitor has scrolled past the first screen, because the top
+// of each page already has these two buttons and the bar would cover what's under them.
+const SHOW_AFTER = 420;
+function subscribeScroll(onChange: () => void) {
+  window.addEventListener("scroll", onChange, { passive: true });
+  return () => window.removeEventListener("scroll", onChange);
+}
+const pastTop = () => window.scrollY > SHOW_AFTER;
+
 export default function StickyCTA() {
   const pathname = usePathname();
+  const shown = useSyncExternalStore(subscribeScroll, pastTop, () => false);
   if (HIDDEN_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return null;
   }
@@ -35,7 +47,9 @@ export default function StickyCTA() {
       role="region"
       aria-label="Call or get started"
       data-phone-bar
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-ink-0 md:hidden"
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-ink-0 transition-[translate,visibility] duration-200 md:hidden ${
+        shown ? "" : "invisible translate-y-full"
+      }`}
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <div className="flex items-stretch gap-2 px-3 py-2.5">
