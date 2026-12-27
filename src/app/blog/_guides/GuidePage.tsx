@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { Metadata } from "next";
 import { blogPostingSchema, breadcrumbSchema } from "@/components/JsonLd";
 import {
@@ -8,6 +9,7 @@ import {
   TextLink,
 } from "@/components/compliance";
 import { H1, H2, LEAD, SMALL, WIDTH } from "@/components/compliance/styles";
+import { CHECK_URL } from "@/content/compliance/contact";
 import type { Source } from "@/content/compliance/sources";
 import { BUSINESS_NAME, SITE_URL } from "@/config/site";
 import { guideBySlug, longDate } from "./library";
@@ -62,6 +64,7 @@ function Contents({ sections }: { sections: GuideSection[] }) {
 export default function GuidePage({
   slug,
   lead,
+  answer,
   sections,
   sources,
   related,
@@ -69,6 +72,8 @@ export default function GuidePage({
 }: {
   slug: string;
   lead: React.ReactNode;
+  /** The direct answer in one to three sentences, for a guide whose title is a question. */
+  answer?: React.ReactNode;
   sections: GuideSection[];
   sources: readonly Source[];
   /** Slugs of guides to read after this one. */
@@ -117,6 +122,17 @@ export default function GuidePage({
           </div>
         </header>
 
+        {answer && (
+          <div className="border-b border-hairline bg-ink-1">
+            <div className={`${WIDTH} py-8 sm:py-10`}>
+              <h2 className="text-lg font-semibold text-copper-bright">The short answer</h2>
+              <div className="mt-2 max-w-[56ch] font-[family-name:var(--font-body)] text-xl leading-relaxed text-white sm:text-[1.375rem]">
+                {answer}
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className={`${WIDTH} grid gap-x-16 gap-y-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_15rem]`}>
           <nav aria-label="On this page" className="lg:order-last">
             <details className="rounded-md border border-hairline px-4 py-3 lg:hidden">
@@ -130,11 +146,20 @@ export default function GuidePage({
           </nav>
 
           <div className="min-w-0 max-w-[44rem] space-y-12">
-            {sections.map((s) => (
-              <section key={s.title} id={idOf(s.title)} className="scroll-mt-6 space-y-5">
-                <h2 className={H2}>{s.title}</h2>
-                {s.body}
-              </section>
+            {sections.map((s, i) => (
+              <Fragment key={s.title}>
+                <section id={idOf(s.title)} className="scroll-mt-6 space-y-5">
+                  <h2 className={H2}>{s.title}</h2>
+                  {s.body}
+                </section>
+                {/* Tax guides only: the check asks tax questions. Once, partway down a long guide. */}
+                {g.kind === "tax" && sections.length > 3 && i === 1 && (
+                  <p className="border-y border-hairline py-5 text-[1.0625rem] leading-relaxed text-zinc-300">
+                    <TextLink href={CHECK_URL} className="font-semibold">Check your own office</TextLink>{" "}
+                    against 15 plain questions. It&apos;s free, and you don&apos;t give an email.
+                  </p>
+                )}
+              </Fragment>
             ))}
             <ResponsibilityNote kind={g.kind} />
             <SourcesLine sources={sources} read={ALL_SOURCES_READ} />

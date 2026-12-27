@@ -3,7 +3,10 @@
 
 import { SourceList, TextLink } from "@/components/compliance";
 import { BODY, H3 } from "@/components/compliance/styles";
+import CopyText from "./CopyText";
 import type { Source } from "@/content/compliance/sources";
+
+export { CopyText };
 
 const rows = "divide-y divide-hairline border-y border-hairline";
 
@@ -135,5 +138,15 @@ export function Table({ caption, head, body }: { caption: string; head: string[]
         ))}
       </tbody>
     </table>
+  );
+}
+
+/** A made-up office worked through start to finish. Always say it is made up. */
+export function Example({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <aside aria-label={title} className="space-y-3 border-l-4 border-copper bg-ink-1 px-5 py-5 sm:px-7">
+      <h3 className={H3}>{title}</h3>
+      {children}
+    </aside>
   );
 }
