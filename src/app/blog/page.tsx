@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { breadcrumbSchema } from "@/components/JsonLd";
-import { CallToAction, CompliancePage, PageHeader, Section } from "@/components/compliance";
-import { BODY, H3, LINK, SMALL } from "@/components/compliance/styles";
-import { HEALTH, TAX_OR_HEALTH } from "@/content/compliance/open";
+import { CallToAction, CompliancePage, JumpLinks, PageHeader, Section } from "@/components/compliance";
+import { BODY, H3, LINK } from "@/components/compliance/styles";
+import { HEALTH, TAX_ONLY, TAX_OR_HEALTH } from "@/content/compliance/open";
 import { SITE_URL } from "@/config/site";
-import { guides, longDate, openGroups } from "./_guides/library";
+import GuideCards from "./_guides/GuideCards";
+import { guides, openGroups, startWith } from "./_guides/library";
 
 const URL = `${SITE_URL}/blog`;
 const TITLE = `Security Guides for ${HEALTH ? "Tax and Health" : "Small Tax"} Offices | Copper Bay Tech`;
@@ -52,8 +53,12 @@ export default function GuidesPage() {
         title="Security guides for small offices"
         lead="Written for the person who runs the office, not for a computer expert. Where a guide says what a rule asks for, it links to the rule. You can do everything in here without hiring us."
       />
-      {openGroups.map((group) => (
-        <Section key={group.id} title={group.title}>
+      <JumpLinks items={openGroups.map((g) => ({ id: g.id, label: g.title }))} />
+      <Section wide title="Start with one of these">
+        <GuideCards slugs={startWith} />
+      </Section>
+      {openGroups.map((group, i) => (
+        <Section key={group.id} id={group.id} title={group.title} tint={i % 2 === 0}>
           <ul className="divide-y divide-hairline border-y border-hairline">
             {guides
               .filter((g) => g.group === group.id)
@@ -63,15 +68,12 @@ export default function GuidesPage() {
                     <Link href={`/blog/${g.slug}`} className={LINK}>{g.title}</Link>
                   </h3>
                   <p className={`${BODY} mt-1.5`}>{g.description}</p>
-                  <p className={`${SMALL} mt-1.5`}>
-                    {g.posted === g.updated ? "Posted" : "Updated"} <time dateTime={g.updated}>{longDate(g.updated)}</time>
-                  </p>
                 </li>
               ))}
           </ul>
         </Section>
       ))}
-      <CallToAction check="phone" title="Not sure where to start?" />
+      <CallToAction check={TAX_ONLY ? "online" : "phone"} title="Not sure where to start?" />
     </CompliancePage>
   );
 }

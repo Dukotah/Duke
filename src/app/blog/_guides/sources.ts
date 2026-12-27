@@ -34,6 +34,21 @@ export const G = {
   taxConsent: { label: "26 CFR 301.7216-3", href: "https://www.ecfr.gov/current/title-26/section-301.7216-3" },
   taxExceptions: { label: "26 CFR 301.7216-2", href: "https://www.ecfr.gov/current/title-26/section-301.7216-2" },
 
+  irs1345: { label: "IRS Publication 1345", href: "https://www.irs.gov/pub/irs-pdf/p1345.pdf" },
+  caEfile: { label: "FTB Publication 1345", href: "https://www.ftb.ca.gov/forms/2025/2025-1345.pdf" },
+  abaCase: {
+    label: "American Bar Association v. FTC (2005)",
+    href: "https://www.govinfo.gov/content/pkg/USCOURTS-caDC-04-05257/pdf/USCOURTS-caDC-04-05257-0.pdf",
+  },
+  irs3112: { label: "IRS Publication 3112", href: "https://www.irs.gov/pub/irs-pdf/p3112.pdf" },
+  irsDataTheft: {
+    label: "the IRS data theft page",
+    href: "https://www.irs.gov/individuals/data-theft-information-for-tax-professionals",
+  },
+  formW12Help: { label: "the Form W-12 instructions", href: "https://www.irs.gov/pub/irs-pdf/iw12.pdf" },
+  ftcWritten: { label: "16 CFR 314.3", href: cfr(16, "314.3") },
+  ftcRulemaking: { label: "the FTC's 2021 explanation", href: "https://www.federalregister.gov/d/2021-25736" },
+
   // HHS
   hipaaFlexible: { label: "45 CFR 164.306", href: cfr(45, "164.306") },
   hipaaPhysical: { label: "45 CFR 164.310", href: cfr(45, "164.310") },

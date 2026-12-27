@@ -1,6 +1,7 @@
 // What /llms.txt and /llms-full.txt say. AI tools read these. Prices stay out:
 // they live on /pricing. siteMap.test.ts checks the links against the sitemap.
 
+import { guides } from "@/app/blog/_guides/library";
 import { SITE_URL } from "@/config/site";
 import { offices, type OfficeId } from "./offices";
 import { HEALTH, MORTGAGE, OFFICE_NAMES, TAX_ONLY } from "./open";
@@ -16,9 +17,6 @@ const about: Record<OfficeId, string> = {
   mortgage: "The FTC Safeguards Rule, along the path of a loan file.",
 };
 
-const healthGuides = `- [HIPAA security checklist for a small health office](${SITE_URL}/blog/hipaa-security-checklist-sonoma-county-healthcare)
-- [AI tools and patient information](${SITE_URL}/blog/ai-for-healthcare-practices-sonoma-county)
-`;
 
 export const LLMS = `# Copper Bay Tech
 
@@ -92,20 +90,7 @@ ${offices.map((o) => `- [${label(o.name)}](${SITE_URL}${o.href}): ${about[o.id]}
 ## Guides
 
 - [All guides](${SITE_URL}/blog)
-- [How to fill in the free IRS security plan template](${SITE_URL}/blog/how-to-fill-in-the-irs-security-plan-template)
-- [Seasonal staff logins: before, during and after tax season](${SITE_URL}/blog/seasonal-staff-logins-tax-season)
-- [AI tools and client tax information](${SITE_URL}/blog/ai-for-professional-services-sonoma-county)
-${HEALTH ? healthGuides : ""}- [Lost laptop or strange login: what to do on the first day](${SITE_URL}/blog/first-day-lost-laptop-suspicious-login)
-- [How to add a second step to your logins](${SITE_URL}/blog/why-your-business-needs-mfa)
-- [How to back up your office files, and test it](${SITE_URL}/blog/how-to-back-up-your-small-business-data)
-- [Ransomware: how to prepare, and what to do in the first hour](${SITE_URL}/blog/ransomware-protection-small-business)
-- [Five security problems small offices run into](${SITE_URL}/blog/small-business-cybersecurity-threats-sonoma-county)
-- [Is free antivirus enough for a small office?](${SITE_URL}/blog/free-antivirus-vs-managed-security-small-business)
-- [How to choose an IT company](${SITE_URL}/blog/how-to-choose-an-it-company-sonoma-county)
-- [What managed IT is, and whether you need it](${SITE_URL}/blog/what-is-managed-it-support)
-- [Cloud storage or an office server?](${SITE_URL}/blog/cloud-vs-local-server-small-business)
-- [Google Workspace or Microsoft 365 for a small office](${SITE_URL}/blog/google-workspace-vs-microsoft-365-small-business)
-- [What a small office website costs](${SITE_URL}/blog/how-much-does-a-website-cost-for-a-small-business)
+${guides.map((g) => `- [${g.title}](${SITE_URL}/blog/${g.slug})`).join("\n")}
 
 ## About us
 

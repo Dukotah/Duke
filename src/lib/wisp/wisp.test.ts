@@ -12,6 +12,8 @@ import { REMINDER_TICK, REMINDER_WORDING, readReminderTick } from "./reminders";
 import WispReminders from "@/app/tools/wisp/WispReminders";
 import PrivacyPolicy from "@/app/privacy/page";
 import WispHandoff from "@/app/tools/wisp/WispHandoff";
+import { guideBySlug } from "@/app/blog/_guides/library";
+import { GUIDE_FOR } from "./guides";
 import WispResult from "@/app/tools/wisp/WispResult";
 
 // The menu needs a running app, and these tests only read the page's own text.
@@ -389,5 +391,11 @@ describe("copy and privacy rules, checked against the source", () => {
   it("never puts answers in analytics, logs, the URL or lasting storage", () => {
     expect(source).not.toMatch(/lib\/analytics|\btrack\(["']|console\.|localStorage|history\.|useRouter|searchParams|location\./);
     expect(source.match(/\bpost\(/g)).toHaveLength(1);
+  });
+});
+
+describe("guide links in the result", () => {
+  it("name real guides by their real titles", () => {
+    for (const g of Object.values(GUIDE_FOR)) expect(guideBySlug(g.slug).title).toBe(g.title);
   });
 });

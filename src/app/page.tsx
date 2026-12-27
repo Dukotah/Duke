@@ -35,6 +35,8 @@ import { PRICES, allPrices, dollars } from "@/content/compliance/prices";
 import { sharedQuestions } from "@/content/compliance/questions";
 import { planCovers, services, setupIncludes, stages, wontDo } from "@/content/compliance/services";
 import { ALL_SOURCES_READ, SOURCES } from "@/content/compliance/sources";
+import GuideCards from "@/app/blog/_guides/GuideCards";
+import { startWith } from "@/app/blog/_guides/library";
 import { SITE_URL } from "@/config/site";
 import { aggregateRating } from "@/lib/reviews";
 
@@ -195,7 +197,12 @@ export default function Home() {
         </SubSection>
       </Section>
 
-      <Section tint title="Questions">
+      <Section tint wide title="Guides you can use without us" lead="Each one answers a question tax offices ask, with the rule linked beside it.">
+        <GuideCards slugs={startWith} />
+        <p><TextLink href="/blog">All guides</TextLink></p>
+      </Section>
+
+      <Section title="Questions">
         <QuestionFold items={questions} />
         <ResponsibilityNote kind="all" />
         <SourcesLine

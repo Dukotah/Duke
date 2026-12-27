@@ -13,7 +13,7 @@ export default function Guide() {
       slug={SLUG}
       lead={`A second step means a password alone won't open the account. You also need something you have, like your phone or a small key. Start with email, then do every program that holds client ${HEALTH ? "or patient " : ""}records.`}
       sources={[G.ftcParts, G.safeguardsWho, ...(HEALTH ? [G.hipaaTechnical] : []), G.cisaRansomware, G.irs4557, G.googleTwoStep, G.microsoftTwoStep]}
-      related={["seasonal-staff-logins-tax-season", "small-business-cybersecurity-threats-sonoma-county", "first-day-lost-laptop-suspicious-login"]}
+      related={["mfa-for-tax-preparers-which-logins", "small-business-cybersecurity-threats-sonoma-county", "first-day-lost-laptop-suspicious-login"]}
       next={{ title: "See which of your logins still need one" }}
       sections={[
         {
@@ -31,6 +31,9 @@ export default function Guide() {
               <P>
                 You may see it called MFA, two-factor, 2FA or 2-Step Verification. Two passwords don&apos;t count. It has to be two
                 different kinds of proof. <Cite s={G.safeguardsWho}>16 CFR 314.2(k)</Cite>
+              </P>
+              <P>
+                Tax offices: <TextLink href="/blog/mfa-for-tax-preparers-which-logins">which of your logins need one</TextLink>.
               </P>
             </>
           ),

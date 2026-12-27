@@ -101,8 +101,10 @@ export default function Guide() {
                 permission, unless you have reliable evidence that it wasn&apos;t. <Cite s={G.safeguardsWho}>16 CFR 314.2(m)</Cite>
               </P>
               <P>
-                Ask your attorney. The deadlines are in our guide to{" "}
-                <TextLink href="/blog/first-day-lost-laptop-suspicious-login">the first day</TextLink>.
+                Ask your attorney. Our guide to{" "}
+                <TextLink href="/blog/first-day-lost-laptop-suspicious-login">the first day</TextLink>{" "}has a short table of
+                deadlines. Tax offices have a fuller one:{" "}
+                <TextLink href="/blog/tax-office-data-breach-who-to-tell">who to tell, and by when</TextLink>.
               </P>
             </>
           ),

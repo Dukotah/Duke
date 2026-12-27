@@ -16,6 +16,8 @@ import {
   parseHourly,
   totalHours,
 } from "@/lib/wisp/compare";
+import { TextLink } from "@/components/compliance/links";
+import { GUIDE_FOR } from "@/lib/wisp/guides";
 import WispHandoff from "./WispHandoff";
 import WispReminders from "./WispReminders";
 import { CARD, FIELD, GHOST_BUTTON, HEADING, MAIN_BUTTON } from "./styles";
@@ -39,6 +41,11 @@ function Steps({ q }: { q: Question }) {
         <strong className="font-semibold text-white">Proof to save:</strong> {q.proof}
       </p>
       {q.extra && <p className="mt-2 text-sm text-zinc-300">{q.extra}</p>}
+      {GUIDE_FOR[q.id] && (
+        <p className="mt-2 text-zinc-300 print:hidden">
+          Guide: <TextLink href={`/blog/${GUIDE_FOR[q.id]!.slug}`}>{GUIDE_FOR[q.id]!.title}</TextLink>
+        </p>
+      )}
       <p className="mt-2 text-sm text-zinc-400">Rule: {q.rule}</p>
     </>
   );

@@ -25,23 +25,136 @@ export type Guide = {
 };
 
 export const groups = [
-  { id: "tax", title: "For tax offices" },
+  { id: "start", title: "Do you need a plan?" },
+  { id: "plan", title: "Writing the plan" },
+  { id: "everyday", title: "Making it true, day to day" },
+  { id: "bad", title: "When something goes wrong" },
   { id: "health", title: "For health offices" },
-  { id: "everyday", title: "Everyday security, any office" },
   { id: "choosing", title: "Choosing help and tools" },
 ] as const;
 export type GroupId = (typeof groups)[number]["id"];
 
 const READ = "2026-12-23";
+const POSTED = "2026-12-27";
 
 const all: Guide[] = [
+  {
+    slug: "what-is-a-wisp",
+    title: "What is a WISP, and do you need one?",
+    tabTitle: "What Is a WISP? Do Tax Preparers Need One?",
+    description:
+      "A WISP is a written security plan for client information. Who has to have one, which law says so, what goes in it, and where to start for free.",
+    group: "start",
+    kind: "tax",
+    posted: POSTED,
+    updated: POSTED,
+  },
+  {
+    slug: "do-you-need-a-wisp-to-renew-your-ptin",
+    title: "Do you need a WISP to renew your PTIN?",
+    tabTitle: "Do You Need a WISP to Renew Your PTIN?",
+    description:
+      "What line 11 of Form W-12 says about a written security plan, what it doesn't ask for, and what to do first if you renewed without one.",
+    group: "start",
+    kind: "tax",
+    posted: POSTED,
+    updated: POSTED,
+  },
+  {
+    slug: "under-5000-clients-ftc-safeguards",
+    title: "Under 5,000 clients: how to count, and what you can skip",
+    tabTitle: "Under 5,000 Clients: What You Can Skip",
+    description:
+      "How to count people for the FTC's 5,000 line, which four parts of the rule drop away under it, and what every small tax office still has to do.",
+    group: "start",
+    kind: "tax",
+    posted: POSTED,
+    updated: POSTED,
+  },
+  {
+    slug: "do-bookkeepers-need-a-wisp",
+    title: "Do bookkeepers need a WISP?",
+    tabTitle: "Do Bookkeepers Need a WISP?",
+    description:
+      "It depends on whether you prepare returns, work for a tax office or only keep books. What the FTC rule says for each, and what isn't settled.",
+    group: "start",
+    kind: "tax",
+    posted: POSTED,
+    updated: POSTED,
+  },
+  {
+    slug: "wisp-example-one-person-tax-office",
+    title: "A filled-in WISP for a one-person tax office",
+    tabTitle: "WISP Example for a One-Person Tax Office",
+    description:
+      "A complete short security plan for a made-up solo preparer, with a note on each part and wording you can copy. Free, and no email needed.",
+    group: "plan",
+    kind: "tax",
+    posted: POSTED,
+    updated: POSTED,
+  },
+  {
+    slug: "tax-office-risk-assessment-example",
+    title: "A risk assessment example for a small tax office",
+    tabTitle: "Risk Assessment Example for a Tax Office",
+    description:
+      "Ten risks filled in for a made-up tax office, each with a rating, a fix, a name and a date, and a blank table you can copy.",
+    group: "plan",
+    kind: "tax",
+    posted: POSTED,
+    updated: POSTED,
+  },
+  {
+    slug: "does-tax-software-cover-your-wisp",
+    title: "Does your tax software cover your WISP?",
+    tabTitle: "Does Your Tax Software Cover Your WISP?",
+    description:
+      "Drake, ProSeries, Lacerte and others cover part of your security plan. What the software does, what's left to you, and what to write down.",
+    group: "plan",
+    kind: "tax",
+    posted: POSTED,
+    updated: POSTED,
+  },
+  {
+    slug: "mfa-for-tax-preparers-which-logins",
+    title: "Which logins in a tax office need a second step?",
+    tabTitle: "MFA for Tax Preparers: Which Logins Need It",
+    description:
+      "A login-by-login list for a small tax office, the one exception in the FTC rule, and sample wording for putting an exception in writing.",
+    group: "everyday",
+    kind: "tax",
+    posted: POSTED,
+    updated: POSTED,
+  },
+  {
+    slug: "can-clients-email-tax-documents",
+    title: "Can clients email you their tax documents?",
+    tabTitle: "Can Clients Email You Their Tax Documents?",
+    description:
+      "What the FTC rule says about client files sent by email, what to do with the W-2 in your inbox, and messages that move clients to a safer way.",
+    group: "everyday",
+    kind: "tax",
+    posted: POSTED,
+    updated: POSTED,
+  },
+  {
+    slug: "tax-office-data-breach-who-to-tell",
+    title: "Tax office data breach: who to tell, and by when",
+    tabTitle: "Tax Office Data Breach: Who to Tell and When",
+    description:
+      "The IRS, FTC and California deadlines on one timeline, what to have ready before you call, and a contact sheet to fill in and print.",
+    group: "bad",
+    kind: "tax",
+    posted: POSTED,
+    updated: POSTED,
+  },
   {
     slug: "how-to-fill-in-the-irs-security-plan-template",
     title: "How to fill in the free IRS security plan template",
     tabTitle: "Fill In the Free IRS Security Plan Template",
     description:
       "IRS Publication 5708 has a sample security plan for tax offices. What to write in each part, and which lines to change before you sign it.",
-    group: "tax",
+    group: "plan",
     kind: "tax",
     posted: READ,
     updated: READ,
@@ -52,7 +165,7 @@ const all: Guide[] = [
     tabTitle: "Seasonal Staff Logins in Tax Season",
     description:
       "How to give seasonal help the access they need, train them before they start, and shut every login off on their last day.",
-    group: "tax",
+    group: "everyday",
     kind: "tax",
     posted: READ,
     updated: READ,
@@ -63,7 +176,7 @@ const all: Guide[] = [
     tabTitle: "AI Tools and Client Tax Information",
     description:
       "What a tax office can safely put into an AI tool, what the federal consent rule says, and a short staff policy you can copy.",
-    group: "tax",
+    group: "everyday",
     kind: "tax",
     posted: "2026-06-22",
     updated: READ,
@@ -96,7 +209,7 @@ const all: Guide[] = [
     tabTitle: "Lost Laptop or Strange Login: The First Day",
     description:
       `Steps to take today, what to write down, and who may need to hear from you, with the deadlines for ${listOpen("tax", HEALTH && "health")} offices.`,
-    group: "everyday",
+    group: "bad",
     kind: "all",
     posted: READ,
     updated: READ,
@@ -129,7 +242,7 @@ const all: Guide[] = [
     tabTitle: "Ransomware: Prepare, and the First Hour",
     description:
       "What ransomware is, the few things that help a small office most, and what to do first if a computer shows a ransom note.",
-    group: "everyday",
+    group: "bad",
     kind: "all",
     posted: "2026-05-30",
     updated: READ,
@@ -215,6 +328,9 @@ const all: Guide[] = [
 
 export const guides = all.filter((g) => HEALTH || g.group !== "health");
 export const openGroups = groups.filter((x) => guides.some((g) => g.group === x.id));
+
+/** For someone who has read nothing yet. Shown first on /blog and on the home page. */
+export const startWith = ["what-is-a-wisp", "wisp-example-one-person-tax-office", "under-5000-clients-ftc-safeguards"];
 
 /** Finds a held guide too, because its page is still built. */
 export function guideBySlug(slug: string): Guide {

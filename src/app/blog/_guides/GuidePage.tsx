@@ -69,6 +69,7 @@ export default function GuidePage({
   sources,
   related,
   next,
+  read = ALL_SOURCES_READ,
 }: {
   slug: string;
   lead: React.ReactNode;
@@ -79,6 +80,8 @@ export default function GuidePage({
   /** Slugs of guides to read after this one. */
   related: string[];
   next?: { title: string; body?: React.ReactNode };
+  /** The day this guide's sources were last read, if not the usual one. */
+  read?: string;
 }) {
   const g = guideBySlug(slug);
   return (
@@ -152,8 +155,8 @@ export default function GuidePage({
                   <h2 className={H2}>{s.title}</h2>
                   {s.body}
                 </section>
-                {/* Tax guides only: the check asks tax questions. Once, partway down a long guide. */}
-                {g.kind === "tax" && sections.length > 3 && i === 1 && (
+                {/* Tax guides only: the check asks tax questions. Once, partway down a long guide, and never to someone having a bad day. */}
+                {g.kind === "tax" && g.group !== "bad" && sections.length > 3 && i === 1 && (
                   <p className="border-y border-hairline py-5 text-[1.0625rem] leading-relaxed text-zinc-300">
                     <TextLink href={CHECK_URL} className="font-semibold">Check your own office</TextLink>{" "}
                     against 15 plain questions. It&apos;s free, and you don&apos;t give an email.
@@ -162,7 +165,7 @@ export default function GuidePage({
               </Fragment>
             ))}
             <ResponsibilityNote kind={g.kind} />
-            <SourcesLine sources={sources} read={ALL_SOURCES_READ} />
+            <SourcesLine sources={sources} read={read} />
             <section className="border-t border-hairline pt-8">
               <h2 className="text-lg font-semibold text-white">Read next</h2>
               <ul className="mt-3 space-y-2.5 text-[1.0625rem]">

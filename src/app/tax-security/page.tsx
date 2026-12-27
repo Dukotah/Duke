@@ -21,6 +21,8 @@ import { BOOKING_URL, CHECK_URL } from "@/content/compliance/contact";
 import { ONE_TIME_RANGE, officePrices } from "@/content/compliance/prices";
 import { keeps, services } from "@/content/compliance/services";
 import { SOURCES, cfr } from "@/content/compliance/sources";
+import { guideBySlug } from "@/app/blog/_guides/library";
+import { G } from "@/app/blog/_guides/sources";
 import { SITE_URL } from "@/config/site";
 import { faqs, optionalUnder5000, requirements, templateCovers, templateLeavesOut } from "./content";
 
@@ -42,6 +44,14 @@ export const metadata: Metadata = {
   },
 };
 
+const goDeeper = [
+  "wisp-example-one-person-tax-office",
+  "under-5000-clients-ftc-safeguards",
+  "do-you-need-a-wisp-to-renew-your-ptin",
+  "mfa-for-tax-preparers-which-logins",
+  "tax-office-data-breach-who-to-tell",
+];
+
 /** "314.4(b), (c)(2)" links to section 314.4. */
 const sectionOf = (cite: string) => cfr(16, cite.split("(")[0]);
 
@@ -62,7 +72,7 @@ export default function TaxSecurityPage() {
     >
       <PageHeader
         title="The security plan your tax office needs, in plain words"
-        lead="If you prepare tax returns for pay, a federal rule says you need a written security plan. Here is what it asks for, what a small office can skip, and how to do it yourself for free. If you'd rather hand it off, our prices are below."
+        lead="If your business prepares tax returns, a federal rule says you need a written security plan. Here is what it asks for, what a small office can skip, and how to do it yourself for free. If you'd rather hand it off, our prices are below."
         actions={
           <>
             <ButtonLink href={CHECK_URL}>See where you stand, free</ButtonLink>
@@ -151,6 +161,16 @@ export default function TaxSecurityPage() {
         <PriceCards rows={officePrices} services={services} />
       </Section>
 
+      <Section title="Go deeper" lead="Guides on the parts people ask about most.">
+        <ul className="divide-y divide-hairline border-y border-hairline">
+          {goDeeper.map((slug) => (
+            <li key={slug} className="py-4">
+              <TextLink href={`/blog/${slug}`} className="font-semibold">{guideBySlug(slug).title}</TextLink>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <Section title="What you keep">
         <KeepList items={keeps} />
       </Section>
@@ -159,7 +179,7 @@ export default function TaxSecurityPage() {
         <QuestionList items={faqs} />
         <ResponsibilityNote kind="tax" />
         <SourcesLine
-          sources={[SOURCES.safeguardsRule, SOURCES.ftcGuide, SOURCES.irsTemplate, SOURCES.formW12]}
+          sources={[SOURCES.safeguardsRule, SOURCES.ftcGuide, SOURCES.irsTemplate, SOURCES.formW12, G.irs1345]}
         />
       </Section>
 

@@ -23,10 +23,11 @@ const allowedHosts = [
   // The rules, and the agencies that write or explain them
   "www.ecfr.gov", "www.ftc.gov", "www.irs.gov", "content.govdelivery.com", "www.hhs.gov", "healthit.gov", "www.cms.gov",
   "www.federalregister.gov", "www.cisa.gov", "pages.nist.gov", "www.ic3.gov",
-  "leginfo.legislature.ca.gov", "oag.ca.gov",
+  "leginfo.legislature.ca.gov", "oag.ca.gov", "www.ftb.ca.gov", "www.govinfo.gov",
   // Product makers, on their own products and prices
   "support.google.com", "workspace.google.com", "learn.microsoft.com", "support.microsoft.com", "www.microsoft.com",
-  "www.squarespace.com",
+  "www.squarespace.com", "kb.drakesoftware.com", "www.drakesoftware.com", "accountants.intuit.com", "proconnect.intuit.com",
+  "uscode.house.gov", "csrc.nist.gov", "www.nist.gov", "ctec.org",
 ];
 
 describe("the library", () => {

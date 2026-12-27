@@ -12,8 +12,8 @@ export default function Guide() {
     <GuidePage
       slug={SLUG}
       lead={`Write down the time, cut off access, then find out what was on it. Call your insurer and an attorney the same day if client ${HEALTH ? "or patient " : ""}information might be involved. Most of what follows can be done from a phone.`}
-      sources={[G.ftcBreachGuide, G.irsBreach, G.irsLiaison, G.safeguardsWho, G.ftcParts, G.ftcReporting, ...(HEALTH ? [G.hipaaBreach, G.hhsReport, G.hhsRansomware] : []), G.caBreachLaw, ...(HEALTH ? [G.caClinics] : []), G.caAttorneyGeneral, G.googleHacked, G.microsoftHacked]}
-      related={["ransomware-protection-small-business", "why-your-business-needs-mfa", "how-to-back-up-your-small-business-data"]}
+      sources={[G.ftcBreachGuide, G.irsBreach, G.irsLiaison, G.irs1345, G.safeguardsWho, G.ftcParts, G.ftcReporting, ...(HEALTH ? [G.hipaaBreach, G.hhsReport, G.hhsRansomware] : []), G.caBreachLaw, ...(HEALTH ? [G.caClinics] : []), G.caAttorneyGeneral, G.googleHacked, G.microsoftHacked]}
+      related={["tax-office-data-breach-who-to-tell", "ransomware-protection-small-business", "why-your-business-needs-mfa"]}
       next={{
         title: "Get ready before you need this",
         body: "We'll go through plain questions about your office, including who you'd call and whether your laptops are encrypted. If something is happening right now, call your insurer and your IT person first.",
@@ -175,8 +175,9 @@ export default function Guide() {
                 "An attorney, to tell you which notices apply to you.",
                 "Your IT person, if you have one.",
                 <>
-                  Tax offices: your IRS Stakeholder Liaison, if client information may have been stolen. The IRS says to do it
-                  immediately, so it can block false returns. <Src s={G.irsLiaison}>Find the number for your state</Src>, and
+                  Tax offices: your IRS Stakeholder Liaison, if client information may have been stolen. If you e-file
+                  individual returns, the IRS says you must report no later than the next business day after you confirm
+                  it (<Src s={G.irs1345}>Publication 1345</Src>, page 6). <Src s={G.irsLiaison}>Find the number and your state&apos;s email address</Src>, and
                   read <Src s={G.irsBreach}>what to have ready</Src>. Your tax software company should hear too.
                 </>,
               ]}
@@ -195,6 +196,11 @@ export default function Guide() {
                 caption="Breach notices and deadlines"
                 head={["Who", "When", "Which offices"]}
                 body={[
+                  [
+                    "IRS",
+                    <>As soon as possible, and no later than the next business day after you confirm it. <Cite s={G.irs1345} /></>,
+                    "Tax offices that e-file individual returns",
+                  ],
                   [
                     "California residents affected",
                     <>Within 30 days of finding out, with limited exceptions. <Cite s={G.caBreachLaw} /></>,
@@ -237,7 +243,9 @@ export default function Guide() {
                 ]}
               />
               <P>
-                If clients live in other states, those states have their own rules.
+                Tax offices:{" "}
+                <TextLink href="/blog/tax-office-data-breach-who-to-tell">who to tell, and by when</TextLink>{" "}has the
+                notices in order, with a call sheet to fill in. If clients live in other states, those states have their own rules.
                 {HEALTH && " News outlets may also need a notice in a large HIPAA breach."}
               </P>
             </>

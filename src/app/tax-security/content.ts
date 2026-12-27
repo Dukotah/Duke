@@ -41,7 +41,7 @@ export const requirements: { title: string; body: string; cite: string }[] = [
   },
   {
     title: "Get rid of old files safely",
-    body: "The limit is two years after you last used the information to serve that client. You can keep it longer if the law says to or you have a real business need. Check your record-keeping rules before you delete anything.",
+    body: "The limit is two years after you last used the information to serve that client. You can keep it longer if the law says to or you have a real business need, or if it can't reasonably be separated out. Check your record-keeping rules before you delete anything.",
     cite: "314.4(c)(6)",
   },
   {
@@ -66,7 +66,7 @@ export const requirements: { title: string; body: string; cite: string }[] = [
   },
   {
     title: "Report certain breaches",
-    body: "If unencrypted information on 500 or more consumers is taken without permission, tell the FTC as soon as possible, and within 30 days of finding out. State law may ask for more.",
+    body: "If unencrypted information on 500 or more consumers is taken without permission, tell the FTC as soon as possible, and within 30 days of finding out. If you e-file individual returns, the IRS has its own, shorter deadline: the next business day after you confirm it. State law may ask for more.",
     cite: "314.4(j)",
   },
 ];
@@ -115,11 +115,11 @@ export const templateLeavesOut = [
 export const faqs: QA[] = [
   {
     q: "Does the rule apply to a one-person office?",
-    a: "Yes, if you prepare income tax returns for pay. The FTC rule names tax preparers and covers them at any size. What you do should fit the size of your office, so a solo plan can be short.",
+    a: "Yes, if you're in the business of preparing income tax returns. The FTC rule names tax preparers and covers them at any size. What you do should fit the size of your office, so a solo plan can be short.",
   },
   {
     q: "I only do bookkeeping. Am I covered?",
-    a: "It depends. The rule doesn't name bookkeepers. If you also prepare income tax returns for pay, you're covered. If you handle client records for a tax office, that office has to choose you with care and put your duty to protect them in the contract. If you only keep books, ask an attorney.",
+    a: "It depends. The rule doesn't name bookkeepers. If you're also in the business of preparing income tax returns, you're covered. If you handle client records for a tax office, that office has to choose you with care and put your duty to protect them in the contract. If you only keep books, ask an attorney.",
   },
   {
     q: "Do I need a plan to renew my PTIN?",

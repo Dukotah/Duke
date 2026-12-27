@@ -18,7 +18,7 @@ export default function Guide() {
         </>
       }
       sources={[G.irsTemplate, G.irs4557, G.safeguardsRule, G.ftcParts, G.ftcExempt, G.caBreachLaw, G.nistPasswords]}
-      related={["seasonal-staff-logins-tax-season", "ai-for-professional-services-sonoma-county", "first-day-lost-laptop-suspicious-login"]}
+      related={["wisp-example-one-person-tax-office", "tax-office-risk-assessment-example", "seasonal-staff-logins-tax-season"]}
       next={{ title: "Find out what your plan is missing" }}
       sections={[
         {
@@ -26,9 +26,10 @@ export default function Guide() {
           body: (
             <>
               <P>
-                If you prepare tax returns for pay, the FTC Safeguards Rule asks for a written security plan that fits the
+                If you&apos;re in the business of preparing tax returns, the FTC Safeguards Rule requires a written security plan that fits the
                 size of your office. That&apos;s <Src s={G.ftcParts}>16 CFR 314.4</Src>{" "}and the section before it. The IRS
-                calls the document a WISP, short for Written Information Security Plan.
+                calls the document a WISP, short for Written Information Security Plan.{" "}
+                <TextLink href="/blog/what-is-a-wisp">What a WISP is, and who needs one</TextLink>.
               </P>
               <P>Have these in front of you. They answer most of the blanks.</P>
               <List
@@ -182,7 +183,8 @@ export default function Guide() {
                     body: (
                       <>
                         Attachment A has a blank for the number of years. The rule&apos;s limit is two years after you last used
-                        the information to serve that client, unless you need it for business or a law says to keep it. Check
+                        the information to serve that client, unless you need it for business, a law says to keep it, or it can&apos;t
+                        reasonably be separated out. Check
                         your record-keeping rules before you fill in the blank. <Cite s={G.ftcParts}>314.4(c)(6)</Cite>
                       </>
                     ),
@@ -218,7 +220,8 @@ export default function Guide() {
               <P>
                 If you hold information on fewer than 5,000 consumers, four parts of the FTC rule don&apos;t apply to you. You can
                 skip the written version of the risk assessment, the heavier testing, the written incident plan and the yearly
-                written report. The template doesn&apos;t mention this. <Cite s={G.ftcExempt} />
+                written report. The template doesn&apos;t mention this. <Cite s={G.ftcExempt} />{" "}
+                <TextLink href="/blog/under-5000-clients-ftc-safeguards">How to count to 5,000</TextLink>.
               </P>
               <P>
                 You still need the written plan, and you still have to think through your risks. Count current and past

@@ -11,7 +11,7 @@ export default function Guide() {
       slug={SLUG}
       lead="Give each seasonal person their own login, only for what they need, after they've been trained. Then shut it all off on their last day. The list you make in January is what makes that last day easy."
       sources={[G.ftcParts, G.irsTemplate, G.irs4557]}
-      related={["how-to-fill-in-the-irs-security-plan-template", "why-your-business-needs-mfa", "first-day-lost-laptop-suspicious-login"]}
+      related={["how-to-fill-in-the-irs-security-plan-template", "mfa-for-tax-preparers-which-logins", "first-day-lost-laptop-suspicious-login"]}
       next={{ title: "Check the rest before the season starts" }}
       sections={[
         {

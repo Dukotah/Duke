@@ -11,7 +11,7 @@ export default function Guide() {
       slug={SLUG}
       lead="Until your office has checked and approved a tool, don't put client names, numbers or documents into it. That covers chat assistants, meeting note takers and browser add-ons. You can still use AI for plenty of work that has no client in it."
       sources={[G.taxConsent, G.taxExceptions, G.irsAi, G.ftcParts]}
-      related={["how-to-fill-in-the-irs-security-plan-template", "seasonal-staff-logins-tax-season", "how-to-choose-an-it-company-sonoma-county"]}
+      related={["how-to-fill-in-the-irs-security-plan-template", "seasonal-staff-logins-tax-season", "what-is-a-wisp"]}
       next={{ title: "See how the rest of your office looks" }}
       sections={[
         {
