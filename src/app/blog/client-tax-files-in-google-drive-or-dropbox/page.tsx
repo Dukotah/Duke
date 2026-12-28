@@ -65,6 +65,10 @@ const S = {
     label: "Microsoft on activity records",
     href: "https://learn.microsoft.com/en-us/purview/audit-solutions-overview",
   },
+  microsoftLogOn: {
+    label: "Microsoft on turning on its activity record",
+    href: "https://learn.microsoft.com/en-us/purview/audit-log-enable-disable",
+  },
   oneDriveDeleted: {
     label: "Microsoft on deleted OneDrive files",
     href: "https://support.microsoft.com/en-us/onedrive/restore-your-onedrive-files",
@@ -342,7 +346,7 @@ export default function Guide() {
                               Google keeps Drive records for six months. <Cite s={S.googleLogTime} />
                             </>,
                             <>
-                              Microsoft&apos;s standard records last 180 days. <Cite s={S.microsoftLog} />
+                              Microsoft&apos;s standard records last 180 days. <Cite s={S.microsoftLog} /> On the Business Basic, Standard and Premium plans, someone has to turn them on first. <Cite s={S.microsoftLogOn} />
                             </>,
                             <>
                               Dropbox Standard keeps them for 180 days. Its team reports show logins and sharing. Reports of files

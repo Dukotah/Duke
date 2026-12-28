@@ -218,6 +218,8 @@ export default function Guide() {
                 The letters are paragraphs of 16 CFR 314.4. We left out four parts that don&apos;t apply if you hold information
                 on fewer than 5,000 consumers. <Cite s={G.ftcExempt} />{" "}
                 <TextLink href="/blog/under-5000-clients-ftc-safeguards">How to count, and what you can skip</TextLink>.
+                For the row on watching and checking, see{" "}
+                <TextLink href="/blog/who-opened-client-return-activity-log">what each tax program records about a return</TextLink>.
               </P>
               <P>
                 A sales page may say a product meets IRS or federal security rules. Read that as a statement about the product.
@@ -262,6 +264,10 @@ export default function Guide() {
                   ],
                 ]}
               />
+              <P>
+                Before you cancel or switch, read{" "}
+                <TextLink href="/blog/old-returns-after-you-stop-paying-tax-software">whether you can still open old returns</TextLink>.
+              </P>
               <H>If a desktop program is hosted for you</H>
               <P>
                 Some offices run a desktop program on another company&apos;s servers. That company belongs on your vendor list as

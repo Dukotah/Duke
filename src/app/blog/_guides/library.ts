@@ -524,7 +524,7 @@ const all: Guide[] = [
     group: "start",
     kind: "tax",
     posted: POSTED,
-    updated: POSTED,
+    updated: ROUND_TWO,
   },
   {
     slug: "collect-ssn-with-online-form",
@@ -817,7 +817,7 @@ const all: Guide[] = [
     title: "Your client got an IRS letter asking them to prove who they are. Can you handle it?",
     tabTitle: "Client Got IRS Letter 5071C or 4883C",
     description:
-      "What each identity letter asks for, what the client has to do in person, what you can hand over, and when several letters point to your office.",
+      "What each identity letter asks for, what the client has to do themselves, what you can hand over, and when several letters point to your office.",
     group: "bad",
     kind: "tax",
     posted: ROUND_TWO,
@@ -829,7 +829,7 @@ const all: Guide[] = [
     tabTitle: "CAF Number Under Review: What to Do",
     description:
       "Why the IRS stops talking to you about a client, how to check the letter is real, the notarized form it asks for, and what to tell clients.",
-    group: "efin",
+    group: "bad",
     kind: "tax",
     posted: ROUND_TWO,
     updated: ROUND_TWO,
@@ -840,7 +840,7 @@ const all: Guide[] = [
     tabTitle: "PTIN Shows Returns You Didn't Prepare",
     description:
       "How to read the count in your PTIN account, ordinary reasons it looks wrong, and how to report it when someone else used your number.",
-    group: "efin",
+    group: "bad",
     kind: "tax",
     posted: ROUND_TWO,
     updated: ROUND_TWO,
@@ -1089,10 +1089,10 @@ const all: Guide[] = [
   },
   {
     slug: "turn-off-ai-in-acrobat-windows-gmail",
-    title: "Which AI features are already on in Acrobat, Windows and Gmail, and how do you turn them off?",
-    tabTitle: "Turn Off AI in Acrobat, Windows and Gmail",
+    title: "Which AI features are already on in Windows, Gmail and Acrobat, and how do you check them?",
+    tabTitle: "AI Already On in Windows, Gmail and Acrobat",
     description:
-      "Which built-in AI features send a file to a company, which stay on your computer, where each switch is, and what turning it off won't erase.",
+      "Which built-in AI features send a file out, where the Windows, Microsoft 365 and Gmail switches are, and what to check in Acrobat yourself.",
     group: "everyday",
     kind: "tax",
     posted: ROUND_TWO,
@@ -1125,7 +1125,7 @@ const all: Guide[] = [
     title: "A business client's EIN was stolen, or the IRS sent Letter 6042C or 5263C. What now?",
     tabTitle: "Business Client's EIN Stolen or Letter 6042C",
     description:
-      "Which IRS form goes with which letter, what the business owner must answer personally, and what a tax office can supply for them.",
+      "Which IRS form goes with which letter, what the business owner should answer, and what a tax office can supply for them.",
     group: "bad",
     kind: "tax",
     posted: ROUND_TWO,

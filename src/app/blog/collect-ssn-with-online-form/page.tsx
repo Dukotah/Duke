@@ -127,6 +127,7 @@ export default function Guide() {
         "register-tax-website-with-irs",
         "keep-copies-of-client-id",
         "client-tax-files-in-google-drive-or-dropbox",
+        "app-you-built-with-client-data",
       ]}
       next={{ title: "See what else your office should check" }}
       sections={[

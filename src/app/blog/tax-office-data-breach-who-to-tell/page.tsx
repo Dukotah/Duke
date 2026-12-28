@@ -602,7 +602,9 @@ export default function Guide() {
                     body: (
                       <>
                         If you keep data that belongs to another business, you must tell that business immediately after you discover
-                        the breach. Payroll you run for an employer may fall here. Ask your attorney who then tells the workers.{" "}
+                        the breach. Payroll you run for an employer may fall here. Ask your attorney who then tells the workers. If W-2s went to a
+                        scammer,{" "}
+                        <TextLink href="/blog/w2-email-scam-payroll-clients">start with these steps</TextLink>.{" "}
                         <Cite s={G.caBreachLaw}>1798.82(b)</Cite>
                       </>
                     ),
@@ -691,7 +693,9 @@ export default function Guide() {
                   "State tax agencies",
                   <>
                     The IRS says to contact each state where you prepare returns, because a breach can affect your clients&apos; state tax accounts too.{" "}
-                    <Src s={G.irsDataTheft}>The IRS page</Src>{" "}links to a list of state contacts.
+                    <Src s={G.irsDataTheft}>The IRS page</Src>{" "}links to a list of state contacts. Many of them are the state&apos;s
+                    contact for reporting identity theft, and some pages are written for victims. Say you&apos;re a tax office
+                    reporting a data breach, and ask who takes that report.
                   </>,
                 ],
                 [

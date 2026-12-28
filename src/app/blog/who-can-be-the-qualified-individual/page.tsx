@@ -38,6 +38,24 @@ If [person's name] is away or leaves [company], [company] will tell us by [how s
 Signed: [owner]    Date: [date]
 Signed: [Qualified Individual]    Date: [date]`;
 
+const REPORT = `YEARLY SECURITY REPORT
+
+Office: [name]     Year covered: [dates]
+From: [name], Qualified Individual     To: [owner or senior officer, or "the security file"]
+Date: [date]
+
+1. Overall, how is our security plan doing? [answer]
+2. Are we following the FTC Safeguards Rule? [yes, or list each part we aren't meeting yet]
+3. Risk assessment: [when it was last updated, and the biggest risks]
+4. What we decided to do about those risks: [decisions, and who made them]
+5. Outside companies: [who we checked, and any problem]
+6. Results of testing: [what was tested, when, what was found and what was fixed]
+7. Security events: [what happened and what we did, or "none that we know of"]
+8. What should change: [change, who does it, by when]
+
+Read by: [owner or senior officer]     Date: [date]
+What they decided: [answer]`;
+
 export default function Guide() {
   return (
     <GuidePage
@@ -51,9 +69,10 @@ export default function Guide() {
       }
       lead="For owners of small tax offices who are filling in the name at the top of a security plan. Below are the titles you'll run into, what the job includes, and wording to copy."
       sources={[G.ftcParts, G.ftcExempt, G.ftcRulemaking, G.ftcGuide, G.irsTemplate, G.irs3112]}
-      read="December 27, 2026"
+      read="December 27 and 28, 2026"
       related={[
         "wisp-example-one-person-tax-office",
+        "wisp-example-office-with-employees",
         "how-often-to-update-your-wisp",
         "how-to-choose-an-it-company-sonoma-county",
       ]}
@@ -349,6 +368,75 @@ export default function Guide() {
                 <TextLink href="/blog/how-often-to-update-your-wisp">A one-page yearly review</TextLink>{" "}
                 has a form to copy.
               </P>
+            </>
+          ),
+        },
+        {
+          title: "What a yearly written report looks like, filled in two ways",
+          body: (
+            <>
+              <P>
+                The rule asks for two things: how the program is doing and whether you&apos;re following the rule, and any
+                &ldquo;material matters,&rdquo; meaning things important enough for the owner to know. It lists examples of those, and
+                the FTC says you don&apos;t have to include every one. It also says the rule doesn&apos;t call for &ldquo;overly detailed
+                reports.&rdquo; <Cite s={[G.ftcParts, G.ftcRulemaking]}>314.4(i) and 86 FR 70299</Cite>
+              </P>
+              <P>
+                Both offices below are made up, and both hold information on more than 5,000 people. Jordan works for an outside company
+                and reports to Alma, who owns the first office. Marcus owns the second office and is its Qualified Individual.
+              </P>
+              <Table
+                caption="Two made-up yearly security reports, one from an outside Qualified Individual to the owner and one an owner wrote for the file"
+                head={["Topic", "Jordan's report to Alma", "Marcus's report for his file"]}
+                body={[
+                  ["From, to and date", "From Jordan to Alma. December 10, 2026.", "From Marcus to the security file. December 11, 2026."],
+                  [
+                    "Overall status",
+                    "The plan is in use. Encryption and the second login step are on for everyone. Old paper files are the weak spot.",
+                    "The plan is in use. The second login step is on for everyone. Two new laptops were encrypted before they were used.",
+                  ],
+                  [
+                    "Are we following the rule?",
+                    "One part isn't met. The scanning company's contract says nothing about protecting client information.",
+                    "One part isn't met. The rule calls for a scan for weak spots at least every six months here. The second one is late.",
+                  ],
+                  [
+                    "Risk assessment",
+                    "Updated in October. The biggest risk is fake emails to staff.",
+                    "Updated in September. New risk: one preparer now works from home.",
+                  ],
+                  [
+                    "Decisions about risks",
+                    "Alma approved a locked room for the paper files and a second training talk in February.",
+                    "I gave the preparer at home an office laptop and limited her to her own clients.",
+                  ],
+                  [
+                    "Outside companies",
+                    "Six checked. Five have security terms in their contracts. The scanning company doesn't.",
+                    "Four checked. All have security terms in their contracts.",
+                  ],
+                  [
+                    "Results of testing",
+                    "The July penetration test found an old remote login. It was shut off and tested again. Scans in March and September found missing updates, now installed.",
+                    "The January penetration test found nothing serious. The March scan found one old program, now removed.",
+                  ],
+                  [
+                    "Security events",
+                    "One. A preparer typed her password into a fake page in February. It was changed within the hour, and the sign-in record shows nobody else got in.",
+                    "None that I know of.",
+                  ],
+                  [
+                    "What should change",
+                    "Get the contract terms by January 15, 2027, or change companies. Alma agreed on December 10.",
+                    "Run the late scan on December 18. Put both 2027 scans on the calendar.",
+                  ],
+                ]}
+              />
+              <P>
+                Write down what isn&apos;t done, as both reports do. The report doesn&apos;t excuse a missing part, so put a name and
+                a date on each fix. If the gap is serious, talk to an attorney.
+              </P>
+              <CopyText title="Blank yearly report" text={REPORT} />
             </>
           ),
         },

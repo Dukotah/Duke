@@ -57,7 +57,7 @@ export default function Guide() {
   return (
     <GuidePage
       slug={SLUG}
-      lead="These steps are for a small office with a missing laptop or phone, or a login nobody recognizes. You can start most of them from a phone."
+      lead="These steps are for a small office with a missing laptop or phone, a login nobody recognizes, or a stranger who was let onto a computer. You can start most of them from a phone."
       answer={
         <>
           Write down the time, cut off access, then find out what was exposed. You don&apos;t always have to tell every client. A
@@ -394,10 +394,32 @@ export default function Guide() {
                 ]}
               />
               <P>
+                If someone typed a code from an email, a call or a web page into a Microsoft sign-in page, use{" "}
+                <TextLink href="/blog/microsoft-code-email-scam">the steps for that scam</TextLink>. A new password alone won&apos;t
+                shut the thief out.
+              </P>
+              <P>
                 If a computer itself is acting strangely, unplug it from the network and turn off its Wi-Fi, but leave it on. The
                 FTC&apos;s advice is not to turn machines off until an expert has looked.{" "}
                 <Cite s={G.ftcBreachGuide} />{" "}If it shows a ransom note, go to{" "}
                 <TextLink href="/blog/ransomware-protection-small-business">the ransomware guide</TextLink>.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "If you let a caller onto your computer",
+          body: (
+            <>
+              <P>
+                Hang up, unplug the network cable and turn off Wi-Fi, but leave the computer on. Use a different device to change your
+                passwords, starting with email. Don&apos;t use that computer again until someone qualified has checked it.
+              </P>
+              <P>
+                <TextLink href="/blog/call-from-tax-software-support#already-let-them-in-the-first-ten-minutes">
+                  The first ten minutes after a fake support call
+                </TextLink>{" "}
+                has the rest, including who to call.
               </P>
             </>
           ),

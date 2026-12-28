@@ -154,6 +154,7 @@ export default function Guide() {
         "encrypt-tax-office-computer",
         "tax-office-risk-assessment-example",
         "shred-client-files-and-wipe-computers",
+        "old-quickbooks-desktop-or-office-version",
       ]}
       next={{ title: "Check the rest of your office, too" }}
       sections={[

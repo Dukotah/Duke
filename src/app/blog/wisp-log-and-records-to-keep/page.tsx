@@ -19,6 +19,10 @@ const S = {
     label: "Microsoft's page on your sign-ins",
     href: "https://support.microsoft.com/en-us/account-billing/view-your-work-or-school-account-sign-in-activity-from-my-sign-ins-9e7d108c-8e3f-42aa-ac3a-bca892898972",
   },
+  microsoftAudit: {
+    label: "Microsoft on turning its activity record on",
+    href: "https://learn.microsoft.com/en-us/purview/audit-log-enable-disable",
+  },
   drakeUsers: { label: "Drake's page on its User Manager", href: "https://kb.drakesoftware.com/kb/Drake-User-Manager/17861.htm" },
   lacerteLog: {
     label: "Intuit's page on the Lacerte client log",
@@ -93,6 +97,7 @@ export default function Guide() {
         G.irs1345,
         S.microsoftKeeps,
         S.microsoftSignIns,
+        S.microsoftAudit,
         S.googleKeeps,
         S.googleSignIns,
         S.gmailActivity,
@@ -344,6 +349,15 @@ export default function Guide() {
                     </>,
                   ],
                   [
+                    "Files and email in Microsoft 365",
+                    <>
+                      The Audit page in the Microsoft Purview portal. Microsoft says this record isn&apos;t on by default for
+                      Business Basic, Standard and Premium, so an administrator has to turn it on.{" "}
+                      <Cite s={S.microsoftAudit} />
+                    </>,
+                    "180 days, starting when it's turned on",
+                  ],
+                  [
                     "Google Workspace",
                     <>
                       The administrator can search “User log events” in the Admin console. <Cite s={S.googleSignIns} />
@@ -380,7 +394,8 @@ export default function Guide() {
               <P>
                 For anything else, ask the company: “Where can I see who signed in and what they opened, and how long do you keep
                 it?” Write the answer in your plan. If a program keeps no record at all, write that down too, and decide with the
-                person in charge how you&apos;ll watch it or replace it.
+                person in charge how you&apos;ll watch it or replace it.{" "}
+                <TextLink href="/blog/who-opened-client-return-activity-log">What each tax program records, and what to do without a log</TextLink>.
               </P>
               <H>How often</H>
               <P>
@@ -388,7 +403,7 @@ export default function Guide() {
                 days” and a security review “at least every 30 days.” <Cite s={G.irsTemplate}>Publication 5708, page 11</Cite>{" "}
                 It tells tax offices to check their EFIN and PTIN counts weekly.{" "}
                 <Cite s={G.irs4557}>Publication 4557, page 4</Cite>{" "}
-                Only some preparers can see a PTIN count, so our log leaves it out. Add a line if you can see yours.{" "}
+                Our log leaves the PTIN count out, because not every preparer sees one. Add a line if you can see yours.{" "}
                 <Cite s={G.irs4557}>Page 8</Cite>{" "}
                 We suggest looking at sign-ins weekly during tax season, and in the quiet months at least as often as your
                 shortest record needs.

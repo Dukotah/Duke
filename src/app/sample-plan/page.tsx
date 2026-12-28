@@ -116,7 +116,9 @@ export default function SamplePlanPage() {
           ))}
         </ol>
         <p className={styles.BODY}>
-          Please don&apos;t copy it as your own plan. A plan only helps if it&apos;s true of your office. If you want a
+          Please don&apos;t copy it as your own plan. A plan only helps if it&apos;s true of your office. For
+          wording you can change to fit, read{" "}
+          <TextLink href="/blog/wisp-example-office-with-employees">a finished plan for an office with employees</TextLink>. For a
           blank one to fill in, <TextLink href={SOURCES.irsTemplate.href}>IRS Publication 5708</TextLink> is free and
           made for tax offices.
         </p>

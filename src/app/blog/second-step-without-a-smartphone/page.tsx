@@ -274,7 +274,7 @@ export default function Guide() {
                     "Yes.",
                     "Text is listed. A call isn't.",
                     <>
-                      The IRS says to choose ID.me, not Login.gov, if you have no smartphone or tablet with a camera.{" "}
+                      The IRS says to choose ID.me, not Login.gov, if you have no smartphone or tablet with a camera. ID.me&apos;s own steps ask for a phone with a front camera, so ask its support first.{" "}
                       <Cite s={S.irsAccount} />
                     </>,
                   ],

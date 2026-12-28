@@ -60,7 +60,7 @@ export const risks: Table = {
   caption: "What could go wrong, and what we do about it",
   head: ["What could go wrong", "How we rate it", "What we do about it"],
   rows: [
-    ["Someone is tricked into giving up a password", "Likely. Serious", "Our computers, tax software, portal, email and backup all ask for a second step. Training covers fake emails. Tell Pat the same day, even if you're not sure."],
+    ["Someone is tricked into giving up a password", "Likely. Serious", "Our computers, tax software, portal, email and backup all ask for a second step. Training covers fake emails. Tell Pat right away, even if you're not sure."],
     ["A laptop or phone is lost or stolen", "Could happen. Serious", "All of them are encrypted and lock themselves. Pat can shut off that person's logins the same day."],
     ["A login stays on after someone leaves", "It happened here. Serious", "Lee's login was still on in September, five months after the season ended. We shut it off that day. Logins are now checked every month."],
     ["Tax papers go to the wrong person", "Could happen. Serious", "Papers go through the portal, not email. Check the client's name before you press send."],
@@ -70,12 +70,12 @@ export const risks: Table = {
 };
 
 export const staffRules: string[] = [
-  "Use your own login. Don't share it, and don't approve a login code you didn't ask for.",
+  "Use your own login. Don't share it, and never approve or enter a login code you didn't ask for.",
   "Send and receive tax papers through the client portal, not email.",
   "Lock your screen when you step away. Put paper files back in the cabinet at the end of the day.",
   "Don't put client information in an AI tool unless it's on Pat's approved list. Nothing is on the list today.",
   "If an email asks you to change where money goes, call the person on a number we already have.",
-  "If something looks odd, tell Pat the same day, even if you clicked on it.",
+  "If something looks odd, tell Pat right away, even if you clicked on it.",
   "Pat shuts off every login on the day someone leaves.",
 ];
 

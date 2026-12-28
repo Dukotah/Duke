@@ -67,7 +67,7 @@ A tax notice, complaint, lawsuit or insurance claim is open: keep everything con
 A client still needs an older page: keep that page and write down why.
 Files we can't reasonably pick out and delete, such as [old backup sets]: [when they are erased]
 
-Longer periods we checked: [state tax agency], [professional license], [insurance policy], [contracts]
+Longer periods we checked: [state tax agency], [professional license], [insurance policy], [refund transfer agreement], [other contracts]
 
 Cleanup: [month], every year. We check [tax software, portal, email, cloud folders, computers, backups, paper].
 How we destroy paper: [method]
@@ -111,7 +111,7 @@ export default function Guide() {
         S.newYork,
         G.irsTemplate,
       ]}
-      read="December 27, 2026"
+      read="December 27 and 28, 2026"
       related={[
         "shred-client-files-and-wipe-computers",
         "keep-copies-of-client-id",
@@ -178,6 +178,10 @@ export default function Guide() {
                 The IRS list for W-2 copies says “until the end of the calendar year” and doesn&apos;t say which year. Its rule
                 for companies that transmit returns says the year “in which the electronic return was filed.” We read both the
                 same way. <Cite s={G.irs1345} />
+              </P>
+              <P>
+                These periods keep running if you change software.{" "}
+                <TextLink href="/blog/old-returns-after-you-stop-paying-tax-software">What happens to old returns when you stop paying</TextLink>.
               </P>
               <P>
                 If the client signed Form 8879 electronically, keep the signing record as long as the form.{" "}
@@ -328,6 +332,14 @@ export default function Guide() {
                 For any other state, open its e-file signature form or preparer handbook and search for “retain” or “keep.” Do it for
                 each state you file in. Then check your professional license, your insurance policy and your contracts, which may
                 ask for more time.
+              </P>
+              <H>If you offer refund transfers or other bank products</H>
+              <P>
+                Read your agreement with the bank or refund company before you delete anything. We read two. One, from 2023, asks
+                the office to keep each customer&apos;s signed application, tax returns and W-2s for seven years, and ID copies where
+                feasible. The other asks for records to be kept at least five years. Yours may differ, so go by the one you signed.
+                If it asks for more time than the table above, write that down as your reason. Ask an attorney how it fits with the
+                FTC&apos;s two-year limit, which doesn&apos;t mention agreements like these.
               </P>
               <P>
                 Stop all deleting for a client if there&apos;s an open exam, complaint, lawsuit or insurance claim. Ask an attorney

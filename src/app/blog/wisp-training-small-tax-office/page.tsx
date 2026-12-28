@@ -17,6 +17,10 @@ const S = {
     label: "CISA's page on teaching staff about fake messages",
     href: "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/teach-employees-avoid-phishing",
   },
+  ptinQuestions: {
+    label: "the IRS questions and answers on who needs a PTIN",
+    href: "https://www.irs.gov/tax-professionals/frequently-asked-questions-do-i-need-a-ptin",
+  },
 } as const satisfies Record<string, Source>;
 
 const AGENDA = `SECURITY TRAINING, 30 MINUTES
@@ -32,7 +36,7 @@ Ask: "Do you keep client information anywhere that isn't on this list?"
 Read each one out loud. Before you give the answer, ask: "What would you do?"
 
 14 to 18 minutes. Logins
-Say: "Everyone uses their own login. Nobody reads a sign-in code to anyone, including me. Passwords are kept in [password manager or other safe place]."
+Say: "Everyone uses their own login. Nobody reads a sign-in code to anyone, including me. Nobody enters a code because an email, text or caller told them to, even if the page is real. Passwords are kept in [password manager or other safe place]."
 Ask: "Is there any login here that two people share?"
 
 18 to 23 minutes. Sending and storing files
@@ -120,8 +124,9 @@ export default function Guide() {
         S.irsPhishing,
         S.irsEmailNews,
         S.cisaPhishing,
+        S.ptinQuestions,
       ]}
-      read="December 27, 2026"
+      read="December 27 and 28, 2026"
       related={[
         "seasonal-staff-logins-tax-season",
         "new-client-email-scam-tax-preparer",
@@ -242,6 +247,12 @@ export default function Guide() {
                 clock starts when any employee knows about it, other than the person who did it. It doesn&apos;t wait for the owner to
                 hear. <Cite s={G.ftcParts}>314.4(j)(2)</Cite>{" "}
                 Thank people who speak up, even when it turns out to be nothing.
+              </P>
+              <P>
+                Staff may ask why a code matters if the sign-in page is real. A thief can start a sign-in on their own device and send
+                your staff the code for it. Typing it in can let the thief into the account. The usual code you get when you
+                sign in yourself is fine, if you didn&apos;t reach the page from a message.{" "}
+                <TextLink href="/blog/microsoft-code-email-scam">How this trick works with Microsoft accounts</TextLink>.
               </P>
             </>
           ),
@@ -388,6 +399,33 @@ export default function Guide() {
                 Keep the sheets with your plan. The training part of the rule doesn&apos;t say how long.{" "}
                 <TextLink href="/blog/wisp-log-and-records-to-keep">Our guide to security records</TextLink>{" "}
                 suggests a period and covers what else to keep.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "What can interns and trainees open, and do they need a PTIN?",
+          body: (
+            <>
+              <P>
+                The FTC rule has no separate line for interns. Like anyone you let in, they may open only the client information
+                their work needs. <Cite s={G.ftcParts}>314.4(c)(1)</Cite>{" "}
+                We suggest starting them with practice returns for made-up clients. When they move to real ones, give them only the
+                clients they&apos;re helping with. Train them first, and give them their own login.
+              </P>
+              <P>The IRS answers the PTIN question for paid interns by what they do:</P>
+              <Table
+                caption="Whether a paid intern in a tax office needs a PTIN, from IRS examples"
+                head={["What the intern does", "Does the IRS say they need a PTIN?"]}
+                body={[
+                  ["Types in data from the client's organizer, puts papers together and calls clients for missing details, but gives no advice and answers no tax questions", "No"],
+                  ["Prepares simple returns that you review and sign", "Yes, whether or not the intern signs them"],
+                ]}
+              />
+              <P>
+                <Cite s={S.ptinQuestions}>IRS, PTIN scenarios 2 and 3</Cite>{" "}
+                If the work falls between those two, the IRS says the answer depends on the facts. Read its other examples before the
+                intern starts.
               </P>
             </>
           ),

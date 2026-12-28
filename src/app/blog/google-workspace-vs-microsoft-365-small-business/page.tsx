@@ -11,6 +11,14 @@ export const metadata = guideMetadata(SLUG);
 const S = {
   googleBilling: { label: "Google on its payment plans", href: "https://support.google.com/a/answer/1247360" },
   googleForward: { label: "Google on automatic forwarding", href: "https://support.google.com/a/answer/2491924" },
+  gmailPop: { label: "Google on mail from other accounts", href: "https://support.google.com/mail/answer/17101213?hl=en" },
+  googleSmime: { label: "Google on S/MIME plans", href: "https://support.google.com/a/answer/6374496" },
+  googleExtra: { label: "Google on extra encryption in Gmail", href: "https://support.google.com/mail/answer/13317990" },
+  microsoftEncrypt: { label: "Microsoft's message encryption FAQ", href: "https://learn.microsoft.com/en-us/purview/ome-faq" },
+  microsoftAudit: {
+    label: "Microsoft on turning its activity record on",
+    href: "https://learn.microsoft.com/en-us/purview/audit-log-enable-disable",
+  },
   googleOutside: { label: "Google on sharing outside the office", href: "https://support.google.com/a/answer/60781" },
   microsoftWhat: {
     label: "Microsoft on what each plan includes",
@@ -46,7 +54,8 @@ export default function Guide() {
       sources={[
         G.googlePrices, S.googleBilling, G.microsoftPrices, S.microsoftWhat, S.microsoftSecurity,
         ...(HEALTH ? [G.googleHipaa, G.microsoftHipaa] : []),
-        G.googleTwoStep, G.microsoftTwoStep, S.googleOutside, S.microsoftOutside, S.googleForward, S.microsoftForward, G.ftcParts,
+        G.googleTwoStep, G.microsoftTwoStep, S.googleOutside, S.microsoftOutside, S.googleForward, S.microsoftForward,
+        S.microsoftEncrypt, S.googleSmime, S.googleExtra, S.microsoftAudit, S.gmailPop, G.ftcParts,
       ]}
       related={["client-tax-files-in-google-drive-or-dropbox", "why-your-business-needs-mfa", "how-to-back-up-your-small-business-data", "cloud-vs-local-server-small-business"]}
       next={{ title: "Already using one and not sure it's set up right?" }}
@@ -144,6 +153,11 @@ export default function Guide() {
                 items={[
                   "People open client files on laptops and phones that leave the office, and you want more control over those devices.",
                   <>You want to stop sign-ins from computers the office doesn&apos;t own. Microsoft puts those rules in Premium. Google lists them under Enterprise, which has no posted price. <Cite s={[S.microsoftSecurity, G.googlePrices]} /></>,
+                  <>
+                    You want to send encrypted email from Outlook. Microsoft includes it in Premium. Google doesn&apos;t list its
+                    extra email encryption for any Business plan. <Cite s={[S.microsoftEncrypt, S.googleSmime, S.googleExtra]} />{" "}
+                    <TextLink href="/blog/send-encrypted-email-outlook-gmail">How to send one, and what to use instead</TextLink>.
+                  </>,
                   "You need to keep and search the whole office's old email. At Google, that's Vault, in Business Plus. Ask Microsoft what each of its plans has.",
                 ]}
               />
@@ -224,12 +238,23 @@ export default function Guide() {
                     ),
                   },
                   {
+                    name: "In Microsoft, turn on the activity record",
+                    body: (
+                      <>
+                        It shows who opened or changed a file, and it isn&apos;t on by default for the Business plans.{" "}
+                        <Cite s={S.microsoftAudit} />{" "}
+                        <TextLink href="/blog/who-opened-client-return-activity-log">How to turn it on and test it</TextLink>.
+                      </>
+                    ),
+                  },
+                  {
                     name: "Decide which AI features are on",
                     body: (
                       <>
                         Choose who can use them, and for what.{" "}
                         <TextLink href="/blog/ai-for-professional-services-sonoma-county">AI tools and client tax information</TextLink>{" "}
-                        explains what a tax office has to think about first.
+                        explains what a tax office has to think about first.{" "}
+                        <TextLink href="/blog/turn-off-ai-in-acrobat-windows-gmail">Where the switches are</TextLink>.
                       </>
                     ),
                   },
@@ -254,10 +279,20 @@ export default function Guide() {
               <P>Do it in a slow week, and never between January and the April deadline. This is the order we&apos;d use:</P>
               <Numbered
                 items={[
-                  { title: "List what has to move", body: <p>Email, calendars, contacts, shared folders, and any scanner or website form that sends email.</p> },
+                  { title: "List what has to move", body: <p>Email, calendars, contacts, shared folders, and any website form or scanner that sends email. <TextLink href="/blog/scan-to-email-tax-office">Why scanners stop sending</TextLink>.</p> },
                   { title: "Set up the new account safely first", body: <p>Do the settings above before any client information goes in.</p> },
                   { title: "Move one person and check", body: <p>Look for old email, folders, and next month&apos;s appointments.</p> },
                   { title: "Move everyone, then check who can open what", body: <p>Sharing permissions are the easiest part to get wrong. Open the top client folder and read its list of people.</p> },
+                  {
+                    title: "Forward or import mail from the old address",
+                    body: (
+                      <p>
+                        Turn on forwarding at the old email company, or import the old mail once. Don&apos;t rely on Gmail&apos;s “Check mail from other accounts” setting, which collects mail from another
+                        company&apos;s mailbox. Google says Gmail on the web stops doing that in January 2027. Mail it already
+                        brought in stays. <Cite s={S.gmailPop} />
+                      </p>
+                    ),
+                  },
                   { title: "Close the old account", body: <p>Keep it until everyone has checked their mail. Then save what you have to keep and close it, so there isn&apos;t a second copy that nobody watches.</p> },
                   { title: "Change your security plan", body: <p>Update the vendor list and the place where client files are kept, with the date.</p> },
                 ]}

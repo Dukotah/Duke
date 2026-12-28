@@ -108,7 +108,7 @@ export default function Guide() {
         G.formW12,
         S.visits,
       ]}
-      read="December 27, 2026"
+      read="December 27 and 28, 2026"
       related={[
         "shred-client-files-and-wipe-computers",
         "how-long-tax-preparers-keep-client-files",
@@ -309,7 +309,8 @@ export default function Guide() {
                     "It has a lock that nobody uses, or the key hangs beside it.",
                     <>
                       The IRS says to lock the room or cabinet when nobody is there, and to protect storage areas from fire and
-                      floods. <Cite s={G.irs4557} />{" "}We&apos;d keep the key somewhere else, and boxes off the floor.
+                      floods. <Cite s={G.irs4557} />{" "}We&apos;d keep the key somewhere else, and boxes off the floor.{" "}
+                      <TextLink href="/blog/tax-office-fire-evacuation-plan">A plan for a fire or evacuation</TextLink>.
                     </>,
                   ],
                   [
@@ -395,6 +396,11 @@ export default function Guide() {
                   <><strong>You have a separate file room.</strong>{" "}Use a door code for each person, a camera on the door, or a sign-in sheet. Have someone look at the record each month.</>,
                 ]}
               />
+              <P>
+                If you use a camera or a video doorbell, find out where its recordings are kept, how long they stay there, and who
+                can watch them, including anyone who set it up on their own phone. Point it at the door, not at a desk or screen where
+                it could film client papers.
+              </P>
             </>
           ),
         },

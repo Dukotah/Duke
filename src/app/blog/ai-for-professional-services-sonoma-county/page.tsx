@@ -76,7 +76,13 @@ export default function Guide() {
       lead="For tax offices deciding what staff may type, paste or upload. Below are the tax privacy rule, what three AI companies say they do with your chats, and a short policy to copy."
       read="December 27, 2026"
       sources={[G.taxConsent, G.taxExceptions, G.irsAi, G.ftcParts, ...Object.values(S)]}
-      related={["is-my-wisp-good-enough", "client-tax-files-in-google-drive-or-dropbox", "wisp-training-small-tax-office", "how-to-fill-in-the-irs-security-plan-template"]}
+      related={[
+        "is-my-wisp-good-enough",
+        "client-tax-files-in-google-drive-or-dropbox",
+        "wisp-training-small-tax-office",
+        "how-to-fill-in-the-irs-security-plan-template",
+        "turn-off-ai-in-acrobat-windows-gmail",
+      ]}
       next={{ title: "See how the rest of your office looks" }}
       sections={[
         {
