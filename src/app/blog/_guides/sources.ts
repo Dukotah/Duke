@@ -35,7 +35,7 @@ export const G = {
   taxExceptions: { label: "26 CFR 301.7216-2", href: "https://www.ecfr.gov/current/title-26/section-301.7216-2" },
 
   irs1345: { label: "IRS Publication 1345", href: "https://www.irs.gov/pub/irs-pdf/p1345.pdf" },
-  caEfile: { label: "FTB Publication 1345", href: "https://www.ftb.ca.gov/forms/2025/2025-1345.pdf" },
+  caEfile: { label: "FTB Publication 1345", href: "https://www.ftb.ca.gov/forms/2026/2026-1345.pdf" },
   abaCase: {
     label: "American Bar Association v. FTC (2005)",
     href: "https://www.govinfo.gov/content/pkg/USCOURTS-caDC-04-05257/pdf/USCOURTS-caDC-04-05257-0.pdf",

@@ -51,7 +51,7 @@ Tax software company, security or support line: [number]     Account number: [nu
 THIS WEEK
 State tax agency for each state we file in: [agency, number]
 FBI Internet Crime Complaint Center: www.ic3.gov
-IRS e-Help Desk, to ask for a new EFIN: 866-255-0654
+IRS e-help Desk, to ask for a new EFIN: 866-255-0654
 Bank, if account numbers were taken: [name, number]
 
 WITHIN 30 DAYS OF THE DAY ANYONE FIRST KNEW
@@ -372,7 +372,7 @@ export default function Guide() {
             <>
               <P>
                 Your EFIN is the number that lets your office e-file. The IRS says its data breach team will deactivate it “to
-                prevent criminals from filing tax returns using your information.” To get a new one, call the IRS e-Help Desk at
+                prevent criminals from filing tax returns using your information.” To get a new one, call the IRS e-help Desk at
                 866-255-0654. <Cite s={G.irsBreach} />
               </P>
               <P>

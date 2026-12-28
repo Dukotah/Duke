@@ -63,8 +63,13 @@ describe.each([
   it("says nothing about a held kind of office, on the page, in its data or in its links", () => {
     for (const p of open) {
       const all = `${html[p]} ${JSON.stringify(meta[p])}`.replace(/&#x27;/g, "'").replace(/\s+/g, " ").replace(WARNING, "client");
-      if (!health) expect(all.match(new RegExp(`.{0,60}(${HEALTH_WORDS.source}|patient).{0,40}`, "i"))?.[0], p).toBeUndefined();
-      if (!mortgage) expect(all.match(new RegExp(`.{0,60}(${MORTGAGE_WORDS.source}).{0,40}`, "i"))?.[0], p).toBeUndefined();
+      // Look for the word first, then show what's around it. One pattern for both is slow on this many pages.
+      const around = (words: string) => {
+        const at = all.search(new RegExp(words, "i"));
+        return at < 0 ? undefined : all.slice(Math.max(0, at - 60), at + 60);
+      };
+      if (!health) expect(around(`${HEALTH_WORDS.source}|patient`), p).toBeUndefined();
+      if (!mortgage) expect(around(MORTGAGE_WORDS.source), p).toBeUndefined();
     }
     if (!health) expect(site).not.toMatch(HEALTH_WORDS);
     if (!mortgage) expect(site).not.toMatch(MORTGAGE_WORDS);

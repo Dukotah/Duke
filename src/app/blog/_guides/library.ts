@@ -398,7 +398,7 @@ const all: Guide[] = [
     title: "Tax season security checklist: the week before you open",
     tabTitle: "Tax Season Security Checklist for Tax Offices",
     description:
-      "One short job a day for the week before you open, each marked as the rule, IRS advice or our suggestion.",
+      "A few short jobs a day for the week before you open, each marked as the rule, IRS advice or our suggestion.",
     group: "everyday",
     kind: "tax",
     posted: POSTED,
@@ -409,7 +409,7 @@ const all: Guide[] = [
     title: "What should a WISP cost, and how do you judge an offer?",
     tabTitle: "How Much Does a WISP Cost?",
     description:
-      "The free route first, then posted prices we checked on one day, ours included, and the warning signs in a cold offer.",
+      "The free route first, then posted prices we checked on one day, what an offer is worth, and the warning signs in a cold offer.",
     group: "choosing",
     kind: "tax",
     posted: POSTED,
@@ -486,7 +486,7 @@ const all: Guide[] = [
     title: "What size shredder does the IRS want, and how do you wipe an old computer?",
     tabTitle: "Shredder Size and Wiping Old Tax Computers",
     description:
-      "One IRS booklet gives a shred size far smaller than most office machines make. Your choices, plus drives, copiers and a disposal log.",
+      "One IRS booklet gives a shred size: 1 mm x 5 mm. How to meet it, how to wipe old computers and copiers, and a filled-in disposal log.",
     group: "files",
     kind: "tax",
     posted: POSTED,
@@ -563,7 +563,7 @@ const all: Guide[] = [
     title: "You handle ITIN applications. How do you store the passport copies?",
     tabTitle: "ITIN Agents: Storing Passport Copies",
     description:
-      "The IRS tells acceptance agents to keep these copies for years. How long, where they should live, and a filled-in paragraph for your plan.",
+      "The IRS tells Certifying Acceptance Agents to keep these copies for years. How long, where they should live, and a filled-in paragraph for your plan.",
     group: "files",
     kind: "tax",
     posted: POSTED,
