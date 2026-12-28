@@ -2,7 +2,7 @@
 
 import { openItems } from "./answers";
 import type { Answers, BuilderContent } from "./types";
-import { addDays, isDay } from "./words";
+import { addDays, isDay, today as localDay } from "./words";
 
 const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/[;,]/g, (c) => `\\${c}`).replace(/\r?\n/g, "\\n");
 
@@ -47,9 +47,8 @@ export function buildCalendar(c: BuilderContent, a: Answers, now = new Date()): 
     "END:VEVENT",
   ];
   const events = [
-    ...openItems(c, a)
-      .filter((i) => isDay(i.date))
-      .map((i) => event(i.id, i.date, `Security plan: ${i.title}`, "Target date from your “not yet” list. When it's done, write the date on the list and change the plan.")),
+    ...openItems(c, a, localDay(now))
+      .map((i) => event(i.id, i.date, `Security plan: ${i.title}`, `${i.suggested ? "Suggested date" : "Target date"} from your “not yet” list. When it's done, write the date on the list and change the plan.`)),
     ...(isDay(a.review)
       ? [event("review", a.review, "Security plan: yearly review", "Read the whole plan and change what is no longer true. Then sign and date it.", ["RRULE:FREQ=YEARLY"])]
       : []),

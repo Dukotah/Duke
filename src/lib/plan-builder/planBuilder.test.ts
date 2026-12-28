@@ -7,14 +7,14 @@ import { guideBySlug } from "@/app/blog/_guides/library";
 import { findCopyProblems, unpostedPrices } from "@/content/compliance/copyRules";
 import { taxContent as c } from "@/content/builder/tax";
 import { SAMPLE_DAY, taxSample } from "@/content/builder/taxSample";
-import { EMPTY, looksPrivate, needOf, openItems, sizeOf, standing, suggestDates } from "./answers";
+import { EMPTY, fillIn, looksPrivate, needOf, openItems, settle, sizeOf, standing, worthLosing } from "./answers";
 import { planDocument } from "./docx";
 import { FILE_VERSION, MAX_FILE, OPEN_PROBLEMS, openFile, readAnswers, saveFile } from "./file";
 import { buildCalendar } from "./ics";
-import { STATUS_WORDS, buildList, buildPlan, planText } from "./plan";
+import { STATUS_WORDS, blankLabels, buildList, buildPlan, planText } from "./plan";
 import { createPlanStore } from "./store";
-import type { Answers, Status } from "./types";
-import { isDay, plain, runs, say } from "./words";
+import { PARTS, type Answers, type Pace, type Status } from "./types";
+import { isDay, plain, say } from "./words";
 
 const DAY = "2026-12-28";
 
@@ -42,12 +42,10 @@ const every = (answer: Status, over: Partial<Answers> = {}): Answers => ({
 const office = (patch: Partial<Answers["office"]>) => ({ ...EMPTY.office, ...patch });
 const count = (under: "yes" | "no" | "unsure" | "", number = "") => ({ under, number, date: "" });
 const text = (a: Answers) => plain(planText(buildPlan(c, a, DAY)));
-/** What the plan says about one safeguard. */
-const factsOf = (a: Answers, title: string) => {
-  const blocks = buildPlan(c, a, DAY).blocks;
-  const at = blocks.findIndex((b) => b.kind === "heading" && b.text === title);
-  const facts = blocks.slice(at).find((b) => b.kind === "facts");
-  return facts?.kind === "facts" ? Object.fromEntries(facts.rows) : {};
+/** What the plan says about one safeguard today. */
+const todayOf = (a: Answers, title: string) => {
+  const rules = buildPlan(c, a, DAY).blocks.find((b) => b.kind === "table" && b.name === "Our rules");
+  return (rules?.kind === "table" && rules.rows.find((r) => r[0].startsWith(`${title}\n`))?.[1]) || "";
 };
 const solo = every("unsure", { office: office({ size: "solo", lead: "Dana Example", name: "Example Tax" }) });
 const cases: [string, Answers][] = [
@@ -64,7 +62,7 @@ describe("what the plan says is done", () => {
       const t = planText(buildPlan(c, every(answer), DAY));
       for (const g of c.safeguards) expect(t).not.toContain(say(g.yes, false));
       expect(t).not.toMatch(/\bIn place\. /);
-      const open = openItems(c, every(answer)).map((i) => i.id);
+      const open = openItems(c, every(answer), DAY).map((i) => i.id);
       for (const g of c.safeguards) expect(open).toContain(g.id);
     }
     const none = planText(buildPlan(c, EMPTY, DAY));
@@ -75,24 +73,24 @@ describe("what the plan says is done", () => {
     const a = every("yes");
     for (const g of c.safeguards) {
       const mixed = { ...a, records: { ...a.records, [g.id]: { ...a.records[g.id], answer: "unsure" as const } } };
-      expect(factsOf(mixed, g.title).Status).toBe(`${STATUS_WORDS.unsure}.`);
-      expect(openItems(c, mixed).map((i) => i.id)).toContain(g.id);
-      expect(factsOf(a, g.title).Status).toContain(say(g.yes, false));
+      expect(todayOf(mixed, g.title)).toMatch(new RegExp(`^${STATUS_WORDS.unsure}\nPart 5, number \\d+$`));
+      expect(openItems(c, mixed, DAY).map((i) => i.id)).toContain(g.id);
+      expect(todayOf(a, g.title)).toContain(say(g.yes, false));
     }
   });
 
   it("holds a Yes back when the visitor's own lists disagree", () => {
     const a = every("yes", { devices: [{ id: "laptop", name: "", encrypted: "no" }] });
     expect(standing(c, a, "encryption")).toBe("partly");
-    expect(factsOf(a, "Encryption where files are kept").Status).toBe(`${STATUS_WORDS.partly}.`);
+    expect(todayOf(a, "Encryption where files are kept")).toMatch(new RegExp(`^${STATUS_WORDS.partly}\n`));
   });
 
   it("doesn't turn a target date into a check that happened", () => {
     const a = every("yes");
     a.records.second_step = { ...a.records.second_step, date: "2027-02-01" };
-    expect(factsOf(a, "A second step at login")["Last checked"]).toBe("⟦date⟧");
+    expect(todayOf(a, "A second step at login")).not.toContain("Last checked");
     a.records.second_step = { ...a.records.second_step, checked: "2027-02-01" };
-    expect(factsOf(a, "A second step at login")["Last checked"]).toBe("⟦date⟧");
+    expect(todayOf(a, "A second step at login")).not.toContain("Last checked");
   });
 
   it("words every rule as something the office must do, not something done", () => {
@@ -121,7 +119,7 @@ describe("the 5,000 line", () => {
     expect(needs(under)).toEqual(["optional", "optional"]);
     const need = needOf(c, under, small[0]);
     expect(need.kind === "optional" && need.reason).toMatch(/fewer than 5,000.*314\.6/);
-    expect(openItems(c, under).map((i) => i.id)).not.toContain("outside_testing");
+    expect(openItems(c, under, DAY).map((i) => i.id)).not.toContain("outside_testing");
     expect(text(under)).toContain("a full written incident plan is optional");
   });
 
@@ -130,7 +128,7 @@ describe("the 5,000 line", () => {
       const a = { ...EMPTY, count: n };
       expect(needs(a)).toEqual(["required", "required"]);
       expect(sizeOf(c, a)).not.toBe("under");
-      expect(openItems(c, a).map((i) => i.id)).toEqual(expect.arrayContaining(["outside_testing", "yearly_report"]));
+      expect(openItems(c, a, DAY).map((i) => i.id)).toEqual(expect.arrayContaining(["outside_testing", "yearly_report"]));
     }
     expect(sizeOf(c, { ...EMPTY, count: count("yes", "4,999") })).toBe("under");
   });
@@ -139,8 +137,7 @@ describe("the 5,000 line", () => {
 describe("blanks and wording", () => {
   it("prints blanks for what wasn't answered, and makes nothing up", () => {
     const t = text(EMPTY);
-    for (const b of ["[office name]", "[address]", "[name]", "[date]", "[kinds of information", "[how long, and why]", "[name and phone]"]) expect(t).toContain(b);
-    expect(runs(planText(buildPlan(c, EMPTY, DAY))).filter((r) => r.blank).length).toBeGreaterThan(40);
+    for (const b of ["[office name]", "[name of the person in charge]", "[every place client information is kept]", "[attorney: name and phone]"]) expect(t).toContain(b);
     expect(t).not.toMatch(/undefined|null|NaN|\{|\}/);
   });
 
@@ -157,8 +154,8 @@ describe("blanks and wording", () => {
   });
 
   it("speaks as an office when there are staff", () => {
-    expect(text(taxSample)).toContain("Our rule:");
-    expect(text(taxSample)).toContain("Page to copy: training sign-in");
+    expect(text(taxSample)).toContain("Our rule | Today");
+    expect(text(taxSample)).toContain("Training sign-in, to copy");
   });
 
   it("follows the copy rules", () => {
@@ -189,13 +186,20 @@ describe("blanks and wording", () => {
 
 describe("dates", () => {
   it("suggests weekdays only, in order, and leaves the visitor's own dates alone", () => {
-    const a = every("unsure");
-    a.records.second_step = { ...a.records.second_step, date: "2027-01-02" };
-    const dates = suggestDates(c, a, DAY);
-    expect(dates.second_step).toBeUndefined();
-    const list = openItems(c, a).filter((i) => i.id !== "second_step").map((i) => dates[i.id]);
-    expect(list.every((d) => isDay(d) && ![0, 6].includes(new Date(`${d}T00:00:00Z`).getUTCDay()))).toBe(true);
-    expect([...list].sort()).toEqual(list);
+    const last: string[] = [];
+    for (const pace of ["fast", "", "slow"] as (Pace | "")[]) {
+      const a = every("unsure", { pace, from: DAY });
+      a.records.second_step = { ...a.records.second_step, date: "2027-01-02" };
+      const items = openItems(c, a, "2027-06-01");
+      expect(items.find((i) => i.id === "second_step")).toMatchObject({ date: "2027-01-02", suggested: false });
+      const dates = items.filter((i) => i.suggested).map((i) => i.date);
+      expect(dates).toHaveLength(items.length - 1);
+      expect(dates.every((d) => isDay(d) && d > DAY && !d.endsWith("-01-01") && ![0, 6].includes(new Date(`${d}T00:00:00Z`).getUTCDay()))).toBe(true);
+      expect([...dates].sort()).toEqual(dates);
+      last.push(dates[dates.length - 1]);
+    }
+    expect([...last].sort()).toEqual(last);
+    expect(new Set(last).size).toBe(3);
   });
 
   it("makes a valid calendar", () => {
@@ -205,12 +209,11 @@ describe("dates", () => {
     expect(ics.replace(/\r\n/g, "")).not.toMatch(/[\r\n]/);
     for (const line of ics.split("\r\n")) expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
     const n = (re: RegExp) => ics.match(re)?.length ?? 0;
-    expect(n(/BEGIN:VEVENT/g)).toBe(openItems(c, taxSample).filter((i) => i.date).length + 1);
+    expect(n(/BEGIN:VEVENT/g)).toBe(openItems(c, taxSample, DAY).length + 1);
     expect(n(/BEGIN:VEVENT/g)).toBe(n(/END:VEVENT/g));
     const uids = [...ics.matchAll(/^UID:(.*)$/gm)].map((m) => m[1]);
     expect(new Set(uids).size).toBe(uids.length);
     expect(ics).toMatch(/DTSTART;VALUE=DATE:20271228\r\nDTEND;VALUE=DATE:20271229\r\nRRULE:FREQ=YEARLY/);
-    expect(buildCalendar(c, EMPTY)).toBeNull();
   });
 });
 
@@ -222,18 +225,121 @@ describe("the Word file", () => {
       expect(Object.keys(files)).toEqual(expect.arrayContaining(["[Content_Types].xml", "word/document.xml", "word/styles.xml", "word/numbering.xml"]));
       const xml = files["word/document.xml"];
       expect(xml).toContain('w:pStyle w:val="Title"');
-      expect(xml.match(/w:pStyle w:val="Heading1"/g)!.length).toBeGreaterThanOrEqual(13);
+      expect(xml.match(/w:pStyle w:val="Heading1"/g)!.length).toBeGreaterThanOrEqual(PARTS.length + 4);
       expect(xml.match(/<w:tbl>/g)!.length).toBe(plan.blocks.filter((b) => b.kind === "table" || b.kind === "facts").length);
       const words = xml.replace(/<\/w:p>/g, "\n").replace(/<[^>]+>/g, "").replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
       for (const b of plan.blocks) {
         const lines = b.kind === "table" ? b.rows.flat() : b.kind === "facts" ? b.rows.flat() : b.kind === "list" ? b.items : b.kind === "links" ? b.items.map((l) => l.label) : b.kind === "pageBreak" ? [] : [b.text];
-        for (const l of lines) expect(words, name).toContain(plain(l));
+        for (const l of lines.flatMap((x) => x.split("\n"))) expect(words, name).toContain(plain(l));
       }
     }
   });
 });
 
+describe("the quick path", () => {
+  const quick: Answers = {
+    ...EMPTY,
+    office: office({ size: "solo" }),
+    count: count("yes"),
+    places: ["tax_online", "portal", "phone"].map((id) => ({ id, name: "", who: "" })),
+    companies: [{ id: "software", name: "Example Software", second: "", promise: "" }],
+  };
+
+  it("never guesses that a safeguard is in place", () => {
+    for (const a of [EMPTY, quick]) {
+      const full = fillIn(c, a, DAY);
+      expect(full.records).toEqual({});
+      expect(planText(buildPlan(c, full, DAY))).not.toMatch(/\bIn place\. |\bYes\b/);
+      for (const g of c.safeguards.filter((x) => needOf(c, full, x).kind === "required")) expect(openItems(c, full, DAY).map((i) => i.id)).toContain(g.id);
+    }
+  });
+
+  it("fills in only what is empty, and says what it guessed", () => {
+    const full = fillIn(c, quick, DAY);
+    expect(full.companies.map((r) => r.id)).toEqual(["software", "portal"]);
+    expect(full.devices.map((d) => d.id)).toContain("phone");
+    expect(full.assumed).toEqual(expect.arrayContaining(["kinds", "devices", "cadence", "review", "risk:trick"]));
+    expect(text(full)).toContain("Check these guesses");
+    expect(fillIn(c, full, "2027-03-01")).toEqual(full);
+    const own = fillIn(c, taxSample, DAY);
+    expect({ ...own, from: "" }).toEqual(taxSample);
+    expect(own.assumed).toEqual([]);
+  });
+
+  it("follows the places when they change", () => {
+    const full = fillIn(c, quick, DAY);
+    const less = fillIn(c, { ...full, places: full.places.filter((p) => p.id === "tax_online") }, DAY);
+    expect(less.companies.map((r) => r.id)).toEqual(["software"]);
+    expect(less.devices.map((d) => d.id)).not.toContain("phone");
+  });
+
+  it("stops calling it a guess once the visitor changes it", () => {
+    const full = fillIn(c, quick, DAY);
+    const after = settle(full, { ...full, kinds: ["ssn"] });
+    expect(after.assumed).not.toContain("kinds");
+    expect(after.assumed).toContain("devices");
+  });
+
+  it("lists every blank on the first page, and few of them", () => {
+    for (const a of [quick, EMPTY]) {
+      const plan = buildPlan(c, fillIn(c, a, DAY), DAY);
+      const at = plan.blocks.findIndex((b) => b.kind === "heading" && b.text === "Finish these blanks");
+      const list = plan.blocks[at + 1];
+      const first = (list.kind === "list" ? list.items : []).map((x) => x.toLowerCase());
+      const labels = [...new Set(blankLabels(plan.blocks))];
+      expect(labels.length).toBeLessThanOrEqual(12);
+      for (const l of labels) expect(first.some((x) => x.startsWith(l.toLowerCase())), l).toBe(true);
+    }
+  });
+
+  it("only asks before leaving when there is something to lose", () => {
+    expect(worthLosing(fillIn(c, quick, DAY))).toBe(false);
+    expect(worthLosing(every("yes"))).toBe(true);
+  });
+});
+
+describe("the rule, 16 CFR 314.4", () => {
+  it("has every paragraph on the map, and the map is true", () => {
+    expect(c.coverage.map((x) => x.rule.replace("314.4", ""))).toEqual([
+      "(a)", "(b)", "(b)(1)", "(c)(1)", "(c)(2)", "(c)(3)", "(c)(4)", "(c)(5)", "(c)(6)", "(c)(7)", "(c)(8)", "(d)(1)", "(d)(2)", "(e)", "(f)", "(g)", "(h)", "(i)", "(j)",
+    ]);
+    // 314.6 exempts these four and no others.
+    expect(c.coverage.filter((x) => x.optional).map((x) => x.rule)).toEqual(["314.4(b)(1)", "314.4(d)(2)", "314.4(h)", "314.4(i)"]);
+    const used = new Set(c.coverage.flatMap((x) => x.safeguards));
+    for (const g of c.safeguards) expect(used.has(g.id), g.id).toBe(g.need !== "advice" || used.has(g.id));
+    for (const g of c.safeguards.filter((x) => x.source.label.includes("314.4"))) expect(used.has(g.id), g.id).toBe(true);
+  });
+
+  it("covers every required paragraph in a quick plan, even with nothing ticked", () => {
+    for (const a of [EMPTY, { ...EMPTY, office: office({ size: "solo" }), count: count("yes") }]) {
+      const plan = buildPlan(c, fillIn(c, a, DAY), DAY);
+      const all = plain(planText(plan));
+      const map = plan.blocks.find((b) => b.kind === "table" && b.name.startsWith("The rule"));
+      const rows = map?.kind === "table" ? map.rows : [];
+      expect(rows).toHaveLength(c.coverage.length);
+      const solo = a.office.size === "solo";
+      c.coverage.forEach((x, i) => {
+        if (/left out/.test(rows[i][2])) return expect(x.optional).toBe(true);
+        for (const p of x.parts) expect(plan.blocks.some((b) => b.kind === "heading" && b.id === p), x.rule).toBe(true);
+        for (const id of x.safeguards) if (needOf(c, a, c.safeguards.find((g) => g.id === id)!).kind !== "skip") expect(todayOf(fillIn(c, a, DAY), c.safeguards.find((g) => g.id === id)!.title), x.rule).toBeTruthy();
+      });
+      // Thinking through the risks is there for everyone, with what we would do about each.
+      for (const k of c.risks) expect(all).toContain(say(k.label, solo));
+      for (const words of ["Qualified Individual", "500 or more people", "30 days", "next business day"]) expect(all).toContain(words);
+    }
+  });
+});
+
 describe("saving and reopening", () => {
+  it("opens a file from the first version", () => {
+    // As version 1 wrote it: no guesses, no pace, and records for open items we no longer keep.
+    const old = JSON.parse(saveFile(c, taxSample, DAY));
+    old.version = 1;
+    for (const k of ["assumed", "pace", "from"]) delete old.answers[k];
+    old.answers.records.contacts = { answer: "", note: "", who: "", date: "2027-01-11", checked: "", proof: "" };
+    expect(openFile(c, JSON.stringify(old))).toEqual({ ok: true, answers: taxSample, savedOn: DAY, leftOut: false });
+  });
+
   it("brings the same answers back", () => {
     const text = saveFile(c, taxSample, SAMPLE_DAY);
     expect(JSON.parse(text)).toMatchObject({ version: FILE_VERSION, trade: "tax" });

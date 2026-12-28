@@ -3,11 +3,13 @@
 // get through, copied one by one into a new object.
 
 import { EMPTY, EMPTY_REC } from "./answers";
-import type { Answers, BuilderContent, Decision, Rating, Rec, Status, YesNo } from "./types";
+import { GUESSES } from "./types";
+import type { Answers, BuilderContent, Decision, Pace, Rating, Rec, Status, YesNo } from "./types";
 import { isDay } from "./words";
 
 export const FILE_KIND = "written-plan-answers";
-export const FILE_VERSION = 1;
+/** 1: before the quick path. 2: adds guesses and the pace of suggested dates. Both open. */
+export const FILE_VERSION = 2;
 export const MAX_FILE = 500_000;
 export const MAX_TEXT = 300;
 export const MAX_ROWS = 40;
@@ -25,6 +27,7 @@ const one = <T extends string>(allowed: readonly T[], v: unknown): T | "" => all
 const STATUSES: readonly Status[] = ["yes", "partly", "no", "unsure"];
 const YES_NOS: readonly YesNo[] = ["yes", "no", "unsure"];
 const RATINGS: readonly Rating[] = ["high", "medium", "low", "none", "unsure"];
+const PACES: readonly Pace[] = ["fast", "steady", "slow"];
 const DECISIONS: readonly Decision[] = ["reduce", "accept", "unsure"];
 
 /** Answers from anywhere, with everything we don't recognize left out. */
@@ -95,12 +98,17 @@ export function readAnswers(c: BuilderContent, raw: unknown): Answers {
     incident: { decider: clean(incident.decider), states: ids(c.states, incident.states), otherStates: clean(incident.otherStates), phones },
     review: day(d.review),
     keptAt: clean(d.keptAt),
+    assumed: [...GUESSES, ...c.risks.map((r) => `risk:${r.id}`)].filter((id) => Array.isArray(d.assumed) && d.assumed.includes(id)),
+    pace: one(PACES, d.pace),
+    from: day(d.from),
   };
 }
 
 export function saveFile(c: BuilderContent, a: Answers, savedOn: string): string {
   return JSON.stringify({ kind: FILE_KIND, version: FILE_VERSION, trade: c.trade, savedOn, answers: readAnswers(c, a) }, null, 2);
 }
+
+const OLD_ITEMS = ["lead", "people", "devices", "contacts"];
 
 export type Opened = { ok: true; answers: Answers; savedOn: string; leftOut: boolean } | { ok: false; problem: string };
 
@@ -126,7 +134,14 @@ export function openFile(c: BuilderContent, text: string): Opened {
   if (d.trade !== c.trade) return no("trade");
   if (typeof d.answers !== "object" || d.answers === null || Array.isArray(d.answers)) return no("notOurs");
   const answers = readAnswers(c, d.answers);
-  return { ok: true, answers, savedOn: day(d.savedOn), leftOut: JSON.stringify(answers) !== JSON.stringify(d.answers) };
+  // An older file has fewer answers and a few open items we no longer keep. Neither is a loss worth mentioning.
+  const given = obj(d.answers);
+  const same = (key: string) => {
+    const [ours, theirs] = [obj(answers)[key], given[key]];
+    if (key !== "records") return JSON.stringify(ours) === JSON.stringify(theirs);
+    return Object.keys(obj(theirs)).filter((id) => !OLD_ITEMS.includes(id)).every((id) => JSON.stringify(obj(ours)[id]) === JSON.stringify(obj(theirs)[id]));
+  };
+  return { ok: true, answers, savedOn: day(d.savedOn), leftOut: !Object.keys(given).every(same) };
 }
 
 export const isUntouched = (a: Answers) => JSON.stringify(a) === JSON.stringify(EMPTY);

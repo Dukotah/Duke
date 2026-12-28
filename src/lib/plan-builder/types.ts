@@ -49,7 +49,17 @@ export type Answers = {
   incident: { decider: string; states: string[]; otherStates: string; phones: Record<string, string> };
   review: string;
   keptAt: string;
+  /** Things we filled in, not claims, until the visitor changes or confirms them. */
+  assumed: string[];
+  /** How fast the suggested dates come. "" is the steady one. */
+  pace: Pace | "";
+  /** The day the suggested dates are counted from. */
+  from: string;
 };
+
+export type Pace = "fast" | "steady" | "slow";
+/** What we may guess. Each risk's rating is "risk:" and its id. Never a safeguard. */
+export const GUESSES = ["kinds", "devices", "cadence", "review"] as const;
 
 export type Need =
   | { kind: "required" }
@@ -62,6 +72,8 @@ export type Safeguard = {
   group: string;
   title: string;
   ask: Words;
+  /** The same claim as a Yes, as one line to tick. */
+  tick: Words;
   hint?: Words;
   why: Words;
   /** The office's own rule, as the plan states it. */
@@ -89,7 +101,7 @@ export type Safeguard = {
 };
 
 /** Open items that don't come from a safeguard question. */
-export const SETUP_ITEMS = ["lead", "count", "people", "places", "devices", "companies", "risks", "contacts"] as const;
+export const SETUP_ITEMS = ["count", "places", "companies", "risks"] as const;
 export type SetupItem = (typeof SETUP_ITEMS)[number];
 
 export const FIELDS = [
@@ -104,11 +116,18 @@ export type Contact = {
   id: string;
   label: string;
   when: Words;
-  /** Printed as it is. Without it, the visitor types a phone number. */
+  /** Printed as it is. Without it, the visitor can type a phone number. */
   how?: string;
-  /** Only when this state is ticked. "other" is for the states that have no row of their own. */
+  /** Printed when they typed no number. Without it, there's a blank. */
+  fallback?: string;
+  /** Only when this state is ticked. "other" is for states with no row of their own, "none" for when no state is ticked. */
   state?: string;
 };
+
+/** The parts of the plan, in order. */
+export const PARTS = ["lead", "hold", "risks", "rules", "open", "incident", "sign"] as const;
+export type PartId = (typeof PARTS)[number];
+export type DetailId = "office" | "information" | "equipment" | "trouble" | "dates" | `protections-${number}`;
 
 export type BuilderContent = {
   /** Goes in the saved file, so a file from another kind of office isn't mixed up with this one. */
@@ -116,26 +135,38 @@ export type BuilderContent = {
   read: string;
   fileName: string;
   fields: Record<FieldId, Field>;
-  steps: { id: string; title: string; lead: Words }[];
   sizes: { id: Size; label: string }[];
   /** Below this many people, the parts marked "small" are optional. */
   sizeLine: number;
   jobs: string[];
   access: Choice[];
   kinds: Choice[];
-  places: Choice[];
+  /** `company` is the outside company that place means, and `device` the equipment. */
+  places: (Choice & { company?: string; device?: string })[];
   /** With a `plain` note, encryption isn't asked and the plan prints the note. */
-  devices: (Choice & { plain?: string })[];
+  devices: (Choice & { plain?: string; guess?: true })[];
+  /** Common names to pick on the quick path, for these rows of `companies`. */
+  brands: { company: string; ask: Words; names: string[] }[];
+  guessKinds: string[];
+  guessCadence: string;
+  /** How we name each guess, on the screen and in the plan. */
+  guesses: { kinds: string; devices: string; cadence: string; review: string; risks: string; dates: string };
+  /** A plain way to count people. */
+  countHow: string;
+  quick: { office: string; files: string; places: string; checklist: string };
+  details: { id: DetailId; title: string; adds: string }[];
+  /** Each part of the rule, and where the plan covers it. */
+  coverage: { rule: string; asks: string; parts: PartId[]; safeguards: string[]; optional?: true; /** We wrote all of it, so no blank of theirs is part of it. */ fixed?: true }[];
   /** `noLogin` ones have nothing to sign in to. */
   companies: (Choice & { noLogin?: true })[];
   cadences: Choice[];
   states: Choice[];
   groups: Choice[];
   safeguards: Safeguard[];
-  risks: { id: string; label: Words; safeguards: string[] }[];
+  risks: { id: string; label: Words; safeguards: string[]; start: Rating }[];
   ratings: { id: Rating; label: string; means: string }[];
   contacts: Contact[];
-  setup: Record<SetupItem, { title: Words; next: Words; guide?: { slug: string; title: string } }>;
+  setup: Record<SetupItem, { title: Words; next: Words; order: number; guide?: { slug: string; title: string } }>;
   /** `still` speaks to the visitor. `inPlan` is the same thing as the plan says it. */
   optionalParts: { skip: string; still: string; inPlan: string; rule: string }[];
   plan: PlanWords;
@@ -147,37 +178,31 @@ export type PlanWords = {
   listTitle: string;
   draft: string;
   about: Words[];
-  readIt: Words[];
   lead: Words;
-  leadDuties: Words[];
   leadOutside: string;
   backup: string;
-  ownsRest: Words;
   people: Words;
   helpers: Words;
-  countUnder: Words[];
-  countOver: Words[];
-  countUnsure: Words[];
-  kinds: Words;
-  places: Words;
-  devices: Words;
+  countUnder: Words;
+  countOver: Words;
+  countUnsure: Words;
   companies: Words;
-  risks: Words[];
-  risksWritten: Words[];
-  safeguards: Words;
-  incidentNeed: { under: string; over: string };
-  incidentGoals: Words;
-  incidentStart: Words;
-  incidentSteps: Words[];
-  incidentRoles: Words[];
-  incidentContacts: Words;
-  incidentAfter: Words[];
-  checks: Words[];
-  updateWhen: Words[];
-  proof: Words[];
+  risks: Words;
+  risksTable: Words[];
+  rules: Words;
   open: Words;
   nothingOpen: Words;
+  incidentNeed: { under: string; over: string };
+  incidentStart: Words;
+  incidentSteps: Words[];
+  incidentRoles: Words;
+  incidentHelper: Words;
+  incidentAfter: Words;
+  review: Words;
   sign: Words;
+  coverage: Words;
+  proofNote: Words;
+  records: Words[];
   logNote: Words;
   trainingNote: string;
   sources: string;

@@ -2,7 +2,7 @@
 // else, unless they turn on "keep a draft on this device." The answers list an
 // office's weak spots, so they never go in the address, analytics, logs or a request.
 
-import { EMPTY } from "./answers";
+import { EMPTY, settle } from "./answers";
 import { readAnswers } from "./file";
 import type { Answers, BuilderContent } from "./types";
 
@@ -10,7 +10,7 @@ type Storage = Pick<globalThis.Storage, "getItem" | "setItem" | "removeItem">;
 
 export type PlanState = {
   answers: Answers;
-  /** False until they press Start or reopen a file. */
+  /** False until they answer something or reopen a file. */
   started: boolean;
   /** True while a draft is kept on this device. */
   keeping: boolean;
@@ -72,9 +72,15 @@ export function createPlanStore(c: BuilderContent, storage: () => Storage | unde
       }
     },
     change(edit: (a: Answers) => Answers) {
+      const answers = settle(state.answers, edit(state.answers));
+      const kept = state.keeping && write(answers);
+      set({ answers, started: true, keeping: kept, unsaved: !kept });
+    },
+    /** Adds our guesses. They stay marked as guesses, which `change` would undo. */
+    fill(edit: (a: Answers) => Answers) {
       const answers = edit(state.answers);
       const kept = state.keeping && write(answers);
-      set({ answers, keeping: kept, unsaved: !kept });
+      set({ answers, started: true, keeping: kept, unsaved: state.unsaved && !kept });
     },
     /** Returns false if this browser won't keep a draft. */
     keep(on: boolean): boolean {

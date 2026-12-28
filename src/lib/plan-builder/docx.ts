@@ -35,13 +35,13 @@ export function planDocument(doc: PlanDoc): Document {
 
   const border = { style: BorderStyle.SINGLE, size: 4, color: LINE };
   const borders = { top: border, bottom: border, left: border, right: border };
-  const cell = (s: string, width: number, o: { head?: boolean; bold?: boolean; keepNext?: boolean } = {}) =>
+  const cell = (s: string, width: number, o: { head?: boolean; bold?: boolean | "first"; keepNext?: boolean } = {}) =>
     new TableCell({
       width: { size: width, type: WidthType.DXA },
       borders,
       margins: { top: tight ? 30 : 60, bottom: tight ? 30 : 60, left: 90, right: 90 },
       ...(o.head ? { shading: { type: ShadingType.CLEAR, fill: HEAD_FILL, color: "auto" } } : {}),
-      children: [new Paragraph({ keepNext: o.keepNext, spacing: { before: 0, after: 0 }, children: text(s, { size: cellSize, bold: o.head || o.bold }) })],
+      children: s.split("\n").map((line, i) => new Paragraph({ keepNext: o.keepNext, spacing: { before: i ? 30 : 0, after: 0 }, children: text(line, { size: cellSize, bold: o.head || o.bold === true || (o.bold === "first" && i === 0) }) })),
     });
   /** Shares of the page as whole widths that add up to it exactly. */
   const sizes = (shares: number[]) => {
@@ -98,10 +98,11 @@ export function planDocument(doc: PlanDoc): Document {
               cantSplit: true,
               // Rows for writing by hand need room for a pen.
               ...(empty || b.name === "Signatures" ? { height: { value: 460, rule: "atLeast" as const } } : {}),
-              children: r.map((x, i) => cell(x, w[i], { bold: i === 0 && x !== "" })),
+              children: r.map((x, i) => cell(x, w[i], { bold: i === 0 && x !== "" && (b.lead ? "first" : true) })),
             })),
           ]),
-          gap(),
+          // A gap at the foot of a full page would make an empty one.
+          ...(doc.blocks[i + 1]?.kind === "pageBreak" ? [] : [gap()]),
         ];
       }
       case "links":
