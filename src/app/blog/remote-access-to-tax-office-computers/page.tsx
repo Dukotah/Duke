@@ -167,7 +167,7 @@ export default function Guide() {
                     title: "Check for Chrome Remote Desktop online too",
                     body: (
                       <p>
-                        In Chrome, sign in to each Google account the office uses and go to remotedesktop.google.com/access. It lists the
+                        In Chrome, sign in to each Google account the office uses and go to remotedesktop.<wbr />google.com/access. It lists the
                         computers that account can reach. A computer someone set up under their own account may not show, so check the
                         program list on each computer too. Google&apos;s page shows how to disable one and how to uninstall the
                         program. <Cite s={S.chromeRemote} />
