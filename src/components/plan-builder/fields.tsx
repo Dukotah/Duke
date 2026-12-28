@@ -85,14 +85,14 @@ export function Pick({
   columns?: 2 | 3 | 4;
 }) {
   const id = useId();
-  const cols = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-4" }[columns];
+  const cols = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "grid-cols-2 sm:grid-cols-4" }[columns];
   return (
     <fieldset className="min-w-0" aria-describedby={why ? `${id}-why` : undefined}>
       <legend className={`${ASK} float-left w-full`}>{label}</legend>
       <div className="clear-both">
         {why && <p id={`${id}-why`} className={WHY}>{why}</p>}
         {note}
-        <div className={`mt-3 grid grid-cols-2 gap-2 ${cols}`}>
+        <div className={`mt-3 grid gap-2 ${cols}`}>
           {options.map((o) => (
             <label key={o.id} className={`${PICK} ${value === o.id ? PICKED : NOT_PICKED}`}>
               <input type="radio" name={id} checked={value === o.id} onChange={() => onChange(o.id)} className="h-4 w-4 shrink-0 accent-copper outline-none" />

@@ -34,7 +34,7 @@ const UNDER_LINE = "Optional for you, because you hold information on fewer than
 
 export const taxContent: BuilderContent = {
   trade: "tax",
-  read: "December 28, 2026",
+  read: "December 27 and 28, 2026",
   fileName: "written-security-plan",
   sizeLine: 5000,
 
@@ -340,7 +340,7 @@ export const taxContent: BuilderContent = {
       rule: ["Paper with client information must be locked up at the end of the day, along with anything in the printer tray and the pile to be shredded. Only people who need the files may have a key."],
       yes: "Paper files are locked away when nobody is working on them.",
       next: "Get a cabinet that locks, or a lock for the file room.",
-      find: "Look at the desks, the printer and the shred pile tonight after everyone has gone.",
+      find: "Look at the desks, the printer and the shred pile at the end of the day.",
       noteExample: "Locked cabinet in the back room",
       proof: "A list of who has keys",
       source: rule("314.4(c)(1)"),

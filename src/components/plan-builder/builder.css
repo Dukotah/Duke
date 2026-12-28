@@ -37,6 +37,8 @@ body:has([data-plan-tool="open"]) [data-phone-bar] {
     display: block;
     color: #111;
     font-family: var(--font-heading);
+    /* Even letter spacing at small sizes on paper. */
+    text-rendering: geometricPrecision;
   }
 
   /* Sizes on the page are in rem, so this sets them all for paper. */

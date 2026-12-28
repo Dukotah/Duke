@@ -107,7 +107,7 @@ export default function WispBuilderPage() {
 
       <Section id="build" title="Build your plan" lead="Six short steps. Skip what you don't know and come back to it." wide>
         <noscript>
-          <p className="font-semibold text-copper-bright">
+          <p className="mb-6 font-semibold text-copper-bright">
             The builder needs JavaScript. Without it, you can still read every question and a finished plan below, or use the free template in IRS Publication 5708.
           </p>
         </noscript>
