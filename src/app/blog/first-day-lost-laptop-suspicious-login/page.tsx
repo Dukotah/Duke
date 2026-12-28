@@ -256,7 +256,7 @@ export default function Guide() {
               </Example>
               <P>
                 <TextLink href="/blog/tax-office-data-breach-who-to-tell">Who to tell, and by when</TextLink>{" "}has each notice in
-                full, what to have ready, and a client letter to copy.
+                full, what to have ready, and what a client letter has to cover.
               </P>
             </>
           ),
