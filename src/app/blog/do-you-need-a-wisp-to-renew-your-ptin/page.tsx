@@ -2,6 +2,7 @@ import { TextLink } from "@/components/compliance";
 import type { Source } from "@/content/compliance/sources";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, CopyText, Example, H, List, Named, P, Src, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "do-you-need-a-wisp-to-renew-your-ptin";
@@ -51,11 +52,11 @@ export default function Guide() {
   return (
     <GuidePage
       slug={SLUG}
-      read="December 27, 2026"
+      read="December 28, 2026"
       lead={
         <>
-          For paid preparers, CPAs and enrolled agents who are partway through renewal, or who just finished and are wondering
-          what they agreed to.
+          For paid preparers, CPAs and enrolled agents who are partway through renewal, or just finished. If you haven&apos;t
+          renewed, your PTIN runs out on December 31. Don&apos;t hold up the renewal because your plan isn&apos;t done.
         </>
       }
       answer={
@@ -153,9 +154,9 @@ export default function Guide() {
                     "Line 11 has two boxes. It has no space to describe a plan, and it doesn't tell you to attach one.",
                   ],
                   [
-                    "Checking Yes means you swear your plan is finished.",
+                    "Checking Yes says your plan is finished.",
                     <>&ldquo;I am aware&rdquo;</>,
-                    "Yes says you know about the requirement. The line doesn't ask if your plan exists, or when you wrote it.",
+                    "The line is about knowing the requirement. It doesn't ask if your plan exists, or when you wrote it.",
                   ],
                   [
                     "If you check No, the IRS rejects your form.",
@@ -195,7 +196,7 @@ export default function Guide() {
               <H>CPAs and enrolled agents</H>
               <P>
                 Line 11 is the same for everyone, and it has no exception for a license. The FTC wording above names
-                accountants. An enrolled agent who prepares returns as a business fits it too.
+                accountants, and it has no exception for enrolled agents who prepare returns as a business.
               </P>
               <P>
                 Enrolled agents need a PTIN even if they prepare no returns. <Cite s={S.whoNeedsPtin} />{" "}If you only represent
@@ -205,9 +206,8 @@ export default function Guide() {
               <H>If you work for someone else</H>
               <P>
                 Each preparer has their own PTIN and answers line 11 for themselves. The FTC rule puts the
-                duty to have a plan on the business. If you also prepare returns for your own paying clients on the side, we
-                read the rule as treating that as your own business, with its own plan. The rule doesn&apos;t give this
-                example, so ask an attorney if you&apos;re unsure.
+                duty to have a plan on the business. If you also prepare returns for your own paying clients on the side, we&apos;d
+                write a plan for that work too. The rule doesn&apos;t give this example, so ask an attorney if you&apos;re unsure.
               </P>
               <Example title="Sample Street Tax, a made-up office">
                 <P>Three people work here. The office needs one plan that covers all three.</P>
@@ -273,19 +273,11 @@ export default function Guide() {
           body: (
             <>
               <P>
-                You said you were aware of the requirement. If that was true, your answer matches the sentence on the form.
-                Nothing we read from the IRS says a Yes means your plan is finished.
+                The sentence on the form is about being aware of the requirement. You sign the whole form under penalties of perjury,
+                though, so if you&apos;re worried about an answer you gave, ask an attorney whether to correct it and how.
               </P>
               <P>
-                You do sign the whole form under penalties of perjury, and the signature block warns about false or misleading
-                information. It doesn&apos;t mention a missing plan. If you think an answer you gave was untrue, talk to an
-                attorney about how to correct it. The IRS says you can update most PTIN information in your online
-                account, under &ldquo;Edit Account Information.&rdquo; It doesn&apos;t say if that includes line 11.{" "}
-                <Cite s={S.renewalHelp} />
-              </P>
-              <P>
-                The plan itself is still missing, and that part you can fix. Start with one page today. Our estimate is 30
-                minutes.
+                The missing plan is something you can start on today, with one page. Our estimate is 30 minutes.
               </P>
               <CopyText title="First page of your plan" text={firstPage} />
               <P>
@@ -300,16 +292,12 @@ export default function Guide() {
           body: (
             <>
               <P>
-                We found nothing in the FTC rule, the PTIN form or the IRS PTIN pages that tells you to stop preparing returns
-                until the plan is done. <Cite s={[G.safeguardsRule, G.formW12, S.ptinPage]} />{" "}
+                That&apos;s a question for an attorney. The FTC rule applies now, and it gives no extra time to finish. It doesn&apos;t
+                say what an office without a plan should do about work already on its desk, and neither does the PTIN form.{" "}
+                <Cite s={[G.safeguardsRule, G.formW12]} />{" "}
                 You do need a valid 2027 PTIN before you prepare returns for pay in 2027. <Cite s={S.ptinPage} />
               </P>
-              <P>
-                That isn&apos;t permission to leave the plan for later. The FTC rule applies now, and it doesn&apos;t treat a list of
-                unfinished work as an extension. If you&apos;re worried about time you&apos;ve already gone without a plan, ask an
-                attorney.
-              </P>
-              <P>So start this evening. These four steps take one person about an hour and a half, by our estimate.</P>
+              <P>Either way, start this evening. These four steps take one person about an hour and a half, by our estimate.</P>
               <Table
                 caption="A first evening of work on a security plan, with our time estimates"
                 head={["Do this", "What you have at the end", "Our estimate"]}
@@ -329,8 +317,14 @@ export default function Guide() {
                   ],
                   [
                     <>
-                      Look at whether your computer is encrypted.{" "}
-                      <TextLink href="/blog/encrypt-tax-office-computer">Where to look</TextLink>
+                      Look at whether your computer is encrypted. In Windows, search the Start menu for “encryption.” On a Mac, look
+                      for FileVault in System Settings.
+                      {linkIsUp("/blog/encrypt-tax-office-computer") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/encrypt-tax-office-computer">Where to look</TextLink>
+                        </>
+                      )}
                     </>,
                     "A yes with today's date, or one more item on the list",
                     "10 minutes",
@@ -349,9 +343,15 @@ export default function Guide() {
                 estimate. An office with staff will need longer.
               </P>
               <P>
-                You can also start from the free IRS sample, <Src s={G.irsTemplate} />.{" "}
-                <TextLink href="/blog/how-to-fill-in-the-irs-security-plan-template">Our guide to filling it in</TextLink>{" "}
-                shows which lines to change. Check the finished plan against the full list in <Src s={G.ftcParts} />. If you hold
+                You can also start from the free IRS sample, <Src s={G.irsTemplate} />.
+                {linkIsUp("/blog/how-to-fill-in-the-irs-security-plan-template") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/how-to-fill-in-the-irs-security-plan-template">Our guide to filling it in</TextLink>{" "}
+                    shows which lines to change.
+                  </>
+                )}{" "}
+                Check the finished plan against the full list in <Src s={G.ftcParts} />. If you hold
                 information on fewer than 5,000 consumers, <TextLink href="/blog/under-5000-clients-ftc-safeguards">four parts
                 of that list don&apos;t apply</TextLink>. <Cite s={G.ftcExempt} />
               </P>
@@ -370,9 +370,14 @@ export default function Guide() {
                 An unfinished plan is no reason to put off renewing.
               </P>
               <P>
-                The plan isn&apos;t tied to December 31. If the FTC rule covers you, it&apos;s already due.{" "}
-                <TextLink href="/blog/is-there-a-wisp-deadline">Is there a WISP deadline?</TextLink>{" "}
-                explains that, and lists the dates that do matter to a tax office.
+                The plan isn&apos;t tied to December 31. If the FTC rule covers you, it&apos;s already due.
+                {linkIsUp("/blog/is-there-a-wisp-deadline") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/is-there-a-wisp-deadline">Is there a WISP deadline?</TextLink>{" "}
+                    explains that, and lists the dates that do matter to a tax office.
+                  </>
+                )}
               </P>
             </>
           ),
@@ -395,8 +400,13 @@ export default function Guide() {
                   <strong className="font-semibold text-white">Whether your answer leads anyone to ask for your plan.</strong>{" "}Line 11
                   doesn&apos;t mention anyone reviewing it. An IRS e-file visit is a separate matter. The IRS manual for those
                   visits has the question &ldquo;Is there a security plan? If yes, review the security plan.&rdquo;{" "}
-                  <Cite s={S.visitManual}>Section 4.21.1.20</Cite>{" "}
-                  <TextLink href="/blog/irs-visit-tax-office-security-plan">What happens on a visit</TextLink>.
+                  <Cite s={S.visitManual}>Section 4.21.1.20</Cite>
+                  {linkIsUp("/blog/irs-visit-tax-office-security-plan") && (
+                    <>
+                      {" "}
+                      <TextLink href="/blog/irs-visit-tax-office-security-plan">What happens on a visit</TextLink>
+                    </>
+                  )}
                 </>,
               ]}
             />

@@ -2,6 +2,7 @@ import { TextLink } from "@/components/compliance";
 import type { Source } from "@/content/compliance/sources";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Checklist, Cite, CopyText, Example, H, List, P, Src, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "wisp-example-one-person-tax-office";
@@ -139,6 +140,8 @@ If a client still needs something older, such as the cost of a house, I keep tha
 
 Each [January] I go through the laptop, the portal, the backup drive and the cabinet, and clear what is past its date. I shred paper [in a shredder that makes pieces of 1 mm x 5 mm or smaller]. I wipe a drive, then have it destroyed. I never throw one out as it is.
 
+I don't clear anything tied to an open IRS exam, a complaint or a legal dispute.
+
 I write down the date and what kind of files I cleared, with no client names. I look at this schedule again each [January].`;
 
 const checks = `On the first [Monday] of each month I check:
@@ -173,9 +176,9 @@ IRS Stakeholder Liaison: 202-317-4015. As soon as possible, and no later than th
 Police: [phone].
 Tax software company: [phone].
 
-The people whose information it was, including spouses and dependents: a written notice. For [California] residents, within 30 calendar days of finding out. If I have to notify more than 500 of them, I also send the Attorney General a sample copy within 15 calendar days of telling them.
+The people whose information it was, including spouses and dependents. My attorney tells me who has to get a written notice and what it must say. For [California] residents, the limit is 30 calendar days from discovery. If I have to notify more than 500 of them, I also send the Attorney General a sample copy within 15 calendar days of telling them.
 
-Federal Trade Commission: its online form, if 500 or more people are involved. As soon as possible, and no later than 30 days after I find out.
+Federal Trade Commission: its online form, if 500 or more people are involved. As soon as possible, and no later than 30 days after discovery.
 
 State tax agencies where I file: [names and phones].
 
@@ -304,9 +307,14 @@ export default function Guide() {
                 says the person at a firm &ldquo;with a very small and simple information system will need less training and
                 expertise.&rdquo; Keeping a copy away from the office is IRS advice.{" "}
                 <Cite s={G.ftcParts}>314.4(a)</Cite> <Cite s={G.ftcRulemaking}>86 FR 70282</Cite>{" "}
-                <Cite s={G.irsTemplate}>Publication 5708, page 3</Cite>{" "}
-                <TextLink href="/blog/who-can-be-the-qualified-individual">Who can be the Qualified Individual</TextLink>{" "}
-                covers what the job includes and how to give it to someone else.
+                <Cite s={G.irsTemplate}>Publication 5708, page 3</Cite>
+                {linkIsUp("/blog/who-can-be-the-qualified-individual") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/who-can-be-the-qualified-individual">Who can be the Qualified Individual</TextLink>{" "}
+                    covers what the job includes and how to give it to someone else.
+                  </>
+                )}
               </Part>
               <Part n={2} title="What I hold and where it is" text={places}>
                 You have to know your information, devices and systems before you can protect them. Paper counts, and so do
@@ -338,9 +346,14 @@ export default function Guide() {
                 can&apos;t, the person in charge has to approve another protection that works.{" "}
                 <Cite s={G.ftcParts}>314.4(c)(3)</Cite>{" "}The printed recovery key is our suggestion, in case Dana can&apos;t open the
                 password manager. Keep it away from the device it opens. Dana wants a backup drive in the bank box later (part
-                14), so that drive&apos;s key doesn&apos;t go there.{" "}
-                <TextLink href="/blog/encrypt-tax-office-computer">Our encryption guide</TextLink>{" "}
-                shows how to check each device.
+                14), so that drive&apos;s key doesn&apos;t go there.
+                {linkIsUp("/blog/encrypt-tax-office-computer") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/encrypt-tax-office-computer">Our encryption guide</TextLink>{" "}
+                    shows how to check each device.
+                  </>
+                )}
               </Part>
               <Part n={6} title="Sending and receiving files" text={sending}>
                 This is the same encryption rule, applied to email and the portal. The steps for emailed papers and strange
@@ -371,12 +384,22 @@ export default function Guide() {
                 received the return, whichever is later. <Cite s={G.irs1345}>Publication 1345</Cite>{" "}States can ask for longer.
                 California&apos;s e-file handbook, <Src s={G.caEfile}>FTB Publication 1345</Src>, says four years for its own version, Form FTB 8879. Dana
                 keeps whole files longer than the IRS minimum, so the plan gives a business reason. Check your state and your
-                license before you copy the dates.{" "}
-                <TextLink href="/blog/how-long-tax-preparers-keep-client-files">How long to keep each record</TextLink>{" "}
-                goes through them one by one. The shred size is the one the IRS gives offices that e-file individual returns.{" "}
-                <Cite s={G.irs1345}>Publication 1345, page 23</Cite>{" "}
-                <TextLink href="/blog/shred-client-files-and-wipe-computers">Our shredding guide</TextLink>{" "}
-                covers which shredder makes that size and how to wipe a drive.
+                license before you copy the dates.
+                {linkIsUp("/blog/how-long-tax-preparers-keep-client-files") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/how-long-tax-preparers-keep-client-files">How long to keep each record</TextLink>{" "}
+                    goes through them one by one.
+                  </>
+                )}{" "}The shred size is the one the IRS gives offices that e-file individual returns.{" "}
+                <Cite s={G.irs1345}>Publication 1345, page 23</Cite>
+                {linkIsUp("/blog/shred-client-files-and-wipe-computers") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/shred-client-files-and-wipe-computers">Our shredding guide</TextLink>{" "}
+                    covers which shredder makes that size and how to wipe a drive.
+                  </>
+                )}
               </Part>
             </>
           ),
@@ -388,24 +411,34 @@ export default function Guide() {
               <Part n={10} title="Monthly checks" text={checks}>
                 The rule asks you to keep activity records, watch for misuse and regularly test your protections. It doesn&apos;t
                 say how often, so monthly is Dana&apos;s choice. <Cite s={G.ftcParts}>314.4(c)(8) and (d)(1)</Cite>{" "}The weekly
-                EFIN count and the backups come from the IRS. <Cite s={G.irs4557} />{" "}
-                <TextLink href="/blog/wisp-log-and-records-to-keep">A filled-in month of these checks</TextLink>{" "}
-                shows what the dated note can look like.
+                EFIN count and the backups come from the IRS. <Cite s={G.irs4557} />
+                {linkIsUp("/blog/wisp-log-and-records-to-keep") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/wisp-log-and-records-to-keep">A filled-in month of these checks</TextLink>{" "}
+                    shows what the dated note can look like.
+                  </>
+                )}
               </Part>
               <Part n={11} title="Training" text={training}>
                 The person who runs security has to keep up with new threats. The rule also asks for staff training, and it
                 doesn&apos;t say what that means when there are no staff. A dated note shows what you did, and it takes a minute to write.{" "}
-                <Cite s={G.ftcParts}>314.4(e)</Cite>{" "}
-                <TextLink href="/blog/wisp-training-small-tax-office">Our training guide</TextLink>{" "}
-                has a section for people who work alone, and a 30-minute talk for when you hire.
+                <Cite s={G.ftcParts}>314.4(e)</Cite>
+                {linkIsUp("/blog/wisp-training-small-tax-office") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/wisp-training-small-tax-office">Our training guide</TextLink>{" "}
+                    has a section for people who work alone, and a 30-minute talk for when you hire.
+                  </>
+                )}
               </Part>
               <Part n={12} title="Who I call if something happens" text={calls}>
                 Under 5,000 people, the FTC rule doesn&apos;t make you write a full incident plan. The deadlines still apply. The
                 IRS one is for anyone who e-files individual returns.{" "}
                 <Cite s={G.irs1345}>Publication 1345</Cite> <Cite s={G.ftcParts}>314.4(j)</Cite> <Cite s={G.caBreachLaw} />{" "}The
                 calls to state tax agencies, police and your insurance company are{" "}
-                <Src s={G.irsDataTheft}>IRS advice</Src>. Calling your software company and an attorney is our suggestion. The FTC and California deadlines depend partly on whether
-                the information was encrypted, and other states have their own.{" "}
+                <Src s={G.irsDataTheft}>IRS advice</Src>. Calling your software company and an attorney is our suggestion. The FTC and California rules depend partly on whether
+                the information was encrypted. Other states have their own.{" "}
                 <TextLink href="/blog/tax-office-data-breach-who-to-tell">Who to tell, and by when</TextLink>{" "}
                 has the details. The IRS lists the same liaison number for every state (<Src s={G.irsLiaison} />). The other numbers are yours to fill in.
               </Part>
@@ -414,9 +447,14 @@ export default function Guide() {
                 &ldquo;A simple system may have equally simple change management procedures.&rdquo;{" "}
                 <Cite s={G.ftcParts}>314.4(c)(7) and (g)</Cite> <Cite s={G.ftcRulemaking}>86 FR 70292</Cite>{" "}The rule doesn&apos;t
                 say how often to review the plan. Yearly comes from the IRS sample, which says &ldquo;at least annually.&rdquo;{" "}
-                <Cite s={G.irsTemplate}>Publication 5708, page 5</Cite>{" "}
-                <TextLink href="/blog/how-often-to-update-your-wisp">When to update your plan</TextLink>{" "}
-                has a one-page review form.
+                <Cite s={G.irsTemplate}>Publication 5708, page 5</Cite>
+                {linkIsUp("/blog/how-often-to-update-your-wisp") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/how-often-to-update-your-wisp">When to update your plan</TextLink>{" "}
+                    has a one-page review form.
+                  </>
+                )}
               </Part>
             </>
           ),
@@ -463,10 +501,20 @@ export default function Guide() {
                 ]}
               />
               <P>
-                If you hire anyone, even for one season, put the staff parts back first.{" "}
-                <TextLink href="/blog/seasonal-staff-logins-tax-season">Our seasonal staff guide</TextLink>{" "}
-                covers their logins and training. To keep the IRS form and fill it in, use{" "}
-                <TextLink href="/blog/how-to-fill-in-the-irs-security-plan-template">our guide to the template</TextLink>.
+                If you hire anyone, even for one season, put the staff parts back first.
+                {linkIsUp("/blog/seasonal-staff-logins-tax-season") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/seasonal-staff-logins-tax-season">Our seasonal staff guide</TextLink>{" "}
+                    covers their logins and training.
+                  </>
+                )}
+                {linkIsUp("/blog/how-to-fill-in-the-irs-security-plan-template") && (
+                  <>
+                    {" "}To keep the IRS form and fill it in, use{" "}
+                    <TextLink href="/blog/how-to-fill-in-the-irs-security-plan-template">our guide to the template</TextLink>.
+                  </>
+                )}
               </P>
             </>
           ),

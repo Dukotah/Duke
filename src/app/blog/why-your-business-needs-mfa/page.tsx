@@ -3,6 +3,7 @@ import type { Source } from "@/content/compliance/sources";
 import { FTC_OFFICES, HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, Example, H, List, Named, Numbered, P, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "why-your-business-needs-mfa";
@@ -34,7 +35,7 @@ export default function Guide() {
   return (
     <GuidePage
       slug={SLUG}
-      read="December 27, 2026"
+      read="December 28, 2026"
       answer={
         <>
           Start with email, then your tax {HEALTH && "or practice "}software, then everything else that holds client {HEALTH && "or patient "}records.
@@ -70,7 +71,7 @@ export default function Guide() {
               </P>
               <P>
                 For a tax office, <TextLink href="/blog/mfa-for-tax-preparers-which-logins">which of your logins need one</TextLink>{" "}
-                goes through 12 of them, the written exception, and whether you can turn the code off.
+                goes through 12 of them, the exception, and whether you can turn the code off.
               </P>
             </>
           ),
@@ -146,9 +147,14 @@ export default function Guide() {
                 <Cite s={S.msTexts} />
               </P>
               <P>
-                If someone has a flip phone or no phone, a security key works well.{" "}
-                <TextLink href="/blog/second-step-without-a-smartphone">How to do it without a smartphone</TextLink>{" "}
-                has a table of what each login accepts.
+                If someone has a flip phone or no phone, a security key works well. Check that each program accepts one before you buy.
+                {linkIsUp("/blog/second-step-without-a-smartphone") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/second-step-without-a-smartphone">How to do it without a smartphone</TextLink>{" "}
+                    has a table of what each login accepts.
+                  </>
+                )}
               </P>
             </>
           ),
@@ -263,10 +269,20 @@ export default function Guide() {
                 office.
               </P>
               <P>
-                There&apos;s a{" "}
-                <TextLink href="/blog/second-step-without-a-smartphone#the-lost-phone-sheet">lost phone or key sheet</TextLink>{" "}
-                you can copy and fill in. If a phone goes missing, follow{" "}
-                <TextLink href="/blog/first-day-lost-laptop-suspicious-login">the first-day steps</TextLink>.
+                If a phone goes missing, lock or erase it from another device. Remove it from each account, sign that account out
+                everywhere and change the password.
+                {linkIsUp("/blog/first-day-lost-laptop-suspicious-login") && (
+                  <>
+                    {" "}Then follow <TextLink href="/blog/first-day-lost-laptop-suspicious-login">the first-day steps</TextLink>.
+                  </>
+                )}
+                {linkIsUp("/blog/second-step-without-a-smartphone") && (
+                  <>
+                    {" "}There&apos;s a{" "}
+                    <TextLink href="/blog/second-step-without-a-smartphone#the-lost-phone-sheet">lost phone or key sheet</TextLink>{" "}
+                    you can copy and fill in.
+                  </>
+                )}
               </P>
             </>
           ),

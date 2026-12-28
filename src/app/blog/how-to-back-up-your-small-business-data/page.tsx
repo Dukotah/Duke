@@ -3,6 +3,7 @@ import { cfr, type Source } from "@/content/compliance/sources";
 import { FTC_OFFICES, HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, CopyText, Example, H, List, Named, Numbered, P, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "how-to-back-up-your-small-business-data";
@@ -79,7 +80,7 @@ export default function Guide() {
         </>
       }
       lead="For a small office with no IT department. It covers where tax programs keep client data, how to look after the recovery key, and a test record you can copy."
-      read={HEALTH ? undefined : "December 27, 2026"}
+      read={HEALTH ? undefined : "December 28, 2026"}
       sources={[G.irs4557, G.ftcParts, ...(HEALTH ? [G.hipaaRisk, G.hhsCloud] : []), G.cisaRansomware, G.oneDriveRestore, ...Object.values(S)]}
       related={[
         "encrypt-tax-office-computer",
@@ -135,7 +136,7 @@ export default function Guide() {
             <>
               <P>
                 A backup of your Documents folder can miss your tax returns, because the tax program may keep them somewhere else.
-                This is what the makers&apos; own pages said on December 27, 2026.
+                This is what the makers&apos; own pages said on December 28, 2026.
               </P>
               <Table
                 caption="Where tax programs keep client data and what the maker says about backups"
@@ -181,8 +182,13 @@ export default function Guide() {
               />
               <P>
                 For any other program, ask the company two questions. Which folders do we need to back up? If you store the data, how do
-                we get our own copy? For more on who does what, read{" "}
-                <TextLink href="/blog/does-tax-software-cover-your-wisp">what your tax software covers and what it leaves to you</TextLink>.
+                we get our own copy?
+                {linkIsUp("/blog/does-tax-software-cover-your-wisp") && (
+                  <>
+                    {" "}For more on who does what, read{" "}
+                    <TextLink href="/blog/does-tax-software-cover-your-wisp">what your tax software covers and what it leaves to you</TextLink>.
+                  </>
+                )}
               </P>
             </>
           ),
@@ -257,7 +263,13 @@ export default function Guide() {
               <P>
                 Save the password and the key in your password manager and on a printout in a locked place. Don&apos;t tape either one to
                 the drive. Don&apos;t keep the only copy on the computer you&apos;re backing up, because you&apos;ll need it on the day that
-                computer is gone. <TextLink href="/blog/encrypt-tax-office-computer">How to encrypt a drive and save the key</TextLink>
+                computer is gone.
+                {linkIsUp("/blog/encrypt-tax-office-computer") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/encrypt-tax-office-computer">How to encrypt a drive and save the key</TextLink>
+                  </>
+                )}
               </P>
             </>
           ),

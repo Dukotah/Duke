@@ -2,6 +2,7 @@ import { TextLink } from "@/components/compliance";
 import { FTC_OFFICES, HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, CopyText, Example, List, Named, Numbered, P, Src, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "ransomware-protection-small-business";
@@ -43,7 +44,7 @@ export default function Guide() {
       }
       read="December 27, 2026"
       sources={[
-        G.cisaRansomware, ...(HEALTH ? [G.hhsRansomware] : []), G.ftcBreachGuide, G.irs4557, G.irs1345, G.irsLiaison,
+        G.cisaRansomware, ...(HEALTH ? [G.hhsRansomware] : []), G.irs4557, G.irs1345, G.irsLiaison,
         G.safeguardsWho, G.ftcParts, G.caBreachLaw, ...(HEALTH ? [G.hipaaBreach] : []), G.fbi, G.oneDriveRestore,
       ]}
       related={[
@@ -148,15 +149,23 @@ export default function Guide() {
                     "Email",
                     "Logins or sent messages you don't recognize",
                     <>
-                      Follow <TextLink href="/blog/first-day-lost-laptop-suspicious-login#if-there-s-a-strange-login">the steps for a
-                      strange login</TextLink>.
+                      From a clean phone or computer, change the password and sign out every other device. Delete any forwarding rule
+                      you didn&apos;t set, after you take a picture of it.
+                      {linkIsUp("/blog/first-day-lost-laptop-suspicious-login") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/first-day-lost-laptop-suspicious-login#if-there-s-a-strange-login">All the steps for a
+                          strange login</TextLink>
+                        </>
+                      )}
                     </>,
                   ],
                   [
                     "Tax software and your EFIN",
                     "Returns you didn't send",
                     <>
-                      <TextLink href="/blog/efin-shows-too-many-returns">Compare the counts</TextLink>, and tell the software company.
+                      <TextLink href="/blog/efin-shows-too-many-returns">Compare your EFIN&apos;s count</TextLink> in e-Services with the
+                      returns you sent, and tell the software company.
                     </>,
                   ],
                   [
@@ -203,8 +212,8 @@ export default function Guide() {
                     body: (
                       <>
                         What you must report includes an event that can result in “misuse, modification, or destruction of taxpayer
-                        information.” By those words, locked-up client files can count even if nobody copied them. The limit is the
-                        next business day after you confirm it. <Cite s={G.irs1345}>Publication 1345, page 6</Cite>
+                        information.” So tell your liaison about locked-up client files even if you don&apos;t think anyone copied them.
+                        The limit is the next business day after you confirm it. <Cite s={G.irs1345}>Publication 1345, page 6</Cite>
                       </>
                     ),
                   },
@@ -212,8 +221,8 @@ export default function Guide() {
                     name: `The FTC, for ${FTC_OFFICES} offices`,
                     body: (
                       <>
-                        The rule presumes information was taken once someone got into it without permission, unless you have reliable
-                        evidence that it wasn&apos;t or couldn&apos;t have been. <Cite s={G.safeguardsWho}>16 CFR 314.2(m)</Cite>{" "}
+                        This covers unencrypted information. The rule presumes it was taken once someone got into it without permission,
+                        unless you have reliable evidence that it wasn&apos;t or couldn&apos;t reasonably have been. <Cite s={G.safeguardsWho}>16 CFR 314.2(m)</Cite>{" "}
                         If that covers 500 or more people, you must report it as soon as possible, and within 30 days of finding out.{" "}
                         <Cite s={G.ftcParts}>314.4(j)</Cite>
                       </>
@@ -233,7 +242,7 @@ export default function Guide() {
               />
               <P>
                 Ask the experts your insurer sends to put in writing whether files were copied, and how they know. You&apos;ll need that
-                answer for each notice. Tax offices can find every deadline, the FTC form and a client letter in{" "}
+                answer for each notice. Tax offices can find the deadlines, the FTC form and what California&apos;s letter has to cover in{" "}
                 <TextLink href="/blog/tax-office-data-breach-who-to-tell">who to tell, and by when</TextLink>.
               </P>
             </>
@@ -315,10 +324,12 @@ export default function Guide() {
                   },
                 ]}
               />
-              <P>
-                If returns are due while you&apos;re down, or the IRS turns your EFIN off,{" "}
-                <TextLink href="/blog/efin-dropped-or-inactive#if-returns-are-due-now">read what you can do about the deadline</TextLink>.
-              </P>
+              {linkIsUp("/blog/efin-dropped-or-inactive") && (
+                <P>
+                  If returns are due while you&apos;re down, or the IRS turns your EFIN off,{" "}
+                  <TextLink href="/blog/efin-dropped-or-inactive#if-returns-are-due-now">read what you can do about the deadline</TextLink>.
+                </P>
+              )}
             </>
           ),
         },
@@ -350,8 +361,13 @@ export default function Guide() {
                   title: "Updates that install themselves",
                   body: (
                     <p>
-                      Windows or Mac, the browser, and the router. Replace anything that no longer gets updates.{" "}
-                      <TextLink href="/blog/windows-10-tax-office">What that means for Windows 10</TextLink>
+                      Windows or Mac, the browser, and the router. Replace anything that no longer gets updates.
+                      {linkIsUp("/blog/windows-10-tax-office") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/windows-10-tax-office">What that means for Windows 10</TextLink>
+                        </>
+                      )}
                     </p>
                   ),
                 },
@@ -372,8 +388,13 @@ export default function Guide() {
                   title: "People who speak up",
                   body: (
                     <p>
-                      Show staff what a fake email looks like, and thank them for reporting one.{" "}
-                      <TextLink href="/blog/wisp-training-small-tax-office">A 30-minute training to run</TextLink>
+                      Show staff what a fake email looks like, and thank them for reporting one.
+                      {linkIsUp("/blog/wisp-training-small-tax-office") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/wisp-training-small-tax-office">A 30-minute training to run</TextLink>
+                        </>
+                      )}
                     </p>
                   ),
                 },

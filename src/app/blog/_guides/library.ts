@@ -125,7 +125,7 @@ const all: Guide[] = [
     title: "Which logins in a tax office need a second step?",
     tabTitle: "MFA for Tax Preparers: Which Logins Need It",
     description:
-      "A login-by-login list for a small tax office, the one exception in the FTC rule, and sample wording for putting an exception in writing.",
+      "A login-by-login list for a small tax office, the one exception in the FTC rule, and what to know before you use it.",
     group: "everyday",
     kind: "tax",
     posted: POSTED,
@@ -708,7 +708,7 @@ const all: Guide[] = [
     title: "How to choose an IT company",
     tabTitle: "How to Choose an IT Company in Sonoma County",
     description:
-      "Ten questions to ask before you hire, what a good answer sounds like, what a tax office must put in the contract, and how to leave.",
+      "Ten questions to ask before you hire, what a good answer sounds like, what to settle in the contract, and how to leave.",
     group: "choosing",
     kind: "all",
     posted: "2026-05-29",

@@ -2,7 +2,8 @@ import { TextLink } from "@/components/compliance";
 import type { Source } from "@/content/compliance/sources";
 import { HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
-import { Cite, CopyText, Example, H, List, Named, P, Table } from "../_guides/pieces";
+import { Cite, CopyText, Example, List, Named, P, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "ai-for-professional-services-sonoma-county";
@@ -74,7 +75,7 @@ export default function Guide() {
         </>
       }
       lead="For tax offices deciding what staff may type, paste or upload. Below are the tax privacy rule, what three AI companies say they do with your chats, and a short policy to copy."
-      read="December 27, 2026"
+      read="December 28, 2026"
       sources={[G.taxConsent, G.taxExceptions, G.irsAi, G.ftcParts, ...Object.values(S)]}
       related={[
         "is-my-wisp-good-enough",
@@ -101,20 +102,17 @@ export default function Guide() {
               </P>
               <P>
                 The rule doesn&apos;t say whether an AI tool fits an exception, so we won&apos;t tell you that one does. Ask a tax
-                attorney before you rely on one. If you need consent, have the attorney write the form. For an individual&apos;s return, it
-                has to say what information is shared, who gets it and why. The client signs and dates it before anything is
-                sent. <Cite s={G.taxConsent}>301.7216-3(a)(3) and (b)(1)</Cite>
+                attorney before you rely on one. If you need consent, have the attorney write the form. The rule sets what it must say,
+                and the client signs and dates it before anything is sent.{" "}
+                <Cite s={G.taxConsent}>301.7216-3(a)(3) and (b)(1)</Cite>
               </P>
               <P>
                 The IRS Office of Professional Responsibility wrote about AI in June 2026. It told practitioners to handle client
                 data “using only secure, enterprise-approved AI.” It didn&apos;t name any products that meet that.{" "}
                 <Cite s={G.irsAi} />
               </P>
-              <H>Is it your own return, or a client&apos;s?</H>
               <P>
-                The consent rule covers preparers and their clients&apos; information. Your own return is yours to share, though the
-                company&apos;s terms in the next section still apply to it. Take out anyone else on it who hasn&apos;t agreed, such as
-                a spouse. A return you prepare for a relative or a friend isn&apos;t your own. Treat it like any other client&apos;s.
+                We suggest treating a return you prepare for a relative or a friend like any other client&apos;s, even if you don&apos;t charge.
               </P>
             </>
           ),
@@ -124,7 +122,7 @@ export default function Guide() {
           body: (
             <>
               <P>
-                This is what each maker&apos;s own pages said on December 27, 2026. These pages change, so read them again before you
+                This is what each maker&apos;s own pages said on December 28, 2026. These pages change, so read them again before you
                 approve anything. “Training” means using chats to improve the company&apos;s AI.
               </P>
               <Table
@@ -220,8 +218,14 @@ export default function Guide() {
                   "An outline for staff training",
                   "A plain explanation of a tax topic, which you then check against the source",
                   <>
-                    A first draft of your security plan, with blanks where your details go.{" "}
-                    <TextLink href="/blog/is-my-wisp-good-enough">How to check a plan written with AI</TextLink>
+                    A first draft of your security plan, with blanks where your details go. Check every line against what your office
+                    really does.
+                    {linkIsUp("/blog/is-my-wisp-good-enough") && (
+                      <>
+                        {" "}
+                        <TextLink href="/blog/is-my-wisp-good-enough">How to check a plan written with AI</TextLink>
+                      </>
+                    )}
                   </>,
                 ]}
               />
@@ -320,12 +324,13 @@ export default function Guide() {
           body: (
             <>
               <P>
-                Write down what was entered, which tool, whose account, and when. Save that note first. Then delete the chat and
-                any files you uploaded, and check for a separate file library or trash folder.
+                Stop using that chat. Write down what was entered, which tool, whose account, and when. If the account has a setting
+                that lets the company train on chats, turn it off.
               </P>
               <P>
-                Then ask a tax attorney what else you need to do, and whether you have to tell the client or an agency. Don&apos;t try to fix it by asking the client to sign
-                now. The consent rule says consent has to come before the information is shared.{" "}
+                Then call a tax attorney the same day. Ask whether to delete the chat, and whether you have to tell the client or an
+                agency. Ask before you delete anything, because you may need the record. Asking the client to sign a form now
+                doesn&apos;t fix it. The rule says written consent has to come before the information is shared.{" "}
                 <Cite s={G.taxConsent}>301.7216-3(b)(1)</Cite>
               </P>
             </>

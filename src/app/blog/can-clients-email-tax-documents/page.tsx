@@ -2,16 +2,13 @@ import { TextLink } from "@/components/compliance";
 import type { Source } from "@/content/compliance/sources";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Checklist, Cite, CopyText, Example, H, List, Named, Numbered, P, Src, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "can-clients-email-tax-documents";
 export const metadata = guideMetadata(SLUG);
 
 const S = {
-  loanCase: {
-    label: "the FTC's 2005 complaint against a home loan company",
-    href: "https://www.ftc.gov/sites/default/files/documents/cases/2005/09/050928comp0523136.pdf",
-  },
   irsEmail: {
     label: "the IRS page on sending email securely",
     href: "https://www.irs.gov/help/sending-and-receiving-emails-securely",
@@ -76,16 +73,6 @@ If none of those work, call [office phone number] before you send anything and w
 
 [Your name]`;
 
-const letterText = `How we exchange documents
-
-We send and receive your tax papers through [portal name], in person or by mail. Please don't send us tax forms, Social Security numbers, bank details or ID by ordinary email or text message.
-
-If you send papers by ordinary email or text anyway, we will save them to your file and delete the message from our mailbox or phone. We can't protect the copy that stays in your own account.
-
-We won't send your return, or anything with your full Social Security number or bank details, by ordinary email, even if you ask us to. If you can't use [portal name], call [office phone number] and we will agree on another way.
-
-If we get a message asking us to change your bank details, we will call you at the number in our file before we change them.`;
-
 const planText = `How clients send us documents
 
 Clients send us tax documents through [portal name], on paper in person, or by mail. We tell them this before each season.
@@ -119,9 +106,9 @@ export default function Guide() {
           with the ones you already have, and messages you can send. We don&apos;t sell a portal or an email service.
         </>
       }
-      read="December 27, 2026"
+      read="December 28, 2026"
       sources={[
-        G.ftcParts, G.safeguardsWho, G.ftcRulemaking, S.loanCase, G.irs4557, G.irsTemplate, G.irs1345, S.irsEmail,
+        G.ftcParts, G.safeguardsWho, G.ftcRulemaking, G.irs4557, G.irsTemplate, G.irs1345, S.irsEmail,
         S.gmailLock, S.gmailTls, S.gmailDelete, S.gmailSearch, S.microsoftTls, S.googleStored, S.microsoftStored,
         S.microsoftMessage, S.microsoftDelete,
       ]}
@@ -165,14 +152,8 @@ export default function Guide() {
                 ]}
               />
               <P>
-                The FTC has objected to unprotected email before. In a 2005 complaint, it said a home loan company failed to “encrypt or
-                otherwise protect sensitive customer information before sending it by email.” That was a much larger company,
-                under an earlier version of the rule, and it was about email the company sent.{" "}
-                <Cite s={S.loanCase} />
-              </P>
-              <P>
                 How you handle client files belongs in your written security plan.{" "}
-                <TextLink href="/blog/what-is-a-wisp">What the plan is, and who needs one</TextLink>.
+                <TextLink href="/blog/what-is-a-wisp">What the plan is, and who needs one</TextLink>
               </P>
             </>
           ),
@@ -207,8 +188,13 @@ export default function Guide() {
                 ]}
               />
               <P>
-                Some clients also email a password, such as the login for a crypto exchange. Don&apos;t sign in with it.{" "}
-                <TextLink href="/blog/crypto-client-exchange-login">What to do if a client sends you a login</TextLink>.
+                Some clients also email a password, such as the login for a crypto exchange. Don&apos;t sign in with it.
+                {linkIsUp("/blog/crypto-client-exchange-login") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/crypto-client-exchange-login">What to do if a client sends you a login</TextLink>
+                  </>
+                )}
               </P>
               <P>
                 If you use the sample plan, read that part before you sign. It says your firm doesn&apos;t send client
@@ -276,32 +262,52 @@ export default function Guide() {
                     "One or two papers from a client who is good with computers.",
                     <>
                       Get the password by phone. Save the file in the client&apos;s folder and delete the email. The free Acrobat
-                      Reader can&apos;t lock a PDF.{" "}
-                      <TextLink href="/blog/password-protect-tax-return-pdf">How to choose a good password</TextLink>.
+                      Reader can&apos;t lock a PDF.
+                      {linkIsUp("/blog/password-protect-tax-return-pdf") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/password-protect-tax-return-pdf">How to choose a good password</TextLink>
+                        </>
+                      )}
                     </>,
                   ],
                   [
                     "Encrypted email service",
                     "Clients who will only use email. You send the first message and they reply inside it.",
                     <>
-                      Test it with a real reply and attachment. Check where the file ends up on your side.{" "}
-                      <TextLink href="/blog/send-encrypted-email-outlook-gmail">Which Outlook and Gmail plans include it</TextLink>.
+                      Test it with a real reply and attachment. Check where the file ends up on your side.
+                      {linkIsUp("/blog/send-encrypted-email-outlook-gmail") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/send-encrypted-email-outlook-gmail">Which Outlook and Gmail plans include it</TextLink>
+                        </>
+                      )}
                     </>,
                   ],
                   [
                     "Fax",
                     "Clients who already have a fax machine.",
                     <>
-                      Know where the pages land: a paper tray, or an online service that stores a file.{" "}
-                      <TextLink href="/blog/fax-client-tax-documents">How to fax tax papers safely</TextLink>.
+                      Know where the pages land: a paper tray, or an online service that stores a file.
+                      {linkIsUp("/blog/fax-client-tax-documents") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/fax-client-tax-documents">How to fax tax papers safely</TextLink>
+                        </>
+                      )}
                     </>,
                   ],
                   [
                     "Paper, by hand or by mail",
                     "Clients who don't use computers.",
                     <>
-                      Scan it to the client&apos;s folder, not to email. Hand it back, lock it up or shred it.{" "}
-                      <TextLink href="/blog/scan-to-email-tax-office">Why scan to email leaves extra copies</TextLink>.
+                      Scan it to the client&apos;s folder, not to email. Hand it back, lock it up or shred it.
+                      {linkIsUp("/blog/scan-to-email-tax-office") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/scan-to-email-tax-office">Why scan to email leaves extra copies</TextLink>
+                        </>
+                      )}
                     </>,
                   ],
                   [
@@ -360,7 +366,7 @@ export default function Guide() {
                 “employee, customer or otherwise”, gets into an information system.{" "}
                 <Cite s={G.ftcRulemaking} />{" "}The person in charge of your plan can approve an equal or stronger protection in
                 writing instead. <Cite s={G.ftcParts}>314.4(c)(5)</Cite>{" "}
-                <TextLink href="/blog/mfa-for-tax-preparers-which-logins">Which logins need a second step</TextLink>.
+                <TextLink href="/blog/mfa-for-tax-preparers-which-logins">Which logins need a second step</TextLink>
               </P>
             </>
           ),
@@ -395,6 +401,9 @@ export default function Guide() {
                     title: "Delete the email, then empty the trash",
                     body: (
                       <>
+                        <p>
+                          Skip this if there&apos;s a dispute, an audit or a legal request about the client, and ask your attorney.
+                        </p>
                         <p>
                           <strong className="text-white">Gmail:</strong>{" "}deleted mail stays in Trash for up to 30 days. Open
                           Trash, check the box beside the message and click “Delete forever”. <Cite s={S.gmailDelete} />
@@ -431,8 +440,13 @@ export default function Guide() {
                 ]}
               />
               <P>
-                A photo sent by text needs the same care, and phones make extra copies of their own.{" "}
-                <TextLink href="/blog/client-texted-photo-of-w2">What to do with a texted W-2</TextLink>.
+                A photo sent by text needs the same care, and phones make extra copies of their own.
+                {linkIsUp("/blog/client-texted-photo-of-w2") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/client-texted-photo-of-w2">What to do with a texted W-2</TextLink>
+                  </>
+                )}
               </P>
               <Example title="Example: one emailed W-2 at a made-up office">
                 <P>
@@ -463,7 +477,7 @@ export default function Guide() {
                 Ten years of attachments can be the largest pile of client information in the office. If a thief gets into the
                 mailbox, you have to work out whose papers were in it. The rule presumes that unencrypted information someone got
                 into was taken, unless you have reliable evidence it wasn&apos;t. <Cite s={G.safeguardsWho}>314.2(m)</Cite>{" "}
-                <TextLink href="/blog/tax-office-data-breach-who-to-tell">Who you would have to tell</TextLink>.
+                <TextLink href="/blog/tax-office-data-breach-who-to-tell">Who you would have to tell</TextLink>
               </P>
               <P>
                 The rule also has a limit on keeping things: two years after you last used the information to serve that client,
@@ -477,8 +491,14 @@ export default function Guide() {
                     title: "Check what you have to keep",
                     body: (
                       <p>
-                        Look at your record-keeping schedule. If you don&apos;t have one, start with{" "}
-                        <TextLink href="/blog/how-long-tax-preparers-keep-client-files">how long to keep each record</TextLink>. If there&apos;s a dispute, an audit or a legal request about a client,
+                        Look at your record-keeping schedule. If you don&apos;t have one, make it first.
+                        {linkIsUp("/blog/how-long-tax-preparers-keep-client-files") && (
+                          <>
+                            {" "}
+                            <TextLink href="/blog/how-long-tax-preparers-keep-client-files">How long to keep each record</TextLink>
+                          </>
+                        )}{" "}
+                        If there&apos;s a dispute, an audit or a legal request about a client,
                         don&apos;t delete anything of theirs until you&apos;ve asked your attorney.
                       </p>
                     ),
@@ -572,13 +592,10 @@ export default function Guide() {
                 If you want to use a form like this, or already have a drawer of signed ones, show it to an attorney who knows the
                 Safeguards Rule. Until you have an answer, treat those clients&apos; papers like everyone else&apos;s.
               </P>
-              <H>What to put in your engagement letter instead</H>
               <P>
-                This wording tells clients how you work and doesn&apos;t ask them to give anything up. It&apos;s ours, not from the
-                rule. Have an attorney read it before it goes in a letter clients sign, and change anything that isn&apos;t true for
-                your office.
+                If you want your engagement letter to say how you and clients exchange papers, have your attorney write that part. The
+                messages above already tell clients how to send things, without changing your agreement with them.
               </P>
-              <CopyText title="Engagement letter paragraph" text={letterText} />
             </>
           ),
         },
@@ -634,13 +651,9 @@ export default function Guide() {
                       </>
                     ),
                   },
-                  {
-                    name: "What you owe before the email arrives",
-                    body: "The rule speaks of information you hold or transmit. It doesn't say what applies while a client's own message is on its way to you. Telling clients about a safer way is still worth doing, and the IRS suggests it.",
-                  },
                 ]}
               />
-              <P>If one of these decides something important for your office, ask an attorney who knows the Safeguards Rule.</P>
+              <P>If this decides something important for your office, ask an attorney who knows the Safeguards Rule.</P>
             </>
           ),
         },

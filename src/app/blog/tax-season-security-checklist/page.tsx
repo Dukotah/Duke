@@ -3,6 +3,7 @@ import { LINK } from "@/components/compliance/styles";
 import type { Source } from "@/content/compliance/sources";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, Example, List, Named, P, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "tax-season-security-checklist";
@@ -157,7 +158,7 @@ export default function Guide() {
         G.irs1345,
         G.irsLiaison,
       ]}
-      read="December 27, 2026"
+      read="December 28, 2026"
       related={[
         "seasonal-staff-logins-tax-season",
         "how-to-back-up-your-small-business-data",
@@ -241,16 +242,27 @@ export default function Guide() {
                     body: (
                       <>
                         <From>{ADVICE}</From> Each person should have their own password, and staff shouldn&apos;t share them.{" "}
-                        <Cite s={G.irs4557}>Publication 4557, page 6</Cite>{" "}
-                        Here is <TextLink href="/blog/tax-office-password-rules">what to write about passwords</TextLink>.
+                        <Cite s={G.irs4557}>Publication 4557, page 6</Cite>
+                        {linkIsUp("/blog/tax-office-password-rules") && (
+                          <>
+                            {" "}
+                            <TextLink href="/blog/tax-office-password-rules">What to write about passwords</TextLink>
+                          </>
+                        )}
                       </>
                     ),
                   },
                 ]}
               />
               <P>
-                Hiring for the season? Use the steps for{" "}
-                <TextLink href="/blog/seasonal-staff-logins-tax-season">seasonal staff logins</TextLink>.
+                Hiring for the season? Give each new person their own login, only for the work they do, and write down the day
+                you&apos;ll shut it off.
+                {linkIsUp("/blog/seasonal-staff-logins-tax-season") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/seasonal-staff-logins-tax-season">All the steps for seasonal logins</TextLink>
+                  </>
+                )}
               </P>
             </>
           ),
@@ -269,8 +281,13 @@ export default function Guide() {
                       <Cite s={G.ftcParts}>314.4(c)(5)</Cite>{" "}
                       Sign out and back in to see whether it asks. A program may skip it on a computer it remembers, so also try
                       a private browser window. Here are the{" "}
-                      <TextLink href="/blog/mfa-for-tax-preparers-which-logins">12 logins to check</TextLink>, and
-                      the <TextLink href="/blog/second-step-without-a-smartphone">choices for someone with no smartphone</TextLink>.
+                      <TextLink href="/blog/mfa-for-tax-preparers-which-logins">12 logins to check</TextLink>.
+                      {linkIsUp("/blog/second-step-without-a-smartphone") && (
+                        <>
+                          {" "}There are{" "}
+                          <TextLink href="/blog/second-step-without-a-smartphone">choices for someone with no smartphone</TextLink>{" "}too.
+                        </>
+                      )}
                     </>
                   ),
                 },
@@ -334,7 +351,7 @@ export default function Guide() {
               />
               <P>
                 Do this on day 3, not day 5, so you have two days to fix a backup that failed.{" "}
-                <TextLink href="/blog/how-to-back-up-your-small-business-data">How to set up and test a backup</TextLink>.
+                <TextLink href="/blog/how-to-back-up-your-small-business-data">How to set up and test a backup</TextLink>
               </P>
             </>
           ),
@@ -357,8 +374,13 @@ export default function Guide() {
                         <From>{EFILE}</From> Changes must be sent within 30 days. Look for people who have left, an old address or
                         an old phone number. The IRS says out-of-date details can lead it to make your EFIN inactive.{" "}
                         <Cite s={[G.irs3112, S.efin]} />{" "}
-                        If yours already shows as inactive, see{" "}
-                        <TextLink href="/blog/efin-dropped-or-inactive">how to get it back</TextLink>.
+                        If yours already shows as inactive, call the e-help Desk at 866-255-0654.
+                        {linkIsUp("/blog/efin-dropped-or-inactive") && (
+                          <>
+                            {" "}
+                            <TextLink href="/blog/efin-dropped-or-inactive">How to get it back</TextLink>
+                          </>
+                        )}
                       </>
                     ),
                   },
@@ -373,8 +395,13 @@ export default function Guide() {
                         <Cite s={[S.efin, S.counts]} />{" "}
                         Once you open, check it every week. The IRS says to contact its e-help Desk, 866-255-0654, if the total is more
                         than you filed. <Cite s={G.irs4557}>Publication 4557, page 9</Cite>{" "}
-                        We&apos;d call the same day about any extra returns you can&apos;t explain.{" "}
-                        <TextLink href="/blog/efin-shows-too-many-returns">How to compare the count</TextLink>.
+                        We&apos;d call the same day about any extra returns you can&apos;t explain.
+                        {linkIsUp("/blog/efin-shows-too-many-returns") && (
+                          <>
+                            {" "}
+                            <TextLink href="/blog/efin-shows-too-many-returns">How to compare the count</TextLink>
+                          </>
+                        )}
                       </>
                     ),
                   },
@@ -385,8 +412,13 @@ export default function Guide() {
                         <From>{EFILE}</From> If clients type or upload tax information on your website, and you e-file with it, the
                         address must be registered. A new site must be listed before it goes live, and changes are due within three
                         business days. <Cite s={G.irs3112}>Publication 3112, page 14</Cite>{" "}
-                        If you link to another company&apos;s portal, the answer is less clear. See{" "}
-                        <TextLink href="/blog/register-tax-website-with-irs">which websites to register</TextLink>.
+                        If you link to another company&apos;s portal, the answer is less clear, so ask the e-help Desk.
+                        {linkIsUp("/blog/register-tax-website-with-irs") && (
+                          <>
+                            {" "}
+                            <TextLink href="/blog/register-tax-website-with-irs">Which websites to register</TextLink>
+                          </>
+                        )}
                       </>
                     ),
                   },
@@ -440,9 +472,14 @@ export default function Guide() {
                     body: (
                       <>
                         <From>{OURS}</From> Write what&apos;s unfinished at the bottom, with a name and a date. If the week showed
-                        that something in your plan is wrong, fix the plan as well. Here&apos;s{" "}
-                        <TextLink href="/blog/wisp-log-and-records-to-keep">what else to keep a record of</TextLink>{" "}
-                        during the year.
+                        that something in your plan is wrong, fix the plan as well.
+                        {linkIsUp("/blog/wisp-log-and-records-to-keep") && (
+                          <>
+                            {" "}Here&apos;s{" "}
+                            <TextLink href="/blog/wisp-log-and-records-to-keep">what else to keep a record of</TextLink>{" "}
+                            during the year.
+                          </>
+                        )}
                       </>
                     ),
                   },
@@ -478,8 +515,13 @@ export default function Guide() {
                 ]}
               />
               <P>
-                If you work alone, go through the same points yourself and write down the date. For a longer session, use our{" "}
-                <TextLink href="/blog/wisp-training-small-tax-office">30-minute training agenda</TextLink>.
+                If you work alone, go through the same points yourself and write down the date.
+                {linkIsUp("/blog/wisp-training-small-tax-office") && (
+                  <>
+                    {" "}For a longer session, use our{" "}
+                    <TextLink href="/blog/wisp-training-small-tax-office">30-minute training agenda</TextLink>.
+                  </>
+                )}
               </P>
             </>
           ),
@@ -494,8 +536,9 @@ export default function Guide() {
                 [
                   "A former worker's login was used after they left",
                   <>
-                    Shut it off, but don&apos;t delete the account or its history. Then follow the steps for a{" "}
-                    <TextLink href="/blog/first-day-lost-laptop-suspicious-login">strange login</TextLink>.
+                    Shut it off, but don&apos;t delete the account or its history. Save what the sign-in history shows. If someone
+                    may have opened client files, start{" "}
+                    <TextLink href="/blog/tax-office-data-breach-who-to-tell">the calls in our breach guide</TextLink>{" "}that day.
                   </>,
                 ],
                 [
@@ -505,8 +548,13 @@ export default function Guide() {
                 [
                   "A computer can't be encrypted",
                   <>
-                    Keep client files off it. If you can&apos;t, the person in charge has to approve another protection that works.{" "}
-                    <TextLink href="/blog/encrypt-tax-office-computer#if-you-truly-can-t-encrypt-something">How to write that down</TextLink>.
+                    Keep client files off it. If you can&apos;t, the person in charge has to approve another protection that works.
+                    {linkIsUp("/blog/encrypt-tax-office-computer") && (
+                      <>
+                        {" "}
+                        <TextLink href="/blog/encrypt-tax-office-computer#if-you-truly-can-t-encrypt-something">How to write that down</TextLink>
+                      </>
+                    )}
                   </>,
                 ],
                 [

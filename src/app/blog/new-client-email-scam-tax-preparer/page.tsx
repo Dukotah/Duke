@@ -2,6 +2,7 @@ import { TextLink } from "@/components/compliance";
 import type { Source } from "@/content/compliance/sources";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, CopyText, Example, List, Numbered, P, Src, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "new-client-email-scam-tax-preparer";
@@ -82,7 +83,7 @@ export default function Guide() {
           <TextLink href="#if-someone-already-clicked">start here</TextLink>.
         </>
       }
-      read="December 27, 2026"
+      read="December 28, 2026"
       sources={[
         S.warning2026,
         S.newClient2024,
@@ -93,7 +94,6 @@ export default function Guide() {
         G.irs1345,
         G.irsLiaison,
         G.ftcParts,
-        G.ftcBreachGuide,
         S.gmailScan,
       ]}
       related={[
@@ -209,8 +209,13 @@ export default function Guide() {
                     body: (
                       <>
                         <p>
-                          Look at their photo ID, in person or on a video call, before you start work.{" "}
-                          <TextLink href="/blog/keep-copies-of-client-id">Whether to keep a copy</TextLink> is a separate question.
+                          Look at their photo ID, in person or on a video call, before you start work.
+                          {linkIsUp("/blog/keep-copies-of-client-id") && (
+                            <>
+                              {" "}
+                              <TextLink href="/blog/keep-copies-of-client-id">Whether to keep a copy</TextLink> is a separate question.
+                            </>
+                          )}
                         </p>
                         <p>
                           A portal doesn&apos;t make a file safe. Tell people to send PDFs or photos. If you get a ZIP file, a program,
@@ -324,18 +329,10 @@ export default function Guide() {
           title: "Signs that matter, and signs that don't",
           body: (
             <>
-              <P>These should stop you:</P>
-              <List
-                items={[
-                  "A file or link before you've spoken.",
-                  "A page that wants your email password.",
-                  "An excuse for why they can't call, visit or use your link.",
-                  "A web or email address that's one letter off from one you know.",
-                  "A second copy of an email you already had, now with a new file or link.",
-                ]}
-              />
               <P>
-                The last two come from the IRS list of warning signs. <Cite s={S.warning2026} />
+                Besides the strong signs in the table, the IRS lists two more that should stop you. One is a web or email address that&apos;s
+                one letter off from one you know. The other is a second copy of an email you already had, now with a new file or
+                link. <Cite s={S.warning2026} />
               </P>
               <P>These don&apos;t make an email safe:</P>
               <List
@@ -392,9 +389,8 @@ export default function Guide() {
                   [
                     "They opened or ran a file",
                     <>
-                      Unplug the network cable and turn off Wi-Fi on that computer. Leave the computer on. The FTC says not to turn
-                      machines off until the experts arrive. <Cite s={G.ftcBreachGuide} />{" "}
-                      Call your IT person from a phone.
+                      Unplug the network cable and turn off Wi-Fi on that computer. Leave the computer on, because turning it off can
+                      lose evidence. Call your IT person from a phone.
                     </>,
                   ],
                   [
@@ -412,8 +408,12 @@ export default function Guide() {
                 ]}
               />
               <P>
-                Next, work through <TextLink href="/blog/first-day-lost-laptop-suspicious-login">the first-day steps</TextLink>.
                 If client information may have been reached, call your insurer and an attorney the same day.
+                {linkIsUp("/blog/first-day-lost-laptop-suspicious-login") && (
+                  <>
+                    {" "}Then work through <TextLink href="/blog/first-day-lost-laptop-suspicious-login">the first-day steps</TextLink>.
+                  </>
+                )}
               </P>
               <P>
                 If your office is an IRS e-file provider for individual returns, you must report a security incident to the IRS
@@ -439,8 +439,13 @@ export default function Guide() {
               <CopyText title="New client emails: what we do" text={STAFF_LINE} />
               <P>
                 Read it out before tax season, and give it to anyone who answers the office email. Put it in{" "}
-                <TextLink href="/blog/what-is-a-wisp">your written security plan</TextLink> too, and note the date you went over it. To cover it with your other
-                topics, use our <TextLink href="/blog/wisp-training-small-tax-office">30-minute training agenda</TextLink>.
+                <TextLink href="/blog/what-is-a-wisp">your written security plan</TextLink> too, and note the date you went over it.
+                {linkIsUp("/blog/wisp-training-small-tax-office") && (
+                  <>
+                    {" "}To cover it with your other topics, use our{" "}
+                    <TextLink href="/blog/wisp-training-small-tax-office">30-minute training agenda</TextLink>.
+                  </>
+                )}
               </P>
             </>
           ),

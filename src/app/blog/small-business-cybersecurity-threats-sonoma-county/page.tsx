@@ -2,6 +2,7 @@ import { TextLink } from "@/components/compliance";
 import { FTC_OFFICES, HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, H, List, Numbered, P, Src, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "small-business-cybersecurity-threats-sonoma-county";
@@ -18,8 +19,8 @@ export default function Guide() {
           restore one file from your backup and shut off old accounts.
         </>
       }
-      lead="For an owner or office manager who wants to know where to look first. Each part has a fix you can start this week, and a link to the full steps."
-      read="December 27, 2026"
+      lead="For an owner or office manager who wants to know where to look first. Each part has a fix you can start this week."
+      read="December 28, 2026"
       sources={[G.irs4557, G.ftcParts, G.nistPasswords, G.windows10]}
       related={["tax-office-risk-assessment-example", "tax-season-security-checklist", "why-your-business-needs-mfa", "ransomware-protection-small-business"]}
       sections={[
@@ -44,8 +45,14 @@ export default function Guide() {
                     <TextLink href="/blog/new-client-email-scam-tax-preparer">How to answer a new client email</TextLink>
                   </>,
                   <>
-                    Slow down when an email asks for your EFIN papers.{" "}
-                    <TextLink href="/blog/email-asking-for-efin-letter">How to tell if the request is real</TextLink>
+                    Slow down when an email asks for your EFIN papers. Call the company at a number you already have before you send
+                    anything.
+                    {linkIsUp("/blog/email-asking-for-efin-letter") && (
+                      <>
+                        {" "}
+                        <TextLink href="/blog/email-asking-for-efin-letter">How to tell if the request is real</TextLink>
+                      </>
+                    )}
                   </>,
                   "Tell everyone in the office when one comes in. Others may have it too.",
                 ]}
@@ -76,10 +83,12 @@ export default function Guide() {
                   </>,
                 ]}
               />
-              <P>
-                Our guide to <TextLink href="/blog/tax-office-password-rules">password rules for a tax office</TextLink>{" "}
-                covers how often to change them and how to move from a notebook to a manager.
-              </P>
+              {linkIsUp("/blog/tax-office-password-rules") && (
+                <P>
+                  Our guide to <TextLink href="/blog/tax-office-password-rules">password rules for a tax office</TextLink>{" "}
+                  covers how often to change them and how to move from a notebook to a manager.
+                </P>
+              )}
             </>
           ),
         },
@@ -91,8 +100,13 @@ export default function Guide() {
                 Updates fix holes that people already know how to use. Windows 10 is the one to look for. Microsoft ended support
                 on October 14, 2025. Since then a Windows 10 computer gets security fixes only if it&apos;s signed up for
                 Microsoft&apos;s extended updates, and the personal version of that program ends October 12, 2027.{" "}
-                <Cite s={G.windows10} />{" "}
-                <TextLink href="/blog/windows-10-tax-office">How to check yours</TextLink>
+                <Cite s={G.windows10} />
+                {linkIsUp("/blog/windows-10-tax-office") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/windows-10-tax-office">How to check yours</TextLink>
+                  </>
+                )}
               </P>
               <H>What to do</H>
               <List
@@ -125,10 +139,14 @@ export default function Guide() {
                   </>,
                   "Set a lock screen that comes on by itself, on phones too.",
                   "Set up tracking and remote lock now. You usually can't add them once the device is gone.",
-                  <>
-                    Print <TextLink href="/blog/first-day-lost-laptop-suspicious-login">what to do on the first day</TextLink>{" "}
-                    and keep it off the computer.
-                  </>,
+                  linkIsUp("/blog/first-day-lost-laptop-suspicious-login") ? (
+                    <>
+                      Print <TextLink href="/blog/first-day-lost-laptop-suspicious-login">what to do on the first day</TextLink>{" "}
+                      and keep it off the computer.
+                    </>
+                  ) : (
+                    "Write down who to call if one goes missing. Keep that list on paper."
+                  ),
                 ]}
               />
             </>
@@ -148,8 +166,13 @@ export default function Guide() {
                   `Open the user list in email, your ${HEALTH ? "main" : "tax"} software, client portal and cloud storage. Shut off anyone who has left.`,
                   "Change any password they shared with others, including the Wi-Fi.",
                   <>
-                    Put the next look on the calendar. We suggest every three months, and on the last day of anyone who leaves.{" "}
-                    <TextLink href="/blog/seasonal-staff-logins-tax-season">How to handle seasonal logins</TextLink>
+                    Put the next look on the calendar. We suggest every three months, and on the last day of anyone who leaves.
+                    {linkIsUp("/blog/seasonal-staff-logins-tax-season") && (
+                      <>
+                        {" "}
+                        <TextLink href="/blog/seasonal-staff-logins-tax-season">How to handle seasonal logins</TextLink>
+                      </>
+                    )}
                   </>,
                 ]}
               />
@@ -217,8 +240,13 @@ export default function Guide() {
               <List
                 items={[
                   <>
-                    The IRS shows more returns filed under your EFIN than you sent.{" "}
-                    <TextLink href="/blog/efin-shows-too-many-returns">What to do about it</TextLink>
+                    The IRS shows more returns filed under your EFIN than you sent.
+                    {linkIsUp("/blog/efin-shows-too-many-returns") && (
+                      <>
+                        {" "}
+                        <TextLink href="/blog/efin-shows-too-many-returns">What to do about it</TextLink>
+                      </>
+                    )}
                   </>,
                   "Clients receive tax transcripts they didn't ask for.",
                   "People reply to emails you never sent.",
@@ -227,8 +255,18 @@ export default function Guide() {
                 ]}
               />
               <P>
-                The full list is on page 8 of <Src s={G.irs4557} />. If you see one of these, start with{" "}
-                <TextLink href="/blog/first-day-lost-laptop-suspicious-login">the first-day steps</TextLink>.
+                The full list is on page 8 of <Src s={G.irs4557} />.
+              </P>
+              <P>
+                If you see one of these, take that computer off the network, leave it on, and don&apos;t wipe anything. Change your email
+                and tax software passwords from a different device. Then call your insurer and your IT person. Tax offices also have to
+                report within set times, so read{" "}
+                <TextLink href="/blog/tax-office-data-breach-who-to-tell">who to tell, and by when</TextLink>.
+                {linkIsUp("/blog/first-day-lost-laptop-suspicious-login") && (
+                  <>
+                    {" "}The rest is in <TextLink href="/blog/first-day-lost-laptop-suspicious-login">the first-day steps</TextLink>.
+                  </>
+                )}
               </P>
             </>
           ),

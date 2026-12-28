@@ -2,6 +2,7 @@ import { TextLink } from "@/components/compliance";
 import type { Source } from "@/content/compliance/sources";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Checklist, Cite, CopyText, Example, H, List, Named, Numbered, P, Src, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "under-5000-clients-ftc-safeguards";
@@ -42,7 +43,7 @@ F. Anyone else whose personal details we hold, not already counted: [number]
 G. Everyone on file, C plus D plus E plus F: [number]
 
 Result (keep one)
-[ ] G is 4,999 or less. We treat the four parts listed in 314.6 as optional.
+[ ] G is 4,999 or less. We are under the line in 314.6.
 [ ] C is 4,999 or less, but G is 5,000 or more. We treat all four parts as required until an attorney advises us.
 [ ] C is 5,000 or more. All four parts apply to us.
 [ ] We haven't finished, or what we couldn't count could bring G to 5,000. We treat all four parts as required for now.
@@ -140,7 +141,7 @@ export default function Guide() {
               </P>
               <P>
                 The written security plan, often called a WISP, is required on either side of the line.{" "}
-                <TextLink href="/blog/what-is-a-wisp">What a WISP is, and who needs one</TextLink>.
+                <TextLink href="/blog/what-is-a-wisp">What a WISP is, and who needs one</TextLink>
               </P>
             </>
           ),
@@ -444,9 +445,14 @@ export default function Guide() {
                     "A written risk assessment with the rule's three set parts, 314.4(b)(1)",
                     <>
                       Work out what could go wrong with client information and whether your protections are enough. Do it again
-                      from time to time. 314.4(b) and (b)(2). Our{" "}
-                      <TextLink href="/blog/tax-office-risk-assessment-example">risk assessment example</TextLink>{" "}
-                      shows one way.
+                      from time to time. 314.4(b) and (b)(2).
+                      {linkIsUp("/blog/tax-office-risk-assessment-example") && (
+                        <>
+                          {" "}Our{" "}
+                          <TextLink href="/blog/tax-office-risk-assessment-example">risk assessment example</TextLink>{" "}
+                          shows one way.
+                        </>
+                      )}
                     </>,
                   ],
                   [
@@ -505,9 +511,8 @@ export default function Guide() {
                   <>
                     <strong className="text-white">Massachusetts.</strong>{" "}
                     Its rule covers “all persons that own or license personal information about a resident,” such as a name with a
-                    Social Security number. It calls for a written security program that includes “identifying and assessing” risks,
-                    and it has no exemption for a small number of clients. The program may fit the size of your business. If you
-                    have clients there, we&apos;d put your risk assessment in writing.{" "}
+                    Social Security number. It calls for a written security program that includes “identifying and assessing” risks.
+                    If you have clients there, ask an attorney what it means for your office.{" "}
                     <Cite s={S.massachusetts}>17.01 to 17.03</Cite>
                   </>,
                   <>
@@ -518,8 +523,7 @@ export default function Guide() {
                 ]}
               />
               <P>
-                The Massachusetts text doesn&apos;t say how the state treats an office somewhere else. We didn&apos;t check every
-                state. While you have your client list open for the count, write down the states your clients live in, and ask an
+                We didn&apos;t check every state. While you have your client list open for the count, write down the states your clients live in, and ask an
                 attorney what those states add.
               </P>
             </>
@@ -555,8 +559,12 @@ export default function Guide() {
                   body: (
                     <>
                       You can skip continuous monitoring and penetration tests. You still have to check regularly that your protections work.{" "}
-                      <Cite s={G.ftcParts}>314.4(d)(1)</Cite>{" "}
-                      Here are <TextLink href="/blog/penetration-test-small-tax-office">five tests you can do yourself</TextLink>.
+                      <Cite s={G.ftcParts}>314.4(d)(1)</Cite>
+                      {linkIsUp("/blog/penetration-test-small-tax-office") && (
+                        <>
+                          {" "}Here are <TextLink href="/blog/penetration-test-small-tax-office">five tests you can do yourself</TextLink>.
+                        </>
+                      )}
                     </>
                   ),
                 },
@@ -577,8 +585,13 @@ export default function Guide() {
                       <Src s={G.irsTemplate} />{" "}
                       doesn&apos;t mention the 5,000 line. If you started from it, look for promises about monitoring and
                       testing that you don&apos;t keep. Change them to what your office really does,
-                      and make sure that still includes regular checks. See{" "}
-                      <TextLink href="/blog/publication-4557-5708-and-the-ftc-rule">where the IRS booklets differ from the rule</TextLink>.
+                      and make sure that still includes regular checks.
+                      {linkIsUp("/blog/publication-4557-5708-and-the-ftc-rule") && (
+                        <>
+                          {" "}See{" "}
+                          <TextLink href="/blog/publication-4557-5708-and-the-ftc-rule">where the IRS booklets differ from the rule</TextLink>.
+                        </>
+                      )}
                     </>
                   ),
                 },
@@ -599,12 +612,16 @@ export default function Guide() {
                 to serve that client. There are exceptions. You can keep what you need for business or another legitimate
                 purpose, what a law says to keep, and what can&apos;t reasonably be separated out.{" "}
                 <Cite s={G.ftcParts}>314.4(c)(6)</Cite>{" "}
-                Our <TextLink href="/blog/how-long-tax-preparers-keep-client-files">record-by-record table</TextLink>{" "}
-                shows how long to keep each paper.
+                {linkIsUp("/blog/how-long-tax-preparers-keep-client-files") && (
+                  <>
+                    Our <TextLink href="/blog/how-long-tax-preparers-keep-client-files">record-by-record table</TextLink>{" "}
+                    shows how long to keep each paper.
+                  </>
+                )}
               </P>
               <P>
-                Look there before you shred or delete. Some periods don&apos;t start on the filing date, and some states ask for
-                longer. If there&apos;s an open audit, complaint or lawsuit, ask an attorney first.
+                Check how long you have to keep each kind of record before you shred or delete. Some periods don&apos;t start on the
+                filing date, and some states ask for longer. If there&apos;s an open audit, complaint or lawsuit, ask an attorney first.
               </P>
               <H>When someone comes off the count</H>
               <P>

@@ -3,6 +3,7 @@ import type { Source } from "@/content/compliance/sources";
 import { FTC_OFFICES, HEALTH, TAX_OR_HEALTH } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, Example, H, List, Named, Numbered, P, Src, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "google-workspace-vs-microsoft-365-small-business";
@@ -42,7 +43,7 @@ export default function Guide() {
   return (
     <GuidePage
       slug={SLUG}
-      read="December 27, 2026"
+      read="December 28, 2026"
       answer={
         <>
           Both can work for a small {TAX_OR_HEALTH}{" "}office, and the list prices match. Choose Microsoft if you live in Excel and
@@ -52,7 +53,7 @@ export default function Guide() {
       }
       lead={`For a small ${TAX_OR_HEALTH} office picking its email, calendar and shared files, or thinking of switching.`}
       sources={[
-        G.googlePrices, S.googleBilling, G.microsoftPrices, S.microsoftWhat, S.microsoftSecurity,
+        G.googlePrices, S.googleBilling, G.microsoftPrices, G.microsoftPlans, S.microsoftWhat, S.microsoftSecurity,
         ...(HEALTH ? [G.googleHipaa, G.microsoftHipaa] : []),
         G.googleTwoStep, G.microsoftTwoStep, S.googleOutside, S.microsoftOutside, S.googleForward, S.microsoftForward,
         S.microsoftEncrypt, S.googleSmime, S.googleExtra, S.microsoftAudit, S.gmailPop, G.ftcParts,
@@ -65,7 +66,7 @@ export default function Guide() {
           body: (
             <>
               <P>
-                These are United States list prices for each person, each month, before tax. We checked them on December 27, 2026.
+                These are United States list prices for each person, each month, before tax. We checked them on December 28, 2026.
               </P>
               <Table
                 caption="List prices by plan"
@@ -89,8 +90,12 @@ export default function Guide() {
                     Google&apos;s prices are for a one-year commitment. If you cancel early, you still owe the rest. Its Flexible plan
                     costs more, but you can add or drop people any month, which may suit seasonal help. <Cite s={S.googleBilling} />
                   </>,
-                  "On the day we looked, Google was offering new customers up to half off for the first three months. Compare the full price, because that's what you'll pay after that.",
-                  "Microsoft's price notice doesn't say how long you have to sign up for. Ask before you buy.",
+                  "Google was offering new customers a discount for the first three months when we looked. Compare the full price, because that's what you'll pay after that.",
+                  <>
+                    Microsoft&apos;s plan page sells a yearly subscription that renews by itself. When we looked, it was showing
+                    Standard and Premium bundled with Copilot, its AI assistant, at $23.50 and $32. If you don&apos;t want Copilot, ask for
+                    the plan without it. <Cite s={G.microsoftPlans} />
+                  </>,
                 ]}
               />
               <Example title="What a made-up office of four would pay">
@@ -134,9 +139,13 @@ export default function Guide() {
           body: (
             <>
               <P>
-                That&apos;s a separate question, and for tax offices it has its own guide:{" "}
-                <TextLink href="/blog/client-tax-files-in-google-drive-or-dropbox">client tax files in Google Drive, Dropbox or OneDrive</TextLink>.
-                The short answer is yes, in a business account that&apos;s set up with care.
+                We think so, in a business account that&apos;s set up with care.
+                {linkIsUp("/blog/client-tax-files-in-google-drive-or-dropbox") && (
+                  <>
+                    {" "}The full answer for tax offices is in{" "}
+                    <TextLink href="/blog/client-tax-files-in-google-drive-or-dropbox">client tax files in Google Drive, Dropbox or OneDrive</TextLink>.
+                  </>
+                )}
               </P>
               <P>
                 For {FTC_OFFICES}{" "}offices, the FTC rule asks for a second login step, limits on who can open what, and a contract
@@ -155,8 +164,13 @@ export default function Guide() {
                   <>You want to stop sign-ins from computers the office doesn&apos;t own. Microsoft puts those rules in Premium. Google lists them under Enterprise, which has no posted price. <Cite s={[S.microsoftSecurity, G.googlePrices]} /></>,
                   <>
                     You want to send encrypted email from Outlook. Microsoft includes it in Premium. Google doesn&apos;t list its
-                    extra email encryption for any Business plan. <Cite s={[S.microsoftEncrypt, S.googleSmime, S.googleExtra]} />{" "}
-                    <TextLink href="/blog/send-encrypted-email-outlook-gmail">How to send one, and what to use instead</TextLink>.
+                    extra email encryption for any Business plan. <Cite s={[S.microsoftEncrypt, S.googleSmime, S.googleExtra]} />
+                    {linkIsUp("/blog/send-encrypted-email-outlook-gmail") && (
+                      <>
+                        {" "}
+                        <TextLink href="/blog/send-encrypted-email-outlook-gmail">How to send one, and what to use instead</TextLink>
+                      </>
+                    )}
                   </>,
                   "You need to keep and search the whole office's old email. At Google, that's Vault, in Business Plus. Ask Microsoft what each of its plans has.",
                 ]}
@@ -242,8 +256,13 @@ export default function Guide() {
                     body: (
                       <>
                         It shows who opened or changed a file, and it isn&apos;t on by default for the Business plans.{" "}
-                        <Cite s={S.microsoftAudit} />{" "}
-                        <TextLink href="/blog/who-opened-client-return-activity-log">How to turn it on and test it</TextLink>.
+                        <Cite s={S.microsoftAudit} />
+                        {linkIsUp("/blog/who-opened-client-return-activity-log") && (
+                          <>
+                            {" "}
+                            <TextLink href="/blog/who-opened-client-return-activity-log">How to turn it on and test it</TextLink>
+                          </>
+                        )}
                       </>
                     ),
                   },
@@ -253,8 +272,13 @@ export default function Guide() {
                       <>
                         Choose who can use them, and for what.{" "}
                         <TextLink href="/blog/ai-for-professional-services-sonoma-county">AI tools and client tax information</TextLink>{" "}
-                        explains what a tax office has to think about first.{" "}
-                        <TextLink href="/blog/turn-off-ai-in-acrobat-windows-gmail">Where the switches are</TextLink>.
+                        explains what a tax office has to think about first.
+                        {linkIsUp("/blog/turn-off-ai-in-acrobat-windows-gmail") && (
+                          <>
+                            {" "}
+                            <TextLink href="/blog/turn-off-ai-in-acrobat-windows-gmail">Where the switches are</TextLink>
+                          </>
+                        )}
                       </>
                     ),
                   },
@@ -279,7 +303,7 @@ export default function Guide() {
               <P>Do it in a slow week, and never between January and the April deadline. This is the order we&apos;d use:</P>
               <Numbered
                 items={[
-                  { title: "List what has to move", body: <p>Email, calendars, contacts, shared folders, and any website form or scanner that sends email. <TextLink href="/blog/scan-to-email-tax-office">Why scanners stop sending</TextLink>.</p> },
+                  { title: "List what has to move", body: <p>Email, calendars, contacts, shared folders, and any website form or scanner that sends email. Test each of those after the move.</p> },
                   { title: "Set up the new account safely first", body: <p>Do the settings above before any client information goes in.</p> },
                   { title: "Move one person and check", body: <p>Look for old email, folders, and next month&apos;s appointments.</p> },
                   { title: "Move everyone, then check who can open what", body: <p>Sharing permissions are the easiest part to get wrong. Open the top client folder and read its list of people.</p> },

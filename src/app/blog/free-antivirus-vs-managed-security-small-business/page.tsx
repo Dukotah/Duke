@@ -3,6 +3,7 @@ import { FTC_OFFICES, HEALTH, TAX_ONLY } from "@/content/compliance/open";
 import type { Source } from "@/content/compliance/sources";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, CopyText, Example, H, List, Numbered, P, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "free-antivirus-vs-managed-security-small-business";
@@ -54,8 +55,8 @@ export default function Guide() {
         </>
       }
       lead="For small offices wondering whether to pay for antivirus. Here are five settings to check first, and the point where a paid product starts to help."
-      read="December 27, 2026"
-      sources={[G.irs4557, G.ftcParts, G.ftcExempt, ...(HEALTH ? [G.hipaaRisk] : []), ...Object.values(S)]}
+      read="December 28, 2026"
+      sources={[G.irs4557, G.ftcParts, G.ftcExempt, G.windows10, ...(HEALTH ? [G.hipaaRisk] : []), ...Object.values(S)]}
       related={["wisp-log-and-records-to-keep", "windows-10-tax-office", "encrypt-tax-office-computer", "what-is-managed-it-support"]}
       sections={[
         {
@@ -88,12 +89,9 @@ export default function Guide() {
           body: (
             <>
               <P>
-                Click Start, type Windows Security and open it. The first four are under “Virus &amp; threat protection.” Do this on
-                every computer. It takes about five minutes each, by our estimate.
-              </P>
-              <P>
-                The first four are for Microsoft&apos;s own antivirus. If this screen names a different product, open that product and
-                check that it&apos;s on, paid up and updating.
+                Click Start, type Windows Security and open it. The first four are under “Virus &amp; threat protection,” and they&apos;re
+                for Microsoft&apos;s own antivirus. If the screen names a different product, open that one and check that it&apos;s on, paid up and
+                updating. Do this on every computer. It takes about five minutes each, by our estimate.
               </P>
               <Numbered
                 items={[
@@ -149,8 +147,8 @@ export default function Guide() {
               </P>
               <P>
                 If any computer runs Windows 10, first check{" "}
-                <TextLink href="/blog/windows-10-tax-office">whether it still gets security updates</TextLink>. Antivirus
-                doesn&apos;t fix holes in Windows itself.
+                <TextLink href="/blog/windows-10-tax-office">whether it still gets security updates</TextLink>. Regular support ended
+                October 14, 2025, and antivirus doesn&apos;t fix holes in Windows itself. <Cite s={G.windows10} />
               </P>
             </>
           ),
@@ -164,10 +162,9 @@ export default function Guide() {
                 a second product usually swaps your protection instead of doubling it. <Cite s={[S.virus, S.two]} />
               </P>
               <P>
-                Microsoft says its own antivirus can come back on by itself when the other product expires or is removed. Don&apos;t
-                assume it did. On the day a trial or subscription ends, open Windows Security and see which product is protecting the
-                computer. If it&apos;s the expired one, renew it or remove it. Then check the five settings above.{" "}
-                <Cite s={S.two} />
+                When the other product expires or you remove it, don&apos;t assume Microsoft&apos;s came back on. Open Windows Security that
+                day and see which product is protecting the computer. If it&apos;s the expired one, renew it or remove it. Then check the
+                five settings above.
               </P>
             </>
           ),
@@ -220,8 +217,13 @@ export default function Guide() {
                     <>
                       The FTC rule asks for continuous monitoring, or a penetration test every year and a vulnerability check every
                       six months. It doesn&apos;t say whether antivirus alone counts. Offices with fewer than 5,000 don&apos;t have to do this part.{" "}
-                      <Cite s={G.ftcParts}>314.4(d)(2)</Cite> <Cite s={G.ftcExempt} />{" "}
-                      <TextLink href="/blog/penetration-test-small-tax-office">What a penetration test is</TextLink>
+                      <Cite s={G.ftcParts}>314.4(d)(2)</Cite> <Cite s={G.ftcExempt} />
+                      {linkIsUp("/blog/penetration-test-small-tax-office") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/penetration-test-small-tax-office">What a penetration test is</TextLink>
+                        </>
+                      )}
                     </>,
                   ],
                   ["Someone has to respond at night and on weekends", "A company that watches around the clock. We don't offer that"],

@@ -2,6 +2,7 @@ import { TextLink } from "@/components/compliance";
 import type { Source } from "@/content/compliance/sources";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Checklist, Cite, CopyText, Example, H, List, Named, Numbered, P, Src, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "tax-office-data-breach-who-to-tell";
@@ -70,38 +71,6 @@ ____________
 
 Paper copies are kept: [place in the office] and [place outside the office]`;
 
-const CLIENT_NOTICE = `[Office name]
-[Address, phone, email]
-
-Date: [date of this letter]
-
-NOTICE OF DATA BREACH
-
-Dear [name],
-
-What Happened?
-On [date we found out], we learned that [plain description, such as: someone got into one of our email accounts]. [If you know when: This happened on (date, estimated date or range of dates).] [Only if true: Law enforcement asked us to wait before sending this letter.]
-
-What Information Was Involved?
-The information that was taken, or that we believe was taken, includes your [list each type, such as: name, Social Security number, bank account number].
-
-What We Are Doing.
-[What you've done, such as: closed the account, brought in a security company, told the IRS.] [The identity theft help you're offering, how long it lasts, what it covers and exactly how to sign up.]
-
-What You Can Do.
-Ask the IRS for an Identity Protection PIN. It helps stop someone else from filing a tax return with your number. Go to IRS.gov and search for "IP PIN." [If the online tool is still down for maintenance, say so here.]
-Place a free fraud alert or credit freeze with the credit bureaus:
-Equifax: [toll-free number and mailing address]
-Experian: [toll-free number and mailing address]
-TransUnion: [toll-free number and mailing address]
-Visit IdentityTheft.gov for more steps.
-
-Other Important Information.
-[How you'll contact people from now on, such as: We will only write to you by mail about this. We won't call or email to ask for your Social Security number.]
-
-For More Information.
-Call [name] at [number], [days and hours].`;
-
 export default function Guide() {
   return (
     <GuidePage
@@ -115,8 +84,13 @@ export default function Guide() {
       lead={
         <>
           This is for a small tax office with a hacked mailbox, a stolen laptop or files sent to the wrong place. It covers who to
-          tell. For what to do with the device or the account itself, start with{" "}
-          <TextLink href="/blog/first-day-lost-laptop-suspicious-login">our first-day guide</TextLink>.
+          tell, and by when.
+          {linkIsUp("/blog/first-day-lost-laptop-suspicious-login") && (
+            <>
+              {" "}For what to do with the device or the account itself, start with{" "}
+              <TextLink href="/blog/first-day-lost-laptop-suspicious-login">our first-day guide</TextLink>.
+            </>
+          )}
         </>
       }
       read="December 27, 2026"
@@ -136,8 +110,12 @@ export default function Guide() {
           body: (
             <>
               <P>
-                Use a phone, and don&apos;t send anything from an account that might be broken into. Before the first call, write down
-                the day and time someone noticed. Several deadlines run from that day.
+                Stop it from getting worse first. Take an affected computer off the network, but leave it on and don&apos;t delete or
+                wipe anything. If it&apos;s an account, change the password from a clean device and sign out every other device.
+              </P>
+              <P>
+                Then use a phone. Don&apos;t send anything from an account that might be broken into. Write down the day and time someone
+                noticed before the first call, because deadlines can run from that day.
               </P>
               <Numbered
                 items={[
@@ -260,7 +238,7 @@ export default function Guide() {
                     <><strong>Wednesday, March 3.</strong>{" "}Their IT company confirms that someone opened client returns in the mailbox.</>,
                     <><strong>Thursday, March 4.</strong>{" "}The last day to tell the IRS. The owner had already called on Tuesday, because she believed returns were exposed.</>,
                     <><strong>Monday, March 22.</strong>{" "}The office mails letters to all 640 people, after the attorney checks the rules for the 20 who live elsewhere.</>,
-                    <><strong>Wednesday, March 31.</strong>{" "}The last day for the FTC form and the California letters, counting 30 days from March 1. The office counts from the day the receptionist noticed, which is the safest reading.</>,
+                    <><strong>Wednesday, March 31.</strong>{" "}The last day for the FTC form and the California letters, counting 30 days from March 1. The office counts from the day the receptionist noticed, not the day the IT company confirmed it.</>,
                     <><strong>Tuesday, April 6.</strong>{" "}The last day to send the Attorney General a sample letter, 15 days after mailing.</>,
                   ]}
                 />
@@ -279,7 +257,7 @@ export default function Guide() {
               </P>
               <P>
                 What counts is broad: “an event that can result in an unauthorized disclosure, misuse, modification, or destruction
-                of taxpayer information.” By those words, the thief doesn&apos;t have to have used the information yet.
+                of taxpayer information.” It says “can result,” so don&apos;t wait to see whether anyone uses the information.
               </P>
               <Table
                 caption="How each kind of office reports to the IRS"
@@ -390,17 +368,28 @@ export default function Guide() {
               <P>
                 Also check how many returns the IRS shows for your EFIN this year.{" "}
                 <TextLink href="/blog/efin-shows-too-many-returns">More than you sent</TextLink>{" "}can mean someone else is filing with
-                it. If your software or IRS screen already says dropped or inactive,{" "}
-                <TextLink href="/blog/efin-dropped-or-inactive">see what each word means</TextLink>.
+                it.
+                {linkIsUp("/blog/efin-dropped-or-inactive") && (
+                  <>
+                    {" "}If your software or IRS screen already says dropped or inactive,{" "}
+                    <TextLink href="/blog/efin-dropped-or-inactive">see what each word means</TextLink>.
+                  </>
+                )}
               </P>
               <P>
                 The IRS tells offices to work out how the thief got in, and fix it, before they go back to preparing returns and get
                 a new EFIN. Keep the repair notes from your IT person. <Cite s={G.irs4557}>Publication 4557, page 12</Cite>
               </P>
               <P>
-                Then list the clients with a due date coming up. <TextLink href="/blog/efin-dropped-or-inactive#if-returns-are-due-now">How to get those returns filed on
-                time</TextLink>. Don&apos;t borrow another office&apos;s EFIN. The IRS bars sharing them.{" "}
+                Then list the clients with a due date coming up. Don&apos;t borrow another office&apos;s EFIN. The IRS bars sharing them.{" "}
                 <Cite s={G.irs3112}>Publication 3112, page 9</Cite>
+                {linkIsUp("/blog/efin-dropped-or-inactive") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/efin-dropped-or-inactive#if-returns-are-due-now">How to get those returns filed on
+                    time</TextLink>
+                  </>
+                )}
               </P>
             </>
           ),
@@ -540,9 +529,8 @@ export default function Guide() {
                 get a copy.
               </P>
               <P>
-                The form shows an expiration date of December 31, 2026, in the copy we read, which was saved on December 6. That&apos;s when
-                its federal approval runs out, and the FTC has asked for three more years. <Cite s={[S.ftcForm, S.ftcNotice]} />{" "}The page may look different when you open
-                it. The 30-day limit is in the rule itself, so don&apos;t wait for a new version.
+                The form may show an old expiration date at the top, or look different when you open it. The 30-day limit is in the
+                rule itself, so don&apos;t wait for a new version.
               </P>
               <P>
                 The FTC may make your report public. Don&apos;t put client names or the details of a weak spot in the summary. If police say in writing that going public would hurt their investigation, the form has a box to ask for a delay in publishing. Your own deadline stays the same.{" "}
@@ -572,9 +560,9 @@ export default function Guide() {
                     body: (
                       <>
                         A first name or initial and a last name, together with something like a Social Security number, taxpayer ID
-                        number, driver&apos;s license number, medical information, or a bank account number with any code needed to
-                        get into the account. An email address with its password also counts. Nearly every tax return has a name and a Social
-                        Security number together.
+                        number, driver&apos;s license number, or a bank account number with any code needed to get into the account. An
+                        email address with its password also counts, and the law lists more. Nearly every tax return has a name and a
+                        Social Security number together. <Cite s={G.caBreachLaw}>1798.82(h)</Cite>
                       </>
                     ),
                   },
@@ -602,10 +590,14 @@ export default function Guide() {
                     body: (
                       <>
                         If you keep data that belongs to another business, you must tell that business immediately after you discover
-                        the breach. Payroll you run for an employer may fall here. Ask your attorney who then tells the workers. If W-2s went to a
-                        scammer,{" "}
-                        <TextLink href="/blog/w2-email-scam-payroll-clients">start with these steps</TextLink>.{" "}
-                        <Cite s={G.caBreachLaw}>1798.82(b)</Cite>
+                        the breach. <Cite s={G.caBreachLaw}>1798.82(b)</Cite>{" "}Payroll you run for an employer may fall here. Ask your
+                        attorney who then tells the workers.
+                        {linkIsUp("/blog/w2-email-scam-payroll-clients") && (
+                          <>
+                            {" "}If W-2s went to a scammer,{" "}
+                            <TextLink href="/blog/w2-email-scam-payroll-clients">start with these steps</TextLink>.
+                          </>
+                        )}
                       </>
                     ),
                   },
@@ -633,11 +625,22 @@ export default function Guide() {
           body: (
             <>
               <P>
-                California sets the title, the headings and the smallest type size, which is 10 point. The layout below follows the
-                law&apos;s own form. Fill in the brackets, take out what isn&apos;t true, and have your attorney read it before it
-                goes out. Other states may want something different. <Cite s={G.caBreachLaw}>Civil Code 1798.82(d)</Cite>
+                Have your attorney write or approve it. California sets the title, “Notice of Data Breach,” the headings, and the
+                smallest type size, which is 10 point. It has to be in plain language. The law prints a blank form with these headings.
+                Other states may want something different. <Cite s={G.caBreachLaw}>Civil Code 1798.82(d)</Cite>
               </P>
-              <CopyText title="Notice to California clients" text={CLIENT_NOTICE} />
+              <Table
+                caption="The headings California requires, and what to gather for your attorney"
+                head={["Heading", "What to gather"]}
+                body={[
+                  ["At the top", "Your office's name and contact information, and the date of the letter."],
+                  ["What Happened?", "A general description of the breach. The date it happened, an estimate or a range, if you can work it out. Whether law enforcement asked you to wait."],
+                  ["What Information Was Involved?", "A list of the types of personal information, such as names, Social Security numbers and bank account numbers."],
+                  ["What We Are Doing", "What you've done since, and any identity theft help you're offering, with everything a person needs to sign up."],
+                  ["What You Can Do", "The credit bureaus' toll-free numbers and addresses, if Social Security or driver's license numbers were exposed. The law lets you add advice, such as how to get an IRS Identity Protection PIN."],
+                  ["For More Information", "A phone number or a website, and who will answer."],
+                ]}
+              />
               <List
                 items={[
                   <>
@@ -647,10 +650,8 @@ export default function Guide() {
                     insurer if the policy pays for it.
                   </>,
                   <>
-                    <strong>Credit bureau numbers.</strong>{" "}The law asks for their toll-free numbers and addresses when Social
-                    Security or driver&apos;s license numbers were exposed.{" "}
-                    <Src s={G.irsDataTheft}>The IRS page</Src>{" "}and <Src s={G.ftcBreachGuide}>the FTC guide</Src>{" "}list different
-                    numbers for Equifax and TransUnion. Check each bureau&apos;s own site before you print.
+                    <strong>Credit bureau numbers.</strong>{" "}Check each bureau&apos;s own site before you print. Lists on other sites
+                    can be out of date.
                   </>,
                   <>
                     <strong>The IRS PIN.</strong>{" "}The online tool for getting an IP PIN is down for maintenance until mid-January
@@ -751,7 +752,7 @@ export default function Guide() {
                 attorney and the liaison whether to report it. The IRS definition makes no exception for one client.
               </P>
               <P>
-                If you decide a notice isn&apos;t needed, write down why, who decided and the date. Keep the evidence with it.
+                If you and your attorney decide a notice isn&apos;t needed, write down why and the date. Keep the evidence with it.
               </P>
             </>
           ),

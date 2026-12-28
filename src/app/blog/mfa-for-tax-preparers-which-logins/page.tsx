@@ -2,6 +2,7 @@ import { TextLink } from "@/components/compliance";
 import type { Source } from "@/content/compliance/sources";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Checklist, Cite, CopyText, Example, H, List, Named, Numbered, P, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "mfa-for-tax-preparers-which-logins";
@@ -67,41 +68,11 @@ const WORKSHEET = [
 
 const PLAN_LINE = `Everyone who signs in to a system that holds client information, or that connects to one, proves who they are in at least two different ways, such as a password and a security key. This applies in the office and away from it. It covers staff, seasonal help, our IT person and clients who use our portal. [Name], our Qualified Individual, keeps the list of logins and checks it every [number] months. Any exception is approved in writing by our Qualified Individual before it is used, and is kept with this plan.`;
 
-const APPROVAL = `Approval of a different access control
-16 CFR 314.4(c)(5)
-
-Firm: [firm name]
-System: [program or device, and where it is]
-Client information it holds or can reach: [describe]
-Who uses it: [names]
-
-Why a second step can't be used here: [what you tried, what the maker told you, and the date]
-
-What we use instead:
-1. [control]
-2. [control]
-3. [control]
-
-Why this protects the system at least as well as a second step:
-If someone steals the password, they still can't get in because [reason].
-If someone tries from outside the office, they are stopped by [reason].
-If someone sits down at the computer, they are stopped by [reason].
-
-How we tested it, and the result: [what you did, who did it, date]
-
-This approval ends on [date], or sooner if the system, the people using it or the controls change.
-
-I am the Qualified Individual for [firm name]. I reviewed the controls above and approve their use for this system only.
-
-Name: [name]
-Signature: ____________________
-Date: [date]`;
-
 export default function Guide() {
   return (
     <GuidePage
       slug={SLUG}
-      read="December 27, 2026"
+      read="December 28, 2026"
       answer={
         <>
           Every login that reaches client information, or connects to something that does. That includes email, cloud storage and
@@ -109,7 +80,7 @@ export default function Guide() {
           writing by the person who runs your security plan.
         </>
       }
-      lead="This is for small offices that prepare tax returns for pay. It has a worksheet for 12 common logins, and wording for the written exception if you truly need one."
+      lead="This is for small offices that prepare tax returns for pay. It has a worksheet for 12 common logins, and explains the written exception."
       sources={[
         G.ftcParts, G.safeguardsWho, G.ftcExempt, G.ftcRulemaking, G.irs4557, G.irsTemplate, S.irsRelease,
         G.nistPasswords, G.cisaRansomware, S.drake, S.drakeSetup, S.drakeTimeout, S.intuit, S.lacerte, S.msTexts,
@@ -170,7 +141,7 @@ export default function Guide() {
               />
               <P>
                 The Qualified Individual is the person in charge of your written security plan, or WISP. In a one-person office
-                that&apos;s often you. <TextLink href="/blog/what-is-a-wisp">What a WISP is, and who needs one</TextLink>.
+                that&apos;s often you. <TextLink href="/blog/what-is-a-wisp">What a WISP is, and who needs one</TextLink>
               </P>
             </>
           ),
@@ -208,7 +179,7 @@ export default function Guide() {
               </P>
               <P>
                 To turn a second step on, use <TextLink href="/blog/why-your-business-needs-mfa">our setup guide</TextLink>. Start
-                with email, because it can often be used to reset your other passwords. If someone has no smartphone, there are{" "}
+                with email, because it can often be used to reset your other passwords. If someone has no smartphone, a security key works, and there are{" "}
                 <TextLink href="/blog/second-step-without-a-smartphone">other ways to do it</TextLink>.
               </P>
             </>
@@ -263,9 +234,9 @@ export default function Guide() {
           body: (
             <>
               <P>
-                Working alone isn&apos;t an exception, and neither is being tired of codes. The rule allows it only when something
-                reasonably equivalent or stronger is in place and your Qualified Individual has approved it in writing. In a
-                one-person office you&apos;d be approving it for yourself, and the test is the same.
+                We&apos;d leave it on. Working alone isn&apos;t an exception, and neither is being tired of codes. The rule allows it only
+                when something reasonably equivalent or stronger is in place and your Qualified Individual has approved it in
+                writing. It doesn&apos;t say how that works when you&apos;d be approving it for yourself, so ask an attorney first.
               </P>
               <H>What the settings do</H>
               <List
@@ -297,7 +268,7 @@ export default function Guide() {
                     rules.” That release doesn&apos;t mention the written exception, and the IRS now marks it as historical. <Cite s={S.irsRelease} />
                   </>,
                   <>
-                    The rule itself has the exception, and the rule is what counts. <Cite s={G.ftcParts}>314.4(c)(5)</Cite>
+                    The rule itself has the written exception. <Cite s={G.ftcParts}>314.4(c)(5)</Cite>
                   </>,
                   <>
                     Drake, writing about its own product, says preparers with safeguards that meet or exceed the requirement may
@@ -307,8 +278,8 @@ export default function Guide() {
                 ]}
               />
               <P>
-                So a switch in the program that lets you turn it off isn&apos;t permission to do it. For nearly every small office,
-                leaving it on is less work than proving something else is as strong.
+                So a switch in the program that lets you turn it off isn&apos;t permission to do it. For a small office, leaving it on
+                is less work than proving something else is as strong. If you still want to turn it off, ask an attorney before you do.
               </P>
               <H>Ways to see fewer codes without turning it off</H>
               <List
@@ -337,7 +308,7 @@ export default function Guide() {
               <P>
                 The rule has no form for this and no list of controls that pass. It asks for controls that are reasonably
                 equivalent or more secure, and approval in writing by the Qualified Individual. The five things below are our
-                suggestion for what to write down:
+                suggestion for what to write down. Have an attorney read it before you rely on it.
               </P>
               <Numbered
                 items={[
@@ -348,17 +319,17 @@ export default function Guide() {
                   { title: "An end date", body: <p>The rule doesn&apos;t set one. We suggest a year at most.</p> },
                 ]}
               />
-              <CopyText title="Sample approval of an exception" text={APPROVAL} />
               <P>
-                Signing this doesn&apos;t make a weak control strong. If you can&apos;t finish the line “they still can&apos;t get in
-                because,” you don&apos;t have an exception. Turn the second step on, or stop using that system for client files.
+                Signing something doesn&apos;t make a weak control strong. If you can&apos;t say what stops a person who has the
+                password, turn the second step on, or stop using that system for client files.
               </P>
               <Example title="Two made-up requests">
                 <P>
-                  <strong className="text-white">Worth writing up.</strong>{" "}An office keeps an old tax program to look up past
+                  <strong className="text-white">Worth taking to an attorney.</strong>{" "}An office keeps an old tax program to look up past
                   returns. The maker has no second step for it. The program and its files are on one encrypted computer with no remote access.
                   Nobody can open that computer without a security key and a PIN. A stolen program password is no use without the
-                  key, and the owner tested that. The owner writes this down, signs it and sets an end date.
+                  key, and the owner tested that. The owner writes this down with an end date, and an attorney reads it before the
+                  owner signs.
                 </P>
                 <P>
                   <strong className="text-white">Not enough.</strong>{" "}An office wants to turn off codes in its online tax software
@@ -366,8 +337,7 @@ export default function Guide() {
                   in from anywhere. The second step stays on.
                 </P>
                 <P>
-                  The first one is our view of a reasonable case. No agency has approved it. If a lot depends on your exception, have
-                  an attorney read it.
+                  These are our examples. No agency has approved the first one.
                 </P>
               </Example>
             </>
@@ -410,7 +380,7 @@ export default function Guide() {
                 regardless of size.” <Cite s={G.irs4557}>Publication 4557, page 13</Cite>
               </P>
               <P>
-                <TextLink href="/blog/under-5000-clients-ftc-safeguards">How to count to 5,000, and what you can skip</TextLink>.
+                <TextLink href="/blog/under-5000-clients-ftc-safeguards">How to count to 5,000, and what you can skip</TextLink>
               </P>
               <H>Fix this line if you used the IRS sample plan</H>
               <P>
@@ -442,15 +412,19 @@ export default function Guide() {
                 ]}
               />
               <P>
-                A password on the PDF itself isn&apos;t a second step. It&apos;s one more thing you know.{" "}
-                <TextLink href="/blog/password-protect-tax-return-pdf">What a PDF password does do</TextLink>.
+                A password on the PDF itself isn&apos;t a second step. It&apos;s one more thing you know.
+                {linkIsUp("/blog/password-protect-tax-return-pdf") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/password-protect-tax-return-pdf">What a PDF password does do</TextLink>
+                  </>
+                )}
               </P>
               <H>What isn&apos;t settled: one computer that isn&apos;t connected to anything</H>
               <P>
-                The rule doesn&apos;t say how it applies to a single stand-alone computer. The wording points toward yes: a computer
-                with client files on it contains customer information, and the IRS has said a second step “should be used to secure
-                client information on” a tax preparer&apos;s computer or network. <Cite s={S.irsRelease} />{" "}We found no FTC
-                statement about this exact case. The same question comes up for a phone or tablet with client files on it.
+                The rule doesn&apos;t say how it applies to a single stand-alone computer, and we found no FTC statement about it. The
+                IRS has said a second step “should be used to secure client information on” a tax preparer&apos;s computer or
+                network. <Cite s={S.irsRelease} />
               </P>
               <P>
                 Our suggestion is to add a second step there too. On Windows, ask your IT person about a security key or Windows
@@ -462,12 +436,16 @@ export default function Guide() {
                 second step.
               </P>
               <P>
-                If you decide not to, treat it like any other exception: write down what protects the computer instead, and have your
-                Qualified Individual approve it. An attorney can tell you whether your reasoning holds up.
+                If you don&apos;t want to, ask an attorney how the rule applies to that computer.
               </P>
               <P>
-                Encryption is a separate job. It protects the files if the computer is stolen.{" "}
-                <TextLink href="/blog/encrypt-tax-office-computer">How to check that it&apos;s on</TextLink>.
+                Encryption is a separate job. It protects the files if the computer is stolen.
+                {linkIsUp("/blog/encrypt-tax-office-computer") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/encrypt-tax-office-computer">How to check that it&apos;s on</TextLink>
+                  </>
+                )}
               </P>
             </>
           ),
@@ -545,8 +523,13 @@ export default function Guide() {
                 opens it could use them. Crop client names out of screenshots. Backup codes belong in a locked drawer or safe.
               </P>
               <P>
-                Check the list again before tax season and whenever you add a program. For January hires, use{" "}
-                <TextLink href="/blog/seasonal-staff-logins-tax-season">the seasonal login guide</TextLink>.
+                Check the list again before tax season and whenever you add a program.
+                {linkIsUp("/blog/seasonal-staff-logins-tax-season") && (
+                  <>
+                    {" "}For January hires, use{" "}
+                    <TextLink href="/blog/seasonal-staff-logins-tax-season">the seasonal login guide</TextLink>.
+                  </>
+                )}
               </P>
             </>
           ),

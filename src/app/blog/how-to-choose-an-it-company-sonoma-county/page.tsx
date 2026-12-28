@@ -1,39 +1,18 @@
 import { TextLink } from "@/components/compliance";
 import { HEALTH, listOpen, MORTGAGE } from "@/content/compliance/open";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
-import { Checklist, Cite, CopyText, Example, H, List, Named, P, Table } from "../_guides/pieces";
+import { Checklist, Cite, Example, H, List, Named, P, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "how-to-choose-an-it-company-sonoma-county";
 export const metadata = guideMetadata(SLUG);
 
-const CONTRACT = `Points for our agreement with [IT company]
-
-1. The work. [IT company] will do the work on the attached list. Anything else needs our written approval and a price first.
-
-2. Who gets in. [IT company] will give us the names of the people who can get into our computers and accounts, and tell us before the list changes. Each person uses their own login with a second step. Nobody shares a login.
-
-3. Protecting client information. [IT company] will put in place and keep up safeguards that protect our clients' information. It will open client files only when the work requires it, and will not copy them to its own systems without our written approval.
-
-4. Tax privacy notice. Before anyone at [IT company] can see information from a client's tax return, we will give that person the written notice required by 26 CFR 301.7216-2(d)(2). [IT company] will send us a signed copy for each person.
-
-5. Where the work is done. Nobody outside the United States will be able to see our client information unless we agree in writing first. Our agreement does not replace any consent our clients have to give.
-
-6. If something goes wrong. [IT company] will call [name and phone number] no later than [24 hours] after it learns that its own systems or ours may have been broken into, even if it doesn't have all the facts.
-
-7. Backups. [IT company] will restore a test file every [three months] and send us the date and the result.
-
-8. Our accounts. Our web address, email, software and backup accounts are in our office's name. We hold an administrator login to each one.
-
-9. Checking. Once a year, [IT company] will answer our questions about these points and show us that they are being done.
-
-10. Leaving. Either side can end this with [30] days' notice. By the last day, [IT company] will hand over every password, recovery key and record, remove its software from our computers, and confirm in writing that it holds none of our client information.`;
-
 export default function Guide() {
   return (
     <GuidePage
       slug={SLUG}
-      lead="You're about to give someone the keys to your office. Here are ten questions to ask, what a good answer sounds like, and points to put in the contract."
+      lead="You're about to give someone the keys to your office. Here are ten questions to ask, what a good answer sounds like, and what to settle in the contract."
       answer={
         <>
           Pick the company that will put three things in writing: who can get into your computers, how soon it would tell you about a
@@ -42,10 +21,10 @@ export default function Guide() {
         </>
       }
       sources={[
-        G.ftcParts, G.safeguardsWho, G.ftcGuide, G.taxExceptions,
+        G.ftcParts, G.safeguardsWho, G.taxExceptions,
         ...(HEALTH ? [G.hipaaRisk, G.hhsVendor] : []),
       ]}
-      read="December 27, 2026"
+      read="December 28, 2026"
       related={[
         "who-can-be-the-qualified-individual",
         "what-should-a-wisp-cost",
@@ -183,35 +162,43 @@ export default function Guide() {
               </P>
               <H>What isn&apos;t settled</H>
               <P>
-                The rule doesn&apos;t say what to do about someone who could see client files but doesn&apos;t mean to open any. We&apos;d
-                give the notice before they get a login. The rule also talks only about equipment and software used to prepare
-                returns. It doesn&apos;t say whether other work fits, such as looking after your email. Ask the attorney who checks
-                the notice.
+                The rule talks only about equipment and software used to prepare returns. It doesn&apos;t say whether other work fits,
+                such as looking after your email. Ask the attorney who checks the notice. We&apos;d give the notice to anyone who could
+                see client files, before they get a login.
               </P>
               <P>
-                The paragraph on contractors doesn&apos;t say whether they can be abroad. It does say a contractor who receives
-                return information counts as a tax return preparer. Other parts of the same rule generally require the client&apos;s
-                consent before a U.S. office sends return information to a preparer in another country.{" "}
-                <Cite s={G.taxExceptions}>301.7216-2(c) and (d)</Cite>{" "}
-                Ask where the company&apos;s help desk is, nights included. If anyone there is outside the United States, talk to an
-                attorney before you give them access.
+                Ask where the company&apos;s help desk is, nights included. The rule generally requires the client&apos;s consent before a
+                U.S. office sends return information to a preparer in another country.{" "}
+                <Cite s={G.taxExceptions}>301.7216-2(c) and (d)</Cite>{" "}If anyone with access is outside the United States, talk to an
+                attorney before you give it to them.
               </P>
             </>
           ),
         },
         {
-          title: "What should be in the contract",
+          title: "What to settle in the contract",
           body: (
             <>
               <P>
-                Most IT companies have their own agreement. Read it beside this list and ask them to add what&apos;s missing. This is
-                our wording, not the government&apos;s, and it isn&apos;t legal advice. Have an attorney look before you sign.
+                Most IT companies have their own agreement. Read it beside this list, ask about anything that&apos;s missing, and have
+                an attorney look before you sign. For a tax office, the FTC rule requires the first one. The rest are our suggestions.
               </P>
-              <CopyText title="Points for an IT agreement" text={CONTRACT} />
-              <P>
-                For tax offices, point 3 comes from the FTC rule and the notice in point 4 comes from the tax privacy rule. Point 9
-                helps with the checking the FTC rule asks you to do. The rest are our suggestions.
-              </P>
+              <Named
+                items={[
+                  {
+                    name: "Protecting client information",
+                    body: <>That they&apos;ll put safeguards in place for it and keep them up. <Cite s={G.ftcParts}>314.4(f)(2)</Cite></>,
+                  },
+                  { name: "Tax privacy notice", body: "That each person who could see return information gets the notice first, and how you'll keep a record of it." },
+                  { name: "Who gets in, and from where", body: "The names, a login and second step for each, how you hear about changes, and whether anyone works outside the United States." },
+                  { name: "Break-ins", body: "How many hours they have to call you if their systems or yours may have been broken into, and who they call." },
+                  { name: "The work", body: "What's included, and that anything extra needs your approval and a price first." },
+                  { name: "Backups", body: "How often they restore a test file, and that they send you the result." },
+                  { name: "Your accounts", body: "That your web address, email, software and backups are in your office's name, with an administrator login you hold." },
+                  { name: "Yearly check", body: "That they'll answer your questions once a year and show you these things are being done." },
+                  { name: "Leaving", body: "The notice period. Also when they hand over passwords, recovery keys and records, remove their software and delete your client information." },
+                ]}
+              />
             </>
           ),
         },
@@ -226,17 +213,19 @@ export default function Guide() {
               </P>
               <List
                 items={[
-                  <>
-                    You&apos;re still responsible for following the rule. The FTC says “the buck still stops with you.”{" "}
-                    <Cite s={G.ftcGuide} />
-                  </>,
+                  "You're still responsible for following the rule.",
                   "You name a senior person in your office to direct and oversee them. In a small office that's usually the owner.",
                   "You require their company to keep a security program of its own that protects you.",
                 ]}
               />
               <P>
-                Being your IT company doesn&apos;t give them this job. Someone has to agree to it by name.{" "}
-                <TextLink href="/blog/who-can-be-the-qualified-individual">Who can hold it, with wording for your plan</TextLink>.
+                Being your IT company doesn&apos;t give them this job. Get a named person to agree to it in writing.
+                {linkIsUp("/blog/who-can-be-the-qualified-individual") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/who-can-be-the-qualified-individual">Who can hold it, with wording for your plan</TextLink>
+                  </>
+                )}
               </P>
             </>
           ),
@@ -326,13 +315,18 @@ export default function Guide() {
                   },
                   {
                     name: "The same week",
-                    body: "Restore a file from backup to be sure it still runs. Get written confirmation that the old company holds no client information. Then change the name in your security plan.",
+                    body: "Restore a file from backup to be sure backups still run. Get written confirmation that the old company holds no client information. Then change the name in your security plan.",
                   },
                 ]}
               />
               <P>
-                The plan has to keep up with changes like this one. <Cite s={G.ftcParts}>314.4(g)</Cite>{" "}
-                <TextLink href="/blog/how-often-to-update-your-wisp">A half-page form for recording a change</TextLink>.
+                The plan has to keep up with changes like this one. <Cite s={G.ftcParts}>314.4(g)</Cite>
+                {linkIsUp("/blog/how-often-to-update-your-wisp") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/how-often-to-update-your-wisp">A half-page form for recording a change</TextLink>
+                  </>
+                )}
               </P>
             </>
           ),
@@ -348,8 +342,13 @@ export default function Guide() {
               <P>
                 We write security plans and set up what&apos;s in them, and we can work beside an IT company you already like. You type
                 your own passwords. The price is in writing before we start.{" "}
-                <TextLink href="/pricing">Our prices are posted here</TextLink>. If you&apos;re comparing offers for the plan itself, read{" "}
-                <TextLink href="/blog/what-should-a-wisp-cost">what a WISP should cost</TextLink>.
+                <TextLink href="/pricing">Our prices are posted here</TextLink>.
+                {linkIsUp("/blog/what-should-a-wisp-cost") && (
+                  <>
+                    {" "}If you&apos;re comparing offers for the plan itself, read{" "}
+                    <TextLink href="/blog/what-should-a-wisp-cost">what a WISP should cost</TextLink>.
+                  </>
+                )}
               </P>
             </>
           ),

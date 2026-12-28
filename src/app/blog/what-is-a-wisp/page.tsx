@@ -2,6 +2,7 @@ import { TextLink } from "@/components/compliance";
 import { cfr, type Source } from "@/content/compliance/sources";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
 import { Cite, H, Named, Numbered, P, Src, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
 import { G } from "../_guides/sources";
 
 const SLUG = "what-is-a-wisp";
@@ -51,7 +52,7 @@ export default function Guide() {
         S.volunteerSites,
         S.treasuryProposal,
       ]}
-      read="December 27, 2026"
+      read="December 28, 2026"
       related={[
         "wisp-example-one-person-tax-office",
         "do-you-need-a-wisp-to-renew-your-ptin",
@@ -98,8 +99,13 @@ export default function Guide() {
                     "Yes",
                     <>
                       The rule makes no exception for a home office. Client records count “whether in paper, electronic,
-                      or other form,” so a file drawer at home is included. <Cite s={S.who}>314.2(d)</Cite>{" "}
-                      <TextLink href="/blog/home-based-tax-preparer-wisp">What a home plan says</TextLink>.
+                      or other form,” so a file drawer at home is included. <Cite s={S.who}>314.2(d)</Cite>
+                      {linkIsUp("/blog/home-based-tax-preparer-wisp") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/home-based-tax-preparer-wisp">What a home plan says</TextLink>
+                        </>
+                      )}
                     </>,
                   ],
                   [
@@ -115,9 +121,14 @@ export default function Guide() {
                     "Not settled",
                     <>
                       The rule doesn&apos;t name bookkeepers. If you handle client records for a tax office, that office has to
-                      require safeguards from you by contract. <Cite s={G.ftcParts}>314.4(f)</Cite>{" "}
-                      <TextLink href="/blog/do-bookkeepers-need-a-wisp">Our bookkeeper guide</TextLink>{" "}
-                      goes through each case.
+                      require safeguards from you by contract. <Cite s={G.ftcParts}>314.4(f)</Cite>
+                      {linkIsUp("/blog/do-bookkeepers-need-a-wisp") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/do-bookkeepers-need-a-wisp">Our bookkeeper guide</TextLink>{" "}
+                          goes through each case.
+                        </>
+                      )}
                     </>,
                   ],
                   [
@@ -204,8 +215,13 @@ export default function Guide() {
                 body={[
                   [
                     <>
-                      Who is in charge of it.{" "}
-                      <TextLink href="/blog/who-can-be-the-qualified-individual">Who can do the job</TextLink>
+                      Who is in charge of it
+                      {linkIsUp("/blog/who-can-be-the-qualified-individual") && (
+                        <>
+                          .{" "}
+                          <TextLink href="/blog/who-can-be-the-qualified-individual">Who can do the job</TextLink>
+                        </>
+                      )}
                     </>,
                     "I'm responsible for this plan and for keeping it up to date.",
                   ],
@@ -262,15 +278,25 @@ export default function Guide() {
                 Keep it where you and your staff
                 can open it. The IRS publication also recommends a copy outside the office or in the cloud.{" "}
                 <Cite s={G.irsTemplate}>Publication 5708, page 3</Cite>{" "}
-                A client, an insurer or an agency could still ask about it.{" "}
-                <TextLink href="/blog/who-can-ask-to-see-your-wisp">Who can ask, and what to show them</TextLink>.
+                A client, an insurer or an agency could still ask about it.
+                {linkIsUp("/blog/who-can-ask-to-see-your-wisp") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/who-can-ask-to-see-your-wisp">Who can ask, and what to show them</TextLink>
+                  </>
+                )}
               </P>
               <P>
                 You also have to keep it current. The rule says to adjust it after a big change in the business, or when your
                 checks turn up a problem. <Cite s={G.ftcParts}>314.4(g)</Cite>{" "}
-                The IRS sample says to review it at least once a year. <Cite s={G.irsTemplate}>Publication 5708, page 5</Cite>{" "}
-                <TextLink href="/blog/how-often-to-update-your-wisp">When to update it</TextLink>{" "}
-                has examples and a form.
+                The IRS sample says to review it at least once a year. <Cite s={G.irsTemplate}>Publication 5708, page 5</Cite>
+                {linkIsUp("/blog/how-often-to-update-your-wisp") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/how-often-to-update-your-wisp">When to update it</TextLink>{" "}
+                    has examples and a form.
+                  </>
+                )}
               </P>
             </>
           ),
@@ -314,9 +340,14 @@ export default function Guide() {
                       practices in mind.
                     </>,
                     <>
-                      Some lines promise things a small office may not do, so read each one.{" "}
-                      <TextLink href="/blog/how-to-fill-in-the-irs-security-plan-template">Our template guide</TextLink>{" "}
-                      lists the ones to change.
+                      Some lines promise things a small office may not do, so read each one and change it to what you do.
+                      {linkIsUp("/blog/how-to-fill-in-the-irs-security-plan-template") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/how-to-fill-in-the-irs-security-plan-template">Our template guide</TextLink>{" "}
+                          lists the ones to look at.
+                        </>
+                      )}
                     </>,
                   ],
                   [
@@ -332,8 +363,13 @@ export default function Guide() {
                     "Pay someone to help",
                     <>
                       Someone to write it with you and set up what it describes. We sell this, and{" "}
-                      <TextLink href="/tax-security#prices">our prices are posted</TextLink>.{" "}
-                      <TextLink href="/blog/what-should-a-wisp-cost">How to judge any offer</TextLink>, ours included.
+                      <TextLink href="/tax-security#prices">our prices are posted</TextLink>.
+                      {linkIsUp("/blog/what-should-a-wisp-cost") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/what-should-a-wisp-cost">How to judge any offer</TextLink>, ours included.
+                        </>
+                      )}
                     </>,
                     "You stay responsible for the plan. Read it before you sign, and make sure you could explain it.",
                   ],
@@ -341,9 +377,14 @@ export default function Guide() {
               />
               <P>
                 Tax software isn&apos;t a fourth way. It can help protect what&apos;s inside the software, but your email, paper
-                files, devices and staff are still yours to cover.{" "}
-                <TextLink href="/blog/does-tax-software-cover-your-wisp">What tax software covers</TextLink>{" "}
-                shows the split.
+                files, devices and staff are still yours to cover.
+                {linkIsUp("/blog/does-tax-software-cover-your-wisp") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/does-tax-software-cover-your-wisp">What tax software covers</TextLink>{" "}
+                    shows the split.
+                  </>
+                )}
               </P>
               <H>If you&apos;re starting today</H>
               <Numbered
@@ -385,6 +426,22 @@ export default function Guide() {
             <Named
               items={[
                 {
+                  name: "Something has already gone wrong",
+                  body: (
+                    <>
+                      Call your insurer and your IT person, and don&apos;t wipe anything. Then see{" "}
+                      <TextLink href="/blog/tax-office-data-breach-who-to-tell">who to tell, and by when</TextLink>.
+                      {linkIsUp("/blog/first-day-lost-laptop-suspicious-login") && (
+                        <>
+                          {" "}
+                          <TextLink href="/blog/first-day-lost-laptop-suspicious-login">What to do on the first day</TextLink>{" "}
+                          has the rest.
+                        </>
+                      )}
+                    </>
+                  ),
+                },
+                linkIsUp("/blog/home-based-tax-preparer-wisp") && {
                   name: "I do 40 returns from my kitchen table, and my niece helps",
                   body: (
                     <>
@@ -394,7 +451,7 @@ export default function Guide() {
                     </>
                   ),
                 },
-                {
+                linkIsUp("/blog/wisp-example-office-with-employees") && {
                   name: "I have a few employees",
                   body: (
                     <>
@@ -403,7 +460,7 @@ export default function Guide() {
                     </>
                   ),
                 },
-                {
+                linkIsUp("/blog/tax-office-risk-assessment-example") && {
                   name: "I'm writing the plan",
                   body: (
                     <>
@@ -413,7 +470,7 @@ export default function Guide() {
                     </>
                   ),
                 },
-                {
+                linkIsUp("/blog/starting-a-tax-practice-security") && {
                   name: "I'm opening my first office",
                   body: (
                     <>
@@ -422,7 +479,7 @@ export default function Guide() {
                     </>
                   ),
                 },
-                {
+                linkIsUp("/blog/is-my-wisp-good-enough") && {
                   name: "I already have a plan",
                   body: (
                     <>
@@ -431,7 +488,7 @@ export default function Guide() {
                     </>
                   ),
                 },
-                {
+                linkIsUp("/blog/is-there-a-wisp-deadline") && {
                   name: "I saw a deadline in an ad",
                   body: (
                     <>
@@ -459,7 +516,7 @@ export default function Guide() {
                     </>
                   ),
                 },
-                {
+                linkIsUp("/blog/seasonal-staff-logins-tax-season") && {
                   name: "I hire help for tax season",
                   body: (
                     <>
@@ -477,7 +534,7 @@ export default function Guide() {
                     </>
                   ),
                 },
-                {
+                linkIsUp("/blog/efin-shows-too-many-returns") && {
                   name: "The IRS shows more returns than I filed",
                   body: (
                     <>
@@ -486,7 +543,7 @@ export default function Guide() {
                     </>
                   ),
                 },
-                {
+                linkIsUp("/blog/client-return-rejected-already-filed") && {
                   name: "A client's return was rejected because one was already filed",
                   body: (
                     <>
@@ -495,16 +552,7 @@ export default function Guide() {
                     </>
                   ),
                 },
-                {
-                  name: "Something has already gone wrong",
-                  body: (
-                    <>
-                      Start with <TextLink href="/blog/first-day-lost-laptop-suspicious-login">what to do on the first day</TextLink>.
-                      Then see <TextLink href="/blog/tax-office-data-breach-who-to-tell">who to tell, and by when</TextLink>.
-                    </>
-                  ),
-                },
-              ]}
+              ].filter((i) => i !== false)}
             />
           ),
         },
@@ -525,9 +573,7 @@ export default function Guide() {
                         The rule doesn&apos;t say. Its examples of businesses that aren&apos;t “significantly engaged” are shops,
                         such as a grocery store that cashes a check for a shopper. None is a tax preparer.{" "}
                         <Cite s={S.who}>314.2(h)(4)</Cite>{" "}
-                        We suggest a short plan anyway, because even one return has a Social Security number on it. Doing a
-                        relative&apos;s return for free doesn&apos;t look like being in business to us, but the rule doesn&apos;t
-                        address that either.
+                        We suggest a short plan anyway, because even one return has a Social Security number on it.
                       </>
                     ),
                   },
@@ -547,10 +593,9 @@ export default function Guide() {
                       <>
                         In 2005 a federal appeals court ruled that the FTC couldn&apos;t apply the same law&apos;s privacy rules to
                         attorneys practicing law. <Cite s={G.abaCase} />{" "}
-                        The case didn&apos;t decide anything on security plans, but both sets of rules are written for a “financial institution.” The
-                        Treasury statement in the table came later. It&apos;s in the explanation of a proposed rule on
-                        representing taxpayers before the IRS, so it isn&apos;t a rule itself. We found nothing
-                        that settles how the two fit together for a law office that prepares returns.
+                        The case didn&apos;t decide anything on security plans. The Treasury statement in the table came later, in the
+                        explanation of a proposed rule, so it isn&apos;t a rule itself. We found nothing that settles it for a law office
+                        that prepares returns.
                       </>
                     ),
                   },
@@ -561,11 +606,10 @@ export default function Guide() {
                         Two parts of the rule point different ways. Its tax preparer example says “income tax returns” and
                         doesn&apos;t leave out business ones. <Cite s={S.who}>314.2(h)(2)(viii)</Cite>{" "}
                         But in 2021 the FTC wrote that the rule “applies only to transactions” that are for personal, family or
-                        household purposes. It was explaining the rule for another kind of business, companies that bring buyers and sellers
-                        together. <Cite s={G.ftcRulemaking}>86 FR 70276</Cite>{" "}
-                        We found nothing from the FTC on an office that prepares only business returns. If you do even one owner&apos;s
-                        personal return as part of the business, look at the rows for paid preparers instead. Business files often hold owners&apos;
-                        Social Security numbers too, so we&apos;d write the plan either way.
+                        household purposes. It was explaining the rule for a different kind of business.{" "}
+                        <Cite s={G.ftcRulemaking}>86 FR 70276</Cite>{" "}
+                        We found nothing from the FTC on an office that prepares only business returns, so ask an attorney. Business files
+                        often hold owners&apos; Social Security numbers too, so we&apos;d write the plan either way.
                       </>
                     ),
                   },

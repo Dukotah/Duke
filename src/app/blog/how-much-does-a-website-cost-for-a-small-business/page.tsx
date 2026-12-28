@@ -12,6 +12,7 @@ export default function Guide() {
   return (
     <GuidePage
       slug={SLUG}
+      read="December 28, 2026"
       lead={`If you build it yourself, a few hundred dollars a year. If you hire someone, it depends on how many pages you need, who writes them, and what the site has to do. Most small ${TAX_OR_HEALTH.replace(" or ", " and ")} offices need less website than they're quoted for.`}
       sources={[G.squarespacePrices, ...(HEALTH ? [G.hipaaWho, G.hipaaRisk] : []), G.ftcParts]}
       related={["how-to-choose-an-it-company-sonoma-county", "small-business-cybersecurity-threats-sonoma-county", "google-workspace-vs-microsoft-365-small-business"]}
@@ -31,7 +32,7 @@ export default function Guide() {
             <>
               <P>
                 Site builders charge by the month. As one example, Squarespace&apos;s plans ran from $19 to $99 a month, paid yearly, when
-                we looked on December 23, 2026. <Cite s={G.squarespacePrices} />{" "}A simple office site doesn&apos;t need the plans made for
+                we looked on December 28, 2026. <Cite s={G.squarespacePrices} />{" "}A simple office site doesn&apos;t need the plans made for
                 online stores.
               </P>
               <P>
