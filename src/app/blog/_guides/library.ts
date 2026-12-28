@@ -39,6 +39,7 @@ export type GroupId = (typeof groups)[number]["id"];
 
 const READ = "2026-12-23";
 const POSTED = "2026-12-27";
+const ROUND_TWO = "2026-12-28";
 
 const all: Guide[] = [
   {
@@ -755,6 +756,391 @@ const all: Guide[] = [
     kind: "all",
     posted: "2026-05-30",
     updated: READ,
+  },
+  {
+    slug: "client-return-rejected-already-filed",
+    title: "Your client's return was rejected because one was already filed. What do you do?",
+    tabTitle: "Client's Return Rejected as Already Filed",
+    description:
+      "A client's Social Security number was already used on a return. What to rule out, what to tell the client, and the e-file deadlines that start.",
+    group: "bad",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "did-client-identity-theft-come-from-my-office",
+    title: "A client's identity was stolen. How do you tell if it came from your office?",
+    tabTitle: "Did a Client's Identity Theft Start With You?",
+    description:
+      "One odd reject or IRS letter doesn't prove your office was broken into. A one-hour check, a sorting table, and what to say to the client.",
+    group: "bad",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "fake-client-email-changed-refund-account",
+    title: "A fake email changed your client's refund account and the return is filed. What now?",
+    tabTitle: "Fake Email Changed a Client's Refund Account",
+    description:
+      "The bank details came from a thief and the return is filed. What can still be changed, who calls whom, and a call-back card for next time.",
+    group: "bad",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "client-ip-pins-tax-preparer",
+    title: "How should a tax office collect, use and store clients' IP PINs?",
+    tabTitle: "Client IP PINs: Lost, Rejected or Stored",
+    description:
+      "What a tax office can and can't do when a client loses an IRS identity PIN, how dependents work, and where the number should never be saved.",
+    group: "efin",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "use-client-login-irs-bank-quickbooks",
+    title: "A client gave you their login for the IRS, their bank or QuickBooks. Should you use it?",
+    tabTitle: "A Client Gave You Their Login. Use It?",
+    description:
+      "IRS, state, bank, payroll and bookkeeping accounts, with the proper way into each, a message to clients, and how to clear old passwords.",
+    group: "files",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "irs-identity-letter-client-5071c-4883c",
+    title: "Your client got an IRS letter asking them to prove who they are. Can you handle it?",
+    tabTitle: "Client Got IRS Letter 5071C or 4883C",
+    description:
+      "What each identity letter asks for, what the client has to do in person, what you can hand over, and when several letters point to your office.",
+    group: "bad",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "caf-number-under-review",
+    title: "The IRS says your CAF number is under review. What do you do?",
+    tabTitle: "CAF Number Under Review: What to Do",
+    description:
+      "Why the IRS stops talking to you about a client, how to check the letter is real, the notarized form it asks for, and what to tell clients.",
+    group: "efin",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "ptin-shows-returns-you-did-not-prepare",
+    title: "Your PTIN shows returns you didn't prepare. What should you do?",
+    tabTitle: "PTIN Shows Returns You Didn't Prepare",
+    description:
+      "How to read the count in your PTIN account, ordinary reasons it looks wrong, and how to report it when someone else used your number.",
+    group: "efin",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "idme-or-logingov-tax-preparer",
+    title: "ID.me or Login.gov: which one should a tax preparer use, and what if you're locked out?",
+    tabTitle: "ID.me or Login.gov for Tax Preparers?",
+    description:
+      "What current IRS pages say about each sign-in, who should pick which, and who can help if you're locked out in the middle of the season.",
+    group: "efin",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "who-can-open-irs-accounts-in-your-office",
+    title: "Who in your office can get into your IRS accounts, and how do you remove someone?",
+    tabTitle: "Who in Your Office Can Get Into IRS Accounts?",
+    description:
+      "Tax Pro Account, CAF numbers, e-Services and 1099 filing, on one access sheet: who holds each, who can remove them, and the last-day step.",
+    group: "efin",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "remote-access-to-tax-office-computers",
+    title: "Who can connect to your office computers from outside, and how do you do it safely?",
+    tabTitle: "Remote Access to Your Tax Office Computers",
+    description:
+      "How to find remote tools already installed, safer ways to work from home, limits for your IT person, and two filled-in lines for your plan.",
+    group: "everyday",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "call-from-tax-software-support",
+    title: "Someone says they're tax software support and wants to connect to your computer. What do you do?",
+    tabTitle: "Is That Tax Software Support Call Real?",
+    description:
+      "How to check before anyone connects to your computer, what to close first on a real call, and the first ten minutes if you let a stranger in.",
+    group: "bad",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "who-opened-client-return-activity-log",
+    title: "Can you see who opened or changed a client's return?",
+    tabTitle: "Who Opened a Client's Return? Finding the Log",
+    description:
+      "Which tax programs record who opened or changed a return, how to turn on the Microsoft 365 record, and what to do if yours keeps no log.",
+    group: "everyday",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "quickbooks-access-former-clients-and-staff",
+    title: "Whose QuickBooks can your office still open?",
+    tabTitle: "Old QuickBooks Access: Clients and Staff",
+    description:
+      "Whose books your office can still open, how to get off a former client's list, and what to save first so a return doesn't vanish.",
+    group: "everyday",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "portal-second-step-for-clients",
+    title: "How do you turn on the second login step for clients in your portal?",
+    tabTitle: "Second Login Step for Portal Clients",
+    description:
+      "Which client portals let the office require a second step, which leave it to the client, and a message that gets clients to turn it on.",
+    group: "files",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "old-quickbooks-desktop-or-office-version",
+    title: "Can you keep using a program that no longer gets security updates, like old QuickBooks Desktop or Office?",
+    tabTitle: "Still Using Old QuickBooks or Office?",
+    description:
+      "What the makers say about programs that no longer get security updates, how to sort old company files, and a line for your security plan.",
+    group: "everyday",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "admin-login-left-with-former-employee",
+    title: "The person with the main admin login left. How do you take your accounts back?",
+    tabTitle: "The Person With the Admin Login Left",
+    description:
+      "The order to take back your web address, email, tax software and portal, what proof each company asks for, and how to avoid it next time.",
+    group: "life",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "old-returns-after-you-stop-paying-tax-software",
+    title: "If you stop paying for your tax software or portal, can you still open old returns?",
+    tabTitle: "Old Returns After You Stop Paying for Software",
+    description:
+      "What each maker says you can still open or print, when files are deleted, and a one-evening export to finish before you cancel.",
+    group: "life",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "wisp-example-office-with-employees",
+    title: "What does a finished WISP look like for an office with a few employees?",
+    tabTitle: "WISP Example for an Office With Employees",
+    description:
+      "The whole wording for a made-up office of three, with the parts that differ from a solo plan marked: access, hiring, leaving and cover.",
+    group: "plan",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "tax-office-computer-rules-for-staff",
+    title: "What rules should staff follow every day? A one-page sheet for a tax office",
+    tabTitle: "Computer Rules for Tax Office Staff: One Page",
+    description:
+      "Twelve plain rules to post at each desk, plus a table of the IRS sample's own rules marked keep, change or cut, with the reason for each.",
+    group: "plan",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "incident-response-plan-example-tax-office",
+    title: "What goes in a written incident response plan for a small tax office?",
+    tabTitle: "Incident Response Plan Example: Tax Office",
+    description:
+      "Two filled-in pages covering the seven parts the FTC rule names, who can skip it, and a 30-minute practice script for a quiet afternoon.",
+    group: "plan",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "find-where-client-information-is-kept",
+    title: "How do you find every place client information is kept?",
+    tabTitle: "Where Client Information Hides in Your Office",
+    description:
+      "Follow one made-up W-2 from arrival to shredding, search ten places in 45 minutes, and finish with a list you can put in your plan.",
+    group: "plan",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "is-this-caller-really-your-client",
+    title: "Someone calls and says they're your client. How do you check?",
+    tabTitle: "Is This Caller Really Your Client?",
+    description:
+      "A phone card for the front desk: what anyone can be told, what needs a call back, which questions a thief can answer, and a sample log.",
+    group: "files",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "fax-client-tax-documents",
+    title: "Is it safe to fax tax documents, or use an online fax service?",
+    tabTitle: "Is It Safe to Fax Client Tax Documents?",
+    description:
+      "A fax machine and an online fax service are two different risks. Where each copy ends up, settings to check, and a wrong-number routine.",
+    group: "files",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "scan-to-email-tax-office",
+    title: "Is scan to email safe for client files, and why did your scanner stop sending?",
+    tabTitle: "Is Scan to Email Safe for Client Files?",
+    description:
+      "Every scan leaves a copy in a mailbox. How to scan to a locked folder instead, why older scanners stop sending, and printer settings to fix.",
+    group: "everyday",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "tax-software-down-at-the-deadline",
+    title: "Your tax software is down at the deadline. What can you still do, and what should you avoid?",
+    tabTitle: "Tax Software Down at the Deadline",
+    description:
+      "What to do while you wait, shortcuts that put client files at risk, how to tell an outage from an attack, and a sheet to fill in now.",
+    group: "bad",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "tax-office-fire-evacuation-plan",
+    title: "A fire or evacuation closes your office. How do you keep client files safe and keep working?",
+    tabTitle: "Tax Office Evacuation Plan for Client Files",
+    description:
+      "What to grab in ten minutes, how to work from somewhere else without copying files to a family computer, and IRS relief for your clients.",
+    group: "life",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "someone-pretending-to-be-your-tax-office",
+    title: "Someone is emailing your clients and pretending to be you. How do you stop it?",
+    tabTitle: "Someone Is Emailing Clients as Your Office",
+    description:
+      "A forged address, a lookalike site or a real break-in: how to tell which, what to send clients, and the domain records that block fakes.",
+    group: "bad",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "microsoft-code-email-scam",
+    title: "An email asks you to enter a code on Microsoft's real sign-in page. Is it safe?",
+    tabTitle: "Asked to Enter a Code at Microsoft? Stop",
+    description:
+      "Thieves use Microsoft's real sign-in page to get past your second step. The one rule to teach, the setting that blocks it, and the clean-up.",
+    group: "everyday",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "send-encrypted-email-outlook-gmail",
+    title: "How do you send an encrypted email from Outlook or Gmail?",
+    tabTitle: "Send an Encrypted Email in Outlook or Gmail",
+    description:
+      "Which Microsoft and Google plans include it, what your client has to do to open it, a test to run first, and what confidential mode doesn't do.",
+    group: "files",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "turn-off-ai-in-acrobat-windows-gmail",
+    title: "Which AI features are already on in Acrobat, Windows and Gmail, and how do you turn them off?",
+    tabTitle: "Turn Off AI in Acrobat, Windows and Gmail",
+    description:
+      "Which built-in AI features send a file to a company, which stay on your computer, where each switch is, and what turning it off won't erase.",
+    group: "everyday",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "free-gmail-or-yahoo-for-tax-business",
+    title: "Can you run a tax practice from a free Gmail, Yahoo or AOL address?",
+    tabTitle: "Free Gmail or Yahoo for a Tax Business?",
+    description:
+      "The FTC rule names no email company. What a free account can't do once you have staff, and how to move without losing longtime clients.",
+    group: "choosing",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "w2-email-scam-payroll-clients",
+    title: "W-2s were sent to a fake boss. What do you do if you run the payroll?",
+    tabTitle: "W-2s Sent to a Scammer: Payroll Next Steps",
+    description:
+      "Where to report a W-2 loss to the IRS, what to leave out of that email, who tells the employees, and a rule that stops the next one.",
+    group: "bad",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "business-client-ein-stolen-letter-6042c",
+    title: "A business client's EIN was stolen, or the IRS sent Letter 6042C or 5263C. What now?",
+    tabTitle: "Business Client's EIN Stolen or Letter 6042C",
+    description:
+      "Which IRS form goes with which letter, what the business owner must answer personally, and what a tax office can supply for them.",
+    group: "bad",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
+  },
+  {
+    slug: "app-you-built-with-client-data",
+    title: "You built your own client tracker or app, maybe with AI. What does the FTC rule ask you to check?",
+    tabTitle: "Built Your Own App for Client Data?",
+    description:
+      "A tracker, form or small app you made, maybe with AI, can hold client numbers. What the FTC rule asks, and a one-page check to fill in.",
+    group: "everyday",
+    kind: "tax",
+    posted: ROUND_TWO,
+    updated: ROUND_TWO,
   },
 ];
 
