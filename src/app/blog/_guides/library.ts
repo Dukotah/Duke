@@ -8,6 +8,7 @@
 
 import type { OfficeKind } from "@/content/compliance/offices";
 import { HEALTH, TAX_OR_HEALTH, listOpen } from "@/content/compliance/open";
+import { isUp, liveSince } from "./posting";
 
 export type Guide = {
   slug: string;
@@ -1144,7 +1145,10 @@ const all: Guide[] = [
   },
 ];
 
-export const guides = all.filter((g) => HEALTH || g.group !== "health");
+/** The guides that are up. posting.ts says which. */
+export const guides = all
+  .filter((g) => (HEALTH || g.group !== "health") && (g.group === "health" || isUp(g.slug)))
+  .map(withLiveDate);
 export const openGroups = groups.filter((x) => guides.some((g) => g.group === x.id));
 
 /** For someone who has read nothing yet. Shown first on /blog and on the home page. */
@@ -1154,7 +1158,13 @@ export const startWith = ["what-is-a-wisp", "wisp-example-one-person-tax-office"
 export function guideBySlug(slug: string): Guide {
   const guide = all.find((g) => g.slug === slug);
   if (!guide) throw new Error(`No guide called ${slug}`);
-  return guide;
+  return withLiveDate(guide);
+}
+
+/** A guide is posted on the day its batch goes up, not the day it was written. */
+function withLiveDate(g: Guide): Guide {
+  const live = liveSince(g.slug);
+  return live ? { ...g, posted: live, updated: g.updated > live ? g.updated : live } : g;
 }
 
 /** "2026-12-23" becomes "December 23, 2026", whatever time zone the build runs in. */

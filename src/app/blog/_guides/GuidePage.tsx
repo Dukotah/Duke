@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { blogPostingSchema, breadcrumbSchema } from "@/components/JsonLd";
 import {
   CallToAction,
@@ -13,6 +14,7 @@ import { CHECK_URL } from "@/content/compliance/contact";
 import type { Source } from "@/content/compliance/sources";
 import { BUSINESS_NAME, SITE_URL } from "@/config/site";
 import { guideBySlug, longDate } from "./library";
+import { linkIsUp } from "./posting";
 import { ALL_SOURCES_READ } from "@/content/compliance/sources";
 
 const urlOf = (slug: string) => `${SITE_URL}/blog/${slug}`;
@@ -83,6 +85,7 @@ export default function GuidePage({
   /** The day this guide's sources were last read, if not the usual one. */
   read?: string;
 }) {
+  if (!linkIsUp(`/blog/${slug}`)) notFound();
   const g = guideBySlug(slug);
   return (
     <CompliancePage
@@ -169,7 +172,7 @@ export default function GuidePage({
             <section className="border-t border-hairline pt-8">
               <h2 className="text-lg font-semibold text-white">Read next</h2>
               <ul className="mt-3 space-y-2.5 text-[1.0625rem]">
-                {related.map((r) => (
+                {related.filter((r) => linkIsUp(`/blog/${r}`)).map((r) => (
                   <li key={r}><TextLink href={`/blog/${r}`}>{guideBySlug(r).title}</TextLink></li>
                 ))}
               </ul>

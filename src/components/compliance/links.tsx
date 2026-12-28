@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { linkIsUp } from "@/app/blog/_guides/posting";
 import type { Source } from "@/content/compliance/sources";
 import { LINK } from "./styles";
 
@@ -7,6 +8,8 @@ const isPlain = (href: string) => /^(https?:|tel:|mailto:|#)/.test(href);
 
 /** A link in running text. Works for pages, tel:, mailto: and outside sites. */
 export function TextLink({ href, className = "", children }: { href: string; className?: string; children: React.ReactNode }) {
+  // A guide that isn't up yet is named without a link.
+  if (!linkIsUp(href)) return <>{children}</>;
   const cls = `${LINK} ${className}`;
   if (!isPlain(href)) return <Link href={href} className={cls}>{children}</Link>;
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { linkIsUp } from "@/app/blog/_guides/posting";
 import type { RefObject } from "react";
 import { CAN_SKIP, QUESTIONS, type Question } from "@/lib/wisp/questions";
 import { score, type Answer, type CheckState, type Size } from "@/lib/wisp/score";
@@ -41,7 +42,7 @@ function Steps({ q }: { q: Question }) {
         <strong className="font-semibold text-white">Proof to save:</strong> {q.proof}
       </p>
       {q.extra && <p className="mt-2 text-sm text-zinc-300">{q.extra}</p>}
-      {GUIDE_FOR[q.id] && (
+      {GUIDE_FOR[q.id] && linkIsUp(`/blog/${GUIDE_FOR[q.id]!.slug}`) && (
         <p className="mt-2 text-zinc-300 print:hidden">
           Guide: <TextLink href={`/blog/${GUIDE_FOR[q.id]!.slug}`}>{GUIDE_FOR[q.id]!.title}</TextLink>
         </p>
