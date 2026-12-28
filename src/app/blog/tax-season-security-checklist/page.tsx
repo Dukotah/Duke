@@ -119,7 +119,7 @@ function PrintableList() {
         ))}
       </table>
       <p className="mt-4 text-[0.9375rem] leading-loose text-zinc-300">
-        Not finished, who has it, and by when: ______________________________
+        Not finished, who has it, and by when: ____________________
       </p>
     </div>
   );
