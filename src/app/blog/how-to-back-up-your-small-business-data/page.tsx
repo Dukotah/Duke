@@ -81,7 +81,13 @@ export default function Guide() {
       lead="For a small office with no IT department. It covers where tax programs keep client data, how to look after the recovery key, and a test record you can copy."
       read={HEALTH ? undefined : "December 27, 2026"}
       sources={[G.irs4557, G.ftcParts, ...(HEALTH ? [G.hipaaRisk, G.hhsCloud] : []), G.cisaRansomware, G.oneDriveRestore, ...Object.values(S)]}
-      related={["encrypt-tax-office-computer", "ransomware-protection-small-business", "new-computer-tax-office", "wisp-log-and-records-to-keep"]}
+      related={[
+        "encrypt-tax-office-computer",
+        "ransomware-protection-small-business",
+        "new-computer-tax-office",
+        "wisp-log-and-records-to-keep",
+        "tax-office-fire-evacuation-plan",
+      ]}
       next={{ title: "Not sure your backup works?" }}
       sections={[
         {

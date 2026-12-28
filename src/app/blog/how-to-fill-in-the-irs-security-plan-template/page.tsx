@@ -67,7 +67,7 @@ export default function Guide() {
         G.caBreachLaw,
         S.massachusetts,
       ]}
-      read="December 27, 2026"
+      read="December 27 and 28, 2026"
       related={[
         "publication-4557-5708-and-the-ftc-rule",
         "wisp-example-one-person-tax-office",
@@ -88,7 +88,8 @@ export default function Guide() {
               <P>
                 The rule doesn&apos;t make you use the IRS sample. If you work alone, a{" "}
                 <TextLink href="/blog/wisp-example-one-person-tax-office">plan written for one person</TextLink>{" "}
-                may be quicker, because the sample assumes you have employees.
+                may be quicker, because the sample assumes you have employees. If you do have staff, you can compare yours with{" "}
+                <TextLink href="/blog/wisp-example-office-with-employees">a finished plan for an office of three</TextLink>.
               </P>
               <P>Have these in front of you. They answer most of the blanks.</P>
               <List
@@ -238,7 +239,7 @@ export default function Guide() {
                     "Remote access is off unless the office is staffed (page 12)",
                     <>
                       If anyone works at night or from home, this isn&apos;t true. Say who connects and how it&apos;s protected.{" "}
-                      <TextLink href="/blog/home-based-tax-preparer-wisp">Wording for a home office</TextLink>.
+                      <TextLink href="/blog/remote-access-to-tax-office-computers">Safe ways to connect, with wording to copy</TextLink>.
                     </>,
                     "“Nobody connects to the office computers from outside. That feature is turned off.”",
                   ],
@@ -343,7 +344,9 @@ export default function Guide() {
               <CopyText title="Leaving wording for part V" text={LEAVING} />
               <P>
                 For people who come back each winter, see{" "}
-                <TextLink href="/blog/seasonal-staff-logins-tax-season">seasonal staff logins</TextLink>.
+                <TextLink href="/blog/seasonal-staff-logins-tax-season">seasonal staff logins</TextLink>. If the person who left had the
+                only administrator login, see{" "}
+                <TextLink href="/blog/admin-login-left-with-former-employee">how to take your accounts back</TextLink>.
               </P>
             </>
           ),
@@ -367,7 +370,10 @@ export default function Guide() {
                   ],
                   [
                     "B. Rules of behavior (pages 20 and 21)",
-                    "Everyday rules for staff. Cut what doesn't apply, and give it to new and seasonal people.",
+                    <>
+                      Everyday rules for staff. Cut what doesn&apos;t apply, and give it to new and seasonal people.{" "}
+                      <TextLink href="/blog/tax-office-computer-rules-for-staff">A one-page version, and which lines to keep</TextLink>.
+                    </>,
                     "“Don't plug in a USB drive you didn't get from the owner.”",
                   ],
                   [
@@ -389,7 +395,10 @@ export default function Guide() {
                   ],
                   [
                     "E. Hardware list (page 24)",
-                    "Every device, where it is and who uses it. Page 17 says to include phones, backup drives and filing cabinets.",
+                    <>
+                      Every device, where it is and who uses it. Page 17 says to include phones, backup drives and filing cabinets.{" "}
+                      <TextLink href="/blog/find-where-client-information-is-kept">How to find them all</TextLink>.
+                    </>,
                     "“Laptop 2. Preparer's desk. Sam. In use since March 2025. Last checked December 14, 2026.”",
                   ],
                   [

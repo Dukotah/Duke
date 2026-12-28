@@ -111,6 +111,7 @@ export default function Guide() {
         "tax-office-password-rules",
         "tax-office-data-breach-who-to-tell",
         "hide-efin-ptin-on-client-copy",
+        "send-encrypted-email-outlook-gmail",
       ]}
       next={{ title: "See how the rest of your office is doing" }}
       sections={[

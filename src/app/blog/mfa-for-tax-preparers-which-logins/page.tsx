@@ -115,7 +115,13 @@ export default function Guide() {
         G.nistPasswords, G.cisaRansomware, S.drake, S.drakeSetup, S.drakeTimeout, S.intuit, S.lacerte, S.msTexts,
         S.windowsHello, S.windowsPin,
       ]}
-      related={["why-your-business-needs-mfa", "second-step-without-a-smartphone", "does-tax-software-cover-your-wisp", "tax-office-password-rules"]}
+      related={[
+        "why-your-business-needs-mfa",
+        "second-step-without-a-smartphone",
+        "does-tax-software-cover-your-wisp",
+        "tax-office-password-rules",
+        "portal-second-step-for-clients",
+      ]}
       next={{ title: "See which of your logins still need a second step" }}
       sections={[
         {

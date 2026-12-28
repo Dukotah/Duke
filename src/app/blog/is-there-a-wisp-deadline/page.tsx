@@ -24,6 +24,14 @@ const S = {
     label: "NIST CSWP 50",
     href: "https://csrc.nist.gov/pubs/cswp/50/small-business-cybersecurity-non-employer-firms/final",
   },
+  prepBill: {
+    label: "H.R. 11373",
+    href: "https://www.govinfo.gov/content/pkg/BILLS-119hr11373enr/html/BILLS-119hr11373enr.htm",
+  },
+  prepBillStatus: {
+    label: "the status record for H.R. 11373",
+    href: "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11373.xml",
+  },
   houseBill: {
     label: "H.R. 10334",
     href: "https://www.govinfo.gov/content/pkg/BILLS-119hr10334rh/html/BILLS-119hr10334rh.htm",
@@ -48,7 +56,7 @@ export default function Guide() {
       lead={
         <>
           For small tax offices that saw a WISP deadline in an ad or email and want to know if it&apos;s real. This page covers
-          2026, and we read the sources on December 27.
+          2026. We read the sources on December 27, and checked the bills in Congress again on December 28.
         </>
       }
       sources={[
@@ -71,6 +79,8 @@ export default function Guide() {
         G.caBreachLaw,
         S.nistOld,
         S.nistNew,
+        S.prepBill,
+        S.prepBillStatus,
         S.houseBill,
         S.senateBill,
       ]}
@@ -183,6 +193,17 @@ export default function Guide() {
                 head={["Date", "What changed", "What to do"]}
                 body={[
                   [
+                    "December 22",
+                    <>
+                      Congress sent the President a tax bill, H.R. 11373, with new rules on EFINs and PTINs. It wasn&apos;t law
+                      when we checked on December 28. <Cite s={S.prepBillStatus} />
+                    </>,
+                    <>
+                      Nothing yet. See{" "}
+                      <TextLink href="#the-efin-and-ptin-bills-in-congress">what it would do</TextLink>.
+                    </>,
+                  ],
+                  [
                     "December 18",
                     <>
                       The FTC asked to renew its paperwork approval for the breach reports it collects. It is taking comments until
@@ -282,17 +303,49 @@ export default function Guide() {
           ),
         },
         {
-          title: "The EFIN bills in Congress",
+          title: "The EFIN and PTIN bills in Congress",
           body: (
             <>
               <P>
-                Neither of these bills is law. We checked the government&apos;s bill status records on December 27, 2026. For
-                anything newer, look up the bill number on Congress.gov. Both would
-                require an EFIN to be checked before it could be used to e-file. Neither one sets a WISP deadline or mentions a
+                None of these three bills was law when we checked the government&apos;s bill status records on December 28, 2026. The
+                first one could be signed at any time, so look up the bill number on Congress.gov for anything newer. All three would
+                require an EFIN to be checked before it could be used to e-file. None sets a WISP deadline or mentions a
                 tax office&apos;s written security plan.
               </P>
               <Named
                 items={[
+                  {
+                    name: "H.R. 11373, which has a part on tax preparers",
+                    body: (
+                      <div className="space-y-3">
+                        <p>
+                          The House passed it on December 14, 2026 and the Senate on December 16. It went to the President on December
+                          22. The record we read shows no signature. <Cite s={S.prepBillStatus} />{" "}
+                          If it becomes law:
+                        </p>
+                        <List
+                          items={[
+                            <>
+                              <strong className="text-white">EFINs.</strong>{" "}The IRS would have up to 24 months to set up an instant
+                              check. After that, tax software couldn&apos;t e-file until the EFIN passed it. There would also be a
+                              penalty for e-filing with an EFIN that isn&apos;t yours or isn&apos;t valid, unless you had reasonable
+                              cause. That would apply to returns filed more than 18 months after the bill becomes law.{" "}
+                              <Cite s={S.prepBill}>Section 2502</Cite>
+                            </>,
+                            <>
+                              <strong className="text-white">PTINs.</strong>{" "}Preparers would need a background check and
+                              classes, up to 18 hours a year, to get or renew a PTIN. There would be no separate exam, but
+                              the classes would have to check that you understood them. CPAs, attorneys and enrolled agents in good standing could skip those steps. So could people with
+                              a state license or registration that the IRS finds comparable. The IRS could suspend or revoke a
+                              PTIN for the reasons the bill lists, after notice and a chance to answer. This part would start 180 days
+                              after the bill becomes law. <Cite s={S.prepBill}>Section 2504</Cite>
+                            </>,
+                          ]}
+                        />
+                        <p>For now there&apos;s nothing to do. Renew your PTIN the usual way.</p>
+                      </div>
+                    ),
+                  },
                   {
                     name: "EFIN Verification Act of 2026, H.R. 10334",
                     body: (
@@ -413,6 +466,10 @@ export default function Guide() {
           body: (
             <List
               items={[
+                <>
+                  <strong className="text-white">December 28, 2026.</strong>{" "}Added H.R. 11373, which we had left out, and checked
+                  the status of all three bills again.
+                </>,
                 <>
                   <strong className="text-white">December 27, 2026.</strong>{" "}First posted. It covers 2026.
                 </>,

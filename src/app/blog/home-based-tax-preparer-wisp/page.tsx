@@ -29,6 +29,7 @@ const S = {
     label: "Apple's hotspot steps",
     href: "https://support.apple.com/guide/iphone/share-your-internet-connection-iph45447ca6/ios",
   },
+  fbiRouters: { label: "the FBI on old routers", href: "https://www.ic3.gov/PSA/2025/PSA250507" },
   androidHotspot: { label: "Google's hotspot steps", href: "https://support.google.com/android/answer/9059108" },
 } as const satisfies Record<string, Source>;
 
@@ -146,11 +147,12 @@ export default function Guide() {
         S.cisaTelework,
         S.cisaWifi,
         S.cisaTravel,
+        S.fbiRouters,
         S.windowsAccounts,
         S.iphoneHotspot,
         S.androidHotspot,
       ]}
-      read="December 27, 2026"
+      read="December 27 and 28, 2026"
       related={[
         "wisp-example-one-person-tax-office",
         "paper-tax-files-security",
@@ -254,6 +256,11 @@ export default function Guide() {
                 The line on shredding uses the size the IRS gives e-file providers. Check your machine before you keep it. To see
                 this section inside a whole plan, read{" "}
                 <TextLink href="/blog/wisp-example-one-person-tax-office">a filled-in plan for one person working at home</TextLink>.
+              </P>
+              <P>
+                If anyone does connect to your computer from somewhere else,{" "}
+                <TextLink href="/blog/remote-access-to-tax-office-computers">our remote access guide</TextLink>{" "}
+                helps you fill in the “Access from outside” line.
               </P>
             </>
           ),
@@ -384,10 +391,18 @@ export default function Guide() {
                   {
                     title: "Update the router",
                     body: (
-                      <p>
-                        Look for Update or Firmware, and turn on automatic updates if you can. Then write today&apos;s date in your
-                        plan.
-                      </p>
+                      <>
+                        <p>
+                          Look for Update or Firmware, and turn on automatic updates if you can. Then write today&apos;s date in your
+                          plan.
+                        </p>
+                        <p>
+                          Look up the model on the maker&apos;s website to see whether it still gets updates. If it doesn&apos;t,
+                          replace it. That&apos;s the FBI&apos;s advice too, and it says routers from 2010 or earlier likely no longer
+                          get them. It also says to turn off remote administration, which lets someone change the router&apos;s
+                          settings from outside your home. <Cite s={S.fbiRouters} />
+                        </p>
+                      </>
                     ),
                   },
                 ]}

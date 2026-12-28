@@ -34,7 +34,8 @@ export default function Guide() {
       lead={
         <>
           This page is for anyone who prepares returns, keeps books or runs a small tax office and has just been told they
-          need a WISP. It covers who has to have one, what goes in it and how to start for free.
+          need a WISP. It covers who has to have one, what goes in it and how to start for free. Know that already?{" "}
+          <TextLink href="#find-your-situation-and-what-to-read-next">Find your situation</TextLink>.
         </>
       }
       sources={[
@@ -379,10 +380,29 @@ export default function Guide() {
           ),
         },
         {
-          title: "Where to go next",
+          title: "Find your situation, and what to read next",
           body: (
             <Named
               items={[
+                {
+                  name: "I do 40 returns from my kitchen table, and my niece helps",
+                  body: (
+                    <>
+                      <TextLink href="/blog/home-based-tax-preparer-wisp">Working from home</TextLink>{" "}
+                      shows what the plan has to say about your house. If your niece can open client files, she goes in the plan too, and{" "}
+                      <TextLink href="/blog/wisp-training-small-tax-office">she needs some training</TextLink>.
+                    </>
+                  ),
+                },
+                {
+                  name: "I have a few employees",
+                  body: (
+                    <>
+                      <TextLink href="/blog/wisp-example-office-with-employees">A finished plan for an office with a few employees</TextLink>{" "}
+                      is there to copy from.
+                    </>
+                  ),
+                },
                 {
                   name: "I'm writing the plan",
                   body: (
@@ -454,6 +474,24 @@ export default function Guide() {
                     <>
                       <TextLink href="/blog/ai-for-professional-services-sonoma-county">AI tools and client tax information</TextLink>{" "}
                       has a short staff policy to copy.
+                    </>
+                  ),
+                },
+                {
+                  name: "The IRS shows more returns than I filed",
+                  body: (
+                    <>
+                      Start with <TextLink href="/blog/efin-shows-too-many-returns">your firm&apos;s EFIN count</TextLink>{" "}
+                      or <TextLink href="/blog/ptin-shows-returns-you-did-not-prepare">your own PTIN count</TextLink>.
+                    </>
+                  ),
+                },
+                {
+                  name: "A client's return was rejected because one was already filed",
+                  body: (
+                    <>
+                      <TextLink href="/blog/client-return-rejected-already-filed">What to do about the reject</TextLink>{" "}
+                      has the steps for that day.
                     </>
                   ),
                 },

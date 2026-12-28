@@ -23,6 +23,10 @@ const S = {
   questions: { label: "Microsoft's BitLocker questions", href: `${BITLOCKER}/faq` },
   operations: { label: "Microsoft's BitLocker operations guide", href: `${BITLOCKER}/operations-guide` },
   recovery: { label: "Microsoft on BitLocker recovery", href: `${BITLOCKER}/recovery-overview` },
+  secureBoot: {
+    label: "Microsoft on new Secure Boot certificates",
+    href: "https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-devices-for-home-users-businesses-and-schools-with-microsoft-managed-updates",
+  },
   server: { label: "Microsoft on BitLocker for Windows Server", href: `${BITLOCKER}/install-server` },
   fileVault: {
     label: "Apple on FileVault",
@@ -451,6 +455,17 @@ export default function Guide() {
                 Also suspend BitLocker before someone updates the computer&apos;s built-in startup software (the BIOS or UEFI) outside of Windows Update.
                 Skipping that is one way to end up at the recovery key screen. Ordinary Windows updates don&apos;t need it.{" "}
                 <Cite s={[S.questions, S.recovery]} />
+              </P>
+              <H>If Windows asks for the recovery key after an update</H>
+              <P>
+                Microsoft is replacing the 2011 security certificates that Windows checks at startup, because they were set to
+                start running out in June 2026. The new ones arrive through Windows Update, and Microsoft says most people don&apos;t have to do
+                anything. In “a few cases,” it says, the computer may ask for the BitLocker recovery key or may not start.{" "}
+                <Cite s={S.secureBoot} />
+              </P>
+              <P>
+                If you see that screen, type in the 48-digit key you saved. Don&apos;t reset the computer to get past it, because that
+                removes your files. If you can&apos;t find the key, or the computer won&apos;t start, stop and call your IT person.
               </P>
             </>
           ),

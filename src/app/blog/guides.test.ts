@@ -34,6 +34,10 @@ const allowedHosts = [
   // States, on their own laws
   "blog.drakesoftware.com", "www.tax.ny.gov", "www.sec.state.ma.us", "www.leg.state.nv.us", "capitol.texas.gov", "www.mass.gov", "malegislature.gov", "ag.ny.gov", "www.nysenate.gov", "www.ncsl.org", "www.cslb.ca.gov", "www.dca.ca.gov",
   "uscode.house.gov", "csrc.nist.gov", "www.nist.gov", "ctec.org",
+  // More product makers and official services, on their own pages
+  "quickbooks.intuit.com", "login.gov", "www.login.gov", "help.id.me", "www.id.me", "support.getcanopy.com", "docs.sharefile.com",
+  "help.taxdome.com", "help.smartvault.com", "techcommunity.microsoft.com", "helpx.adobe.com", "reportfraud.ftc.gov",
+  "www.identitytheft.gov", "consumer.ftc.gov", "www.congress.gov", "www.ready.gov", "www.stayexempt.irs.gov",
 ];
 
 describe("the library", () => {

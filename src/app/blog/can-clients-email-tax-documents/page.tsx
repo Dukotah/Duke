@@ -283,12 +283,26 @@ export default function Guide() {
                   [
                     "Encrypted email service",
                     "Clients who will only use email. You send the first message and they reply inside it.",
-                    "Test it with a real reply and attachment. Check where the file ends up on your side.",
+                    <>
+                      Test it with a real reply and attachment. Check where the file ends up on your side.{" "}
+                      <TextLink href="/blog/send-encrypted-email-outlook-gmail">Which Outlook and Gmail plans include it</TextLink>.
+                    </>,
+                  ],
+                  [
+                    "Fax",
+                    "Clients who already have a fax machine.",
+                    <>
+                      Know where the pages land: a paper tray, or an online service that stores a file.{" "}
+                      <TextLink href="/blog/fax-client-tax-documents">How to fax tax papers safely</TextLink>.
+                    </>,
                   ],
                   [
                     "Paper, by hand or by mail",
                     "Clients who don't use computers.",
-                    "Scan it to the client's folder. Hand it back, lock it up or shred it.",
+                    <>
+                      Scan it to the client&apos;s folder, not to email. Hand it back, lock it up or shred it.{" "}
+                      <TextLink href="/blog/scan-to-email-tax-office">Why scan to email leaves extra copies</TextLink>.
+                    </>,
                   ],
                   [
                     "Ordinary email or text",
@@ -301,6 +315,17 @@ export default function Guide() {
                 The note about Acrobat Reader comes from <Src s={S.irsEmail} />. It also warns that encrypted email doesn&apos;t
                 hide the subject line, so keep names and numbers out of that. Microsoft explains its own service in{" "}
                 <Src s={S.microsoftMessage}>its page on message encryption</Src>.
+              </P>
+              <H>What if a client hands you a flash drive?</H>
+              <P>
+                Don&apos;t plug it in. Ask for an upload or paper first. A drive can carry harmful software the client doesn&apos;t
+                know about. The IRS sample plan says not to insert “any unknown CD, DVD, or USB drive.”{" "}
+                <Cite s={G.irsTemplate}>Publication 5708, page 20</Cite>{" "}
+                It doesn&apos;t say whether a client&apos;s own drive counts as unknown. We&apos;d treat it that way.
+              </P>
+              <P>
+                If there&apos;s no other way to get the files, ask your IT person to open the drive on a spare computer that has no
+                client files and isn&apos;t connected to your office network.
               </P>
               <H>Do you need a portal?</H>
               <P>
@@ -416,7 +441,7 @@ export default function Guide() {
                 </P>
                 <List
                   items={[
-                    "Ben was expecting the W-2, and the address matches the one on file. He wasn't expecting the check, so he calls the number in her file. She wants to change her direct deposit account, and he confirms the numbers by phone.",
+                    "Ben was expecting the W-2, and the address matches the one on file. He wasn't expecting the check, so he calls the number in her file. She gives the code word they set last year, says she wants to change her direct deposit account, and reads him the new numbers.",
                     "He saves both to her folder and opens each one to check it.",
                     "He deletes the email, then deletes it from the trash.",
                     "He had looked at it on his phone at lunch. He finds a copy of the W-2 in the phone's downloads and deletes that too.",

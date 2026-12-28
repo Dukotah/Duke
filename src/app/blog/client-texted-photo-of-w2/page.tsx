@@ -43,6 +43,11 @@ const S = {
   googleBackup: { label: "Google on Android backup", href: "https://support.google.com/android/answer/2819582" },
   googleLocks: { label: "Google on message encryption", href: "https://support.google.com/messages/answer/10252671?hl=en" },
   googleReset: { label: "Google on resetting a phone", href: "https://support.google.com/android/answer/6088915" },
+  googleWipe: { label: "Google on removing a work account", href: "https://support.google.com/a/answer/173390?hl=en" },
+  microsoftWipe: {
+    label: "Microsoft on clearing a phone from a distance",
+    href: "https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/exchange-activesync/remote-wipe-on-mobile-phone",
+  },
   googleCodes: { label: "Google on moving Authenticator", href: "https://support.google.com/accounts/answer/1066447" },
   microsoftCodes: {
     label: "Microsoft on moving Authenticator",
@@ -95,7 +100,7 @@ export default function Guide() {
         S.appleDelete, S.appleRecover, S.appleSaved, S.applePhotos, S.appleForward, S.appleBackup, S.appleBackupNow,
         S.appleOldBackups, S.appleKinds, S.applePasscode, S.appleErase,
         S.googleMessages, S.googleTrash, S.googlePhotos, S.googleFolders, S.googlePartner, S.googleWeb, S.googleBackup,
-        S.googleLocks, S.googleReset, S.googleCodes, S.microsoftCodes,
+        S.googleLocks, S.googleReset, S.googleCodes, S.microsoftCodes, S.googleWipe, S.microsoftWipe,
       ]}
       related={[
         "can-clients-email-tax-documents",
@@ -412,6 +417,35 @@ export default function Guide() {
                   { item: "You know how to erase the phone from another device if it's lost" },
                 ]}
               />
+              <H>When someone leaves and used their own phone</H>
+              <P>
+                Do this with them on their last day, while you&apos;re both there. Clear client texts and photos using the table
+                above. Then have them remove the work account from the phone, and check that work email no longer opens. Shut off
+                their login too. <TextLink href="/blog/seasonal-staff-logins-tax-season">The full last-day list</TextLink>.
+              </P>
+              <P>
+                If they&apos;ve already gone, an administrator may be able to remove the work account from a distance. That
+                won&apos;t reach texts or photos in their own accounts, so ask them to clear those. Read the maker&apos;s page
+                first, because the wrong choice can erase their whole phone:
+              </P>
+              <List
+                items={[
+                  <>
+                    <strong className="text-white">Google Workspace:</strong>{" "}the choice for a personal phone is Wipe Account, not
+                    Wipe Device. On some Android phones, such as one set up as work only, even Wipe Account resets everything.{" "}
+                    <Cite s={S.googleWipe} />
+                  </>,
+                  <>
+                    <strong className="text-white">Microsoft 365:</strong>{" "}if they used the Outlook app, Wipe Data clears only what
+                    is in Outlook. If they used the phone&apos;s own mail app, Wipe Data erases the whole phone, family photos
+                    included. The choice for that app is Account Only Remote Wipe Device. <Cite s={S.microsoftWipe} />
+                  </>,
+                ]}
+              />
+              <P>
+                If you aren&apos;t sure which app they used, have your IT person look before anyone presses anything. If the person
+                won&apos;t clear client information, ask an attorney what to do next.
+              </P>
               <P>
                 If a phone with client photos is lost or stolen,{" "}
                 <TextLink href="/blog/tax-office-data-breach-who-to-tell">here&apos;s who a tax office may have to tell</TextLink>.

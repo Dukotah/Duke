@@ -139,8 +139,8 @@ export default function Guide() {
                     "Agree on the safeguards in writing. A short plan of your own makes the office's questions easy to answer.",
                   ],
                   [
-                    "3. You only keep books",
-                    "Not settled. The rule doesn't name bookkeepers.",
+                    "3. You only keep books, or work as a fractional CFO (a part-time finance chief for several businesses)",
+                    "Not settled. The rule doesn't name either one.",
                     "Ask an attorney if you need a firm answer. We suggest a short plan either way.",
                   ],
                 ]}
@@ -299,11 +299,11 @@ export default function Guide() {
             <>
               <P>
                 The rule covers businesses whose work is a financial activity under a federal banking law and lists kept by the
-                Federal Reserve. We found no FTC statement that puts bookkeeping alone on one side or the other. The text gives each side
+                Federal Reserve. We found no FTC statement that puts bookkeeping alone, or work as a fractional CFO, on one side or the other. The text gives each side
                 something.
               </P>
               <Table
-                caption="What points each way for a bookkeeper who doesn't prepare returns"
+                caption="What points each way for a bookkeeper or fractional CFO who doesn't prepare returns"
                 head={["What we read", "Which way it points"]}
                 body={[
                   [
@@ -318,6 +318,13 @@ export default function Guide() {
                     <>
                       Toward covered. Some bookkeeping could fit those words. Nothing we read says it does.{" "}
                       <Cite s={S.fedList}>225.28(b)(14)</Cite>
+                    </>,
+                  ],
+                  [
+                    "The same list includes consulting advice to other companies on “any financial, economic, accounting, or audit matter.”",
+                    <>
+                      Toward covered, if you advise other companies, as a fractional CFO may. But the list is written for bank
+                      companies, and a note there leaves out doing the work for the client day to day. <Cite s={S.fedList}>225.28(b)(9)</Cite>
                     </>,
                   ],
                   [
@@ -514,7 +521,14 @@ export default function Guide() {
               </P>
               <P>
                 If you only do three things this week, turn on a second login step for email and bookkeeping software, turn on
-                encryption on your laptop, and stop sharing logins with clients. Ask each client to add you as your own user.
+                encryption on your laptop, and stop sharing logins with clients. Ask each client to add you as your own user.{" "}
+                <TextLink href="/blog/use-client-login-irs-bank-quickbooks">What to ask for with each kind of account</TextLink>.
+              </P>
+              <P>
+                Once a year,{" "}
+                <TextLink href="/blog/quickbooks-access-former-clients-and-staff">check whose QuickBooks you can still open</TextLink>.
+                If you run payroll, read{" "}
+                <TextLink href="/blog/w2-email-scam-payroll-clients">what to do if W-2s go to a fake boss</TextLink>.
               </P>
             </>
           ),

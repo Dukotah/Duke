@@ -24,6 +24,7 @@ const S = {
     label: "the IRS manual for its e-help Desk, 3.42.7",
     href: "https://www.irs.gov/irm/part3/irm_03-042-007",
   },
+  ptinCount: { label: "the IRS page on returns per PTIN", href: "https://www.irs.gov/tax-professionals/returns-per-ptin" },
   proseriesReports: {
     label: "Intuit's page on ProSeries e-file reports",
     href: "https://accountants.intuit.com/support/en-us/help-article/electronic-filing/creating-printing-e-file-reports-proseries/L5BWA3GDW_US_en_US",
@@ -110,10 +111,12 @@ export default function Guide() {
         G.irsBreach,
         G.irsLiaison,
         G.ftcBreachGuide,
+        S.ptinCount,
         S.proseriesReports,
       ]}
       read="December 27, 2026"
       related={[
+        "ptin-shows-returns-you-did-not-prepare",
         "efin-dropped-or-inactive",
         "email-asking-for-efin-letter",
         "tax-office-data-breach-who-to-tell",
@@ -418,7 +421,9 @@ export default function Guide() {
                           was
                           already
                           filed, or IRS letters to clients who haven&apos;t filed.{" "}
-                          <Cite s={[G.irs4557, G.irsBreach]} />
+                          <Cite s={[G.irs4557, G.irsBreach]} />{" "}
+                          <TextLink href="/blog/did-client-identity-theft-come-from-my-office">Our one-hour office check</TextLink>{" "}
+                          shows where to look.
                         </p>
                         <p>
                           If you think client information was stolen, contact your{" "}
@@ -527,9 +532,13 @@ export default function Guide() {
                 <TextLink href="/blog/wisp-log-and-records-to-keep">a filled-in month of records</TextLink>.
               </P>
               <P>
-                The EFIN count won&apos;t catch everything. Check the count on your own PTIN as well. It&apos;s in your online PTIN account, under “View Returns Filed Per
-                PTIN.” The IRS shows it only to attorneys, CPAs, enrolled agents and Annual Filing Season Program participants who file 50 or more
-                returns. Report misuse of a PTIN on Form 14157. <Cite s={G.irs4557}>Publication 4557, pages 8 and 9</Cite>
+                The EFIN count won&apos;t catch everything. Check the count on your own PTIN as well. It&apos;s in your online PTIN account, under “Returns per
+                PTIN.” The IRS page on that count, updated October 15, 2026, says it&apos;s there for everyone with returns processed
+                under their PTIN this year. <Cite s={S.ptinCount} />{" "}
+                Publication 4557, from June 2024, says only some preparers who file 50 or more returns can see it.{" "}
+                <Cite s={G.irs4557}>Page 8</Cite>{" "}
+                Look for yours either way. If it&apos;s too high, see{" "}
+                <TextLink href="/blog/ptin-shows-returns-you-did-not-prepare">what to do about returns you didn&apos;t prepare</TextLink>.
               </P>
             </>
           ),

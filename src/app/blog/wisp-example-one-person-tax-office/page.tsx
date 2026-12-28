@@ -237,6 +237,7 @@ export default function Guide() {
         "mfa-for-tax-preparers-which-logins",
         "how-to-fill-in-the-irs-security-plan-template",
         "tax-office-data-breach-who-to-tell",
+        "wisp-example-office-with-employees",
       ]}
       next={{ title: "See what your own plan still needs" }}
       sections={[
