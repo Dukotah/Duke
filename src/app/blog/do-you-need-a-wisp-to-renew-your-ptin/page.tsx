@@ -21,6 +21,7 @@ const S = {
     href: "https://www.irs.gov/tax-professionals/ptin-requirements-for-tax-return-preparers",
   },
   form2023: { label: "Form W-12, October 2023", href: "https://www.irs.gov/pub/irs-prior/fw12--2023.pdf" },
+  visitManual: { label: "Internal Revenue Manual 4.21.1", href: "https://www.irs.gov/irm/part4/irm_04-021-001r" },
   form2024: { label: "Form W-12, October 2024", href: "https://www.irs.gov/pub/irs-prior/fw12--2024.pdf" },
 } satisfies Record<string, Source>;
 
@@ -66,13 +67,13 @@ export default function Guide() {
       }
       sources={[
         G.formW12, G.formW12Help, S.form2023, S.form2024, S.renewalHelp, S.ptinPage, S.whoNeedsPtin,
-        G.safeguardsWho, G.ftcWritten, G.ftcParts, G.ftcExempt, G.irsTemplate, G.irs3112,
+        G.safeguardsWho, G.ftcWritten, G.ftcParts, G.ftcExempt, G.irsTemplate, G.safeguardsRule, S.visitManual,
       ]}
       related={[
         "wisp-example-one-person-tax-office",
+        "is-there-a-wisp-deadline",
         "what-is-a-wisp",
-        "under-5000-clients-ftc-safeguards",
-        "how-to-fill-in-the-irs-security-plan-template",
+        "irs-visit-tax-office-security-plan",
       ]}
       next={{ title: "Renewed without a plan? See what's missing" }}
       sections={[
@@ -98,7 +99,8 @@ export default function Guide() {
                 awareness.&rdquo; <Cite s={G.formW12Help}>Form W-12 instructions, page 3</Cite>
               </P>
               <P>
-                That plan is often called a WISP, short for Written Information Security Plan.{" "}
+                That plan is often called a WISP, short for Written Information Security Plan. If you&apos;ve heard about a “PTIN
+                data security plan,” it&apos;s the same document. The PTIN form has no plan of its own.{" "}
                 <TextLink href="/blog/what-is-a-wisp">What a WISP is, and who needs one</TextLink>{" "}
                 covers the basics.
               </P>
@@ -294,29 +296,64 @@ export default function Guide() {
           ),
         },
         {
-          title: "What to do this week",
+          title: "Can you file returns while your WISP isn't finished?",
           body: (
             <>
               <P>
-                Our{" "}
+                We found nothing in the FTC rule, the PTIN form or the IRS PTIN pages that tells you to stop preparing returns
+                until the plan is done. <Cite s={[G.safeguardsRule, G.formW12, S.ptinPage]} />{" "}
+                You do need a valid 2027 PTIN before you prepare returns for pay in 2027. <Cite s={S.ptinPage} />
+              </P>
+              <P>
+                That isn&apos;t permission to leave the plan for later. The FTC rule applies now, and it doesn&apos;t treat a list of
+                unfinished work as an extension. If you&apos;re worried about time you&apos;ve already gone without a plan, ask an
+                attorney.
+              </P>
+              <P>So start this evening. These four steps take one person about an hour and a half, by our estimate.</P>
+              <Table
+                caption="A first evening of work on a security plan, with our time estimates"
+                head={["Do this", "What you have at the end", "Our estimate"]}
+                body={[
+                  [
+                    "Fill in the first page above",
+                    "A name, a list of places and the start of your “not in place yet” list",
+                    "30 minutes",
+                  ],
+                  [
+                    <>
+                      Turn on a second login step for email and tax software.{" "}
+                      <TextLink href="/blog/mfa-for-tax-preparers-which-logins">Which other logins need one</TextLink>
+                    </>,
+                    "Two logins that a stolen password alone won't open",
+                    "40 minutes",
+                  ],
+                  [
+                    <>
+                      Look at whether your computer is encrypted.{" "}
+                      <TextLink href="/blog/encrypt-tax-office-computer">Where to look</TextLink>
+                    </>,
+                    "A yes with today's date, or one more item on the list",
+                    "10 minutes",
+                  ],
+                  [
+                    "Put the rest of the work on your calendar",
+                    "A day for each open item, starting this week",
+                    "10 minutes",
+                  ],
+                ]}
+              />
+              <P>
+                For the rest, our{" "}
                 <TextLink href="/blog/wisp-example-one-person-tax-office">filled-in plan for a one-person office</TextLink>{" "}
                 has wording to copy and a seven-day order of work. It comes to about 10 hours for one person, which is our
-                estimate. An office with staff will need longer. If you filled in the first page above, you&apos;ve started day 1.
+                estimate. An office with staff will need longer.
               </P>
               <P>
-                If you only have an hour today, turn on a second login step for email and tax software.{" "}
-                <TextLink href="/blog/mfa-for-tax-preparers-which-logins">Which logins need one</TextLink>{" "}
-                covers the rest.
-              </P>
-              <P>
-                You can also start from the free IRS sample, <Src s={G.irsTemplate} />. Change either one to match what your office
-                really does, and check the finished plan against the full list in <Src s={G.ftcParts} />. The rule doesn&apos;t
-                give you a week, and it doesn&apos;t treat a list of unfinished work as an extension.
-              </P>
-              <P>
-                If you hold information on fewer than 5,000 consumers, four parts of the rule don&apos;t apply. You still need the written plan.{" "}
-                <Cite s={G.ftcExempt} />{" "}
-                <TextLink href="/blog/under-5000-clients-ftc-safeguards">How to count, and what you can skip</TextLink>.
+                You can also start from the free IRS sample, <Src s={G.irsTemplate} />.{" "}
+                <TextLink href="/blog/how-to-fill-in-the-irs-security-plan-template">Our guide to filling it in</TextLink>{" "}
+                shows which lines to change. Check the finished plan against the full list in <Src s={G.ftcParts} />. If you hold
+                information on fewer than 5,000 consumers, <TextLink href="/blog/under-5000-clients-ftc-safeguards">four parts
+                of that list don&apos;t apply</TextLink>. <Cite s={G.ftcExempt} />
               </P>
             </>
           ),
@@ -325,24 +362,17 @@ export default function Guide() {
           title: "Is there a deadline?",
           body: (
             <>
-              <P>There is one for the PTIN. The plan is already due if the rule covers you.</P>
-              <Table
-                caption="PTIN dates compared with the duty to have a plan"
-                head={["", "Your PTIN", "Your written plan"]}
-                body={[
-                  ["When", "It expires December 31 every year. Renewal opens in mid-October.", "The duty is in force now, all year. It isn't tied to December 31."],
-                  ["Who asks for it", "The IRS", "The FTC Safeguards Rule"],
-                  ["What you send", "The renewal and an $18.75 fee for 2027", "Nothing in the renewal form or the rule tells you to file your plan with the IRS or FTC"],
-                  ["How often", "Renew it every year", "Keep it up to date. The IRS sample suggests a review at least once a year"],
-                ]}
-              />
               <P>
-                PTIN dates and the fee are from the <Src s={S.renewalHelp} />.
+                Your PTIN has one. It expires on December 31 every year, and renewal opens in mid-October. The fee for 2027 is
+                $18.75. <Cite s={S.renewalHelp} />{" "}
+                The IRS says renewing online takes about 15 minutes, and a paper form takes 6 weeks to process.{" "}
+                <Cite s={S.ptinPage} />{" "}
+                An unfinished plan is no reason to put off renewing.
               </P>
               <P>
-                You need a valid 2027 PTIN before you prepare returns for pay in 2027. The IRS says renewing online takes about
-                15 minutes, and a paper form takes 6 weeks to process. <Cite s={S.ptinPage} />{" "}If your plan
-                isn&apos;t finished, line 11 gives you no reason to put off renewing.
+                The plan isn&apos;t tied to December 31. If the FTC rule covers you, it&apos;s already due.{" "}
+                <TextLink href="/blog/is-there-a-wisp-deadline">Is there a WISP deadline?</TextLink>{" "}
+                explains that, and lists the dates that do matter to a tax office.
               </P>
             </>
           ),
@@ -362,12 +392,11 @@ export default function Guide() {
                   save a copy of it.
                 </>,
                 <>
-                  <strong className="font-semibold text-white">Whether anyone will ask to see your plan later.</strong>{" "}Line 11
-                  doesn&apos;t mention anyone reviewing it. Separately, the IRS can visit offices that e-file. Its list of what
-                  that monitoring may include has &ldquo;Review records&rdquo; and &ldquo;Observing office and security
-                  procedures.&rdquo;{" "}
-                  <Cite s={G.irs3112}>Publication 3112, page 19</Cite>{" "}It doesn&apos;t say there whether that includes reading
-                  your plan.
+                  <strong className="font-semibold text-white">Whether your answer leads anyone to ask for your plan.</strong>{" "}Line 11
+                  doesn&apos;t mention anyone reviewing it. An IRS e-file visit is a separate matter. The IRS manual for those
+                  visits has the question &ldquo;Is there a security plan? If yes, review the security plan.&rdquo;{" "}
+                  <Cite s={S.visitManual}>Section 4.21.1.20</Cite>{" "}
+                  <TextLink href="/blog/irs-visit-tax-office-security-plan">What happens on a visit</TextLink>.
                 </>,
               ]}
             />

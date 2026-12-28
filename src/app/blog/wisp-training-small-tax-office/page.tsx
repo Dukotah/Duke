@@ -326,6 +326,11 @@ export default function Guide() {
                   the first steps after a click
                 </TextLink>.
               </P>
+              <P>
+                Fake messages are one topic.{" "}
+                <TextLink href="/blog/small-business-cybersecurity-threats-sonoma-county">Four other common problems</TextLink>{" "}
+                can fill the next session.
+              </P>
             </>
           ),
         },

@@ -165,7 +165,8 @@ export default function Guide() {
               />
               <P>
                 If you have more than one setup, check each one. An office can have a plain website that doesn&apos;t need
-                registering and an organizer that does.
+                registering and an organizer that does. If you&apos;re still planning the plain one, see{" "}
+                <TextLink href="/blog/how-much-does-a-website-cost-for-a-small-business">what a small office website costs</TextLink>.
               </P>
               <P>
                 Some firms also offer a “Start Now” link where taxpayers prepare their own return in another company&apos;s

@@ -412,8 +412,9 @@ export default function Guide() {
                     body: (
                       <>
                         <p>
-                          A high count doesn&apos;t prove that. A thief could have only your EFIN. But the IRS lists it as a
-                          clue to data theft. Look for other clues, such as clients whose returns are rejected because one
+                          A high count doesn&apos;t prove that. A thief could have only your EFIN, which is{" "}
+                          <TextLink href="/blog/hide-efin-ptin-on-client-copy">printed on some papers clients get</TextLink>. But the
+                          IRS lists a high count as a clue to data theft. Look for other clues, such as clients whose returns are rejected because one
                           was
                           already
                           filed, or IRS letters to clients who haven&apos;t filed.{" "}

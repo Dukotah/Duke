@@ -327,7 +327,8 @@ export default function Guide() {
               <P>
                 If your own website will collect tax details or files, you may have to list it with the IRS once you&apos;re
                 approved to e-file.{" "}
-                <TextLink href="/blog/register-tax-website-with-irs">Which websites to register</TextLink>.
+                <TextLink href="/blog/register-tax-website-with-irs">Which websites to register</TextLink>. If you don&apos;t have a site yet, here&apos;s{" "}
+                <TextLink href="/blog/how-much-does-a-website-cost-for-a-small-business">what one costs, and what to keep off it</TextLink>.
               </P>
               <CopyText title="Day 4 lines" text={DAY_4} />
             </>

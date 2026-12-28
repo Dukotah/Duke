@@ -2,7 +2,7 @@ import { TextLink } from "@/components/compliance";
 import { LINK } from "@/components/compliance/styles";
 import type { Source } from "@/content/compliance/sources";
 import GuidePage, { guideMetadata } from "../_guides/GuidePage";
-import { Cite, Example, List, Named, Numbered, P, Table } from "../_guides/pieces";
+import { Cite, Example, List, Named, P, Table } from "../_guides/pieces";
 import { G } from "../_guides/sources";
 
 const SLUG = "tax-season-security-checklist";
@@ -12,6 +12,10 @@ const S = {
   efin: {
     label: "the IRS page on looking after your EFIN",
     href: "https://www.irs.gov/tax-professionals/how-to-maintain-monitor-and-protect-your-efin",
+  },
+  counts: {
+    label: "the IRS picture guide to EFIN counts",
+    href: "https://www.irs.gov/pub/irs-efile/check_efin_statistics.pdf",
   },
 } as const satisfies Record<string, Source>;
 
@@ -145,10 +149,10 @@ export default function Guide() {
         G.ftcParts,
         G.safeguardsWho,
         G.ftcWritten,
-        G.ftcExempt,
         G.irs4557,
         G.irsTemplate,
         S.efin,
+        S.counts,
         G.irs3112,
         G.irs1345,
         G.irsLiaison,
@@ -352,7 +356,9 @@ export default function Guide() {
                       <>
                         <From>{EFILE}</From> Changes must be sent within 30 days. Look for people who have left, an old address or
                         an old phone number. The IRS says out-of-date details can lead it to make your EFIN inactive.{" "}
-                        <Cite s={[G.irs3112, S.efin]} />
+                        <Cite s={[G.irs3112, S.efin]} />{" "}
+                        If yours already shows as inactive, see{" "}
+                        <TextLink href="/blog/efin-dropped-or-inactive">how to get it back</TextLink>.
                       </>
                     ),
                   },
@@ -361,10 +367,13 @@ export default function Guide() {
                     body: (
                       <>
                         <From>{ADVICE}</From> The EFIN Status page shows how many returns the IRS has received under your number.
-                        Write down today&apos;s count and the date as your starting point. The IRS page doesn&apos;t say when the
-                        count starts over for a new year, so it may not be zero. Once you open, check it every week. If it&apos;s
-                        much higher than what you sent, call the IRS e-help Desk at 866-255-0654.{" "}
-                        <Cite s={[S.efin, G.irs4557]} />{" "}
+                        Write down today&apos;s count, the processing year beside it and the date. An IRS sample screen from
+                        2016 shows totals for the year so far, with a year on each row. We found no IRS page that says which
+                        day a new year&apos;s count begins, so you may still see last year&apos;s.{" "}
+                        <Cite s={[S.efin, S.counts]} />{" "}
+                        Once you open, check it every week. The IRS says to contact its e-help Desk, 866-255-0654, if the total is more
+                        than you filed. <Cite s={G.irs4557}>Publication 4557, page 9</Cite>{" "}
+                        We&apos;d call the same day about any extra returns you can&apos;t explain.{" "}
                         <TextLink href="/blog/efin-shows-too-many-returns">How to compare the count</TextLink>.
                       </>
                     ),
@@ -431,7 +440,9 @@ export default function Guide() {
                     body: (
                       <>
                         <From>{OURS}</From> Write what&apos;s unfinished at the bottom, with a name and a date. If the week showed
-                        that something in your plan is wrong, fix the plan as well.
+                        that something in your plan is wrong, fix the plan as well. Here&apos;s{" "}
+                        <TextLink href="/blog/wisp-log-and-records-to-keep">what else to keep a record of</TextLink>{" "}
+                        during the year.
                       </>
                     ),
                   },
@@ -511,64 +522,15 @@ export default function Guide() {
           ),
         },
         {
-          title: "No plan yet? The first evening's work",
+          title: "No plan yet?",
           body: (
             <>
               <P>
                 The FTC rule requires a written security plan, often called a WISP. <Cite s={G.ftcWritten} />{" "}
-                Here is <TextLink href="/blog/what-is-a-wisp">what a WISP is and who needs one</TextLink>. You won&apos;t finish
-                a good one in an evening, but in about two hours, our estimate, you can make a real start.
+                Our guide has <TextLink href="/blog/what-is-a-wisp#three-ways-to-get-one">four steps for starting today</TextLink>.
+                You won&apos;t finish a good plan in an evening. Do those steps first, then use the five days above to close as many
+                gaps as you can.
               </P>
-              <Numbered
-                items={[
-                  {
-                    title: "Name the person in charge",
-                    body: (
-                      <p>
-                        One name and today&apos;s date. The rule calls this person the Qualified Individual. In a small office it
-                        can be the owner. <Cite s={G.ftcParts}>314.4(a)</Cite>
-                      </p>
-                    ),
-                  },
-                  {
-                    title: "List where client information is",
-                    body: (
-                      <p>
-                        Include programs, computers, phones, drives, email, paper, and companies that hold files for you. Beside
-                        each, write who can open it.
-                      </p>
-                    ),
-                  },
-                  {
-                    title: "Write down what could go wrong",
-                    body: (
-                      <p>
-                        Go down that list. For each place, note how someone could get in or how files could be lost, what protects
-                        it now, and what&apos;s missing. The plan has to be based on this. If you hold information on fewer than
-                        5,000 people, the rule doesn&apos;t require this part in writing, but write it anyway.{" "}
-                        <Cite s={[G.ftcParts, G.ftcExempt]} />
-                      </p>
-                    ),
-                  },
-                  {
-                    title: "Start the IRS sample plan",
-                    body: (
-                      <p>
-                        Fill in only what is true tonight. Don&apos;t say every login has a second step if you haven&apos;t looked.{" "}
-                        <TextLink href="/blog/how-to-fill-in-the-irs-security-plan-template">How to fill in the template</TextLink>.
-                      </p>
-                    ),
-                  },
-                  {
-                    title: "End with a “not yet” list",
-                    body: (
-                      <p>
-                        Put a name and a date beside each gap. Then use the five days above to close as many as you can.
-                      </p>
-                    ),
-                  },
-                ]}
-              />
               <P>
                 To see where you&apos;re headed, read{" "}
                 <TextLink href="/blog/wisp-example-one-person-tax-office">a filled-in plan for a one-person office</TextLink>.

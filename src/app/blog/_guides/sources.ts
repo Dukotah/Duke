@@ -28,7 +28,7 @@ export const G = {
   },
   irsLiaison: {
     label: "IRS Stakeholder Liaison contacts",
-    href: "https://www.irs.gov/businesses/small-businesses-self-employed/stakeholder-liaison-local-contacts",
+    href: "https://www.irs.gov/businesses/small-businesses-self-employed/stakeholder-liaison-contacts",
   },
   irsAi: { label: "IRS bulletin 2026-19", href: "https://content.govdelivery.com/accounts/USIRS/bulletins/41d6e70" },
   taxConsent: { label: "26 CFR 301.7216-3", href: "https://www.ecfr.gov/current/title-26/section-301.7216-3" },

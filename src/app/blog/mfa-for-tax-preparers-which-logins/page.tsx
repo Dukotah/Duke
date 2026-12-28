@@ -13,6 +13,20 @@ const S = {
     href: "https://www.irs.gov/newsroom/multi-factor-authentication-key-protection-to-tax-professionals-security-arsenal-now-required",
   },
   drake: { label: "Drake Software's page on the second step", href: "https://kb.drakesoftware.com/kb/Drake-Tax/18589.htm" },
+  drakeSetup: { label: "Drake's setup steps", href: "https://kb.drakesoftware.com/kb/Drake-Tax/15895.htm" },
+  drakeTimeout: { label: "Drake on time-outs", href: "https://kb.drakesoftware.com/kb/Drake-Tax/14304.htm" },
+  intuit: {
+    label: "Intuit on the second step",
+    href: "https://accountants.intuit.com/support/en-us/help-article/account-management/safeguarding-online-account-two-factor/L3IentZSm_US_en_US",
+  },
+  lacerte: {
+    label: "Intuit on what's new in Lacerte",
+    href: "https://accountants.intuit.com/support/en-us/help-article/taxation/new-lacerte/L8R0nWT0b_US_en_US",
+  },
+  msTexts: {
+    label: "Microsoft on the end of texts and calls",
+    href: "https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement",
+  },
   windowsHello: {
     label: "Microsoft on Windows Hello",
     href: "https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/",
@@ -98,9 +112,10 @@ export default function Guide() {
       lead="This is for small offices that prepare tax returns for pay. It has a worksheet for 12 common logins, and wording for the written exception if you truly need one."
       sources={[
         G.ftcParts, G.safeguardsWho, G.ftcExempt, G.ftcRulemaking, G.irs4557, G.irsTemplate, S.irsRelease,
-        G.nistPasswords, G.cisaRansomware, S.drake, S.windowsHello, S.windowsPin,
+        G.nistPasswords, G.cisaRansomware, S.drake, S.drakeSetup, S.drakeTimeout, S.intuit, S.lacerte, S.msTexts,
+        S.windowsHello, S.windowsPin,
       ]}
-      related={["why-your-business-needs-mfa", "does-tax-software-cover-your-wisp", "seasonal-staff-logins-tax-season", "under-5000-clients-ftc-safeguards"]}
+      related={["why-your-business-needs-mfa", "second-step-without-a-smartphone", "does-tax-software-cover-your-wisp", "tax-office-password-rules"]}
       next={{ title: "See which of your logins still need a second step" }}
       sections={[
         {
@@ -172,7 +187,7 @@ export default function Guide() {
                   ["4. Cloud storage", "Yes, if any client file is in it.", "Personal accounts that staff have used for work files, as well as the office account."],
                   ["5. Backup", "Yes, if client files are in the backup.", "The website where backups can be opened or deleted."],
                   ["6. Remote access", "Yes. It opens an office computer from outside.", "Your IT person's connection as well as your own. Remove any tool nobody uses."],
-                  ["7. Office computers", "Yes, if files or saved logins are on them.", "How each person unlocks the computer. See the section on what isn't settled."],
+                  ["7. Office computers", "Yes, if files or saved logins are on them.", "How each person unlocks the computer. See the section on opening a client PDF."],
                   ["8. Phones and tablets", "Yes, if work email or files are on them.", "A screen lock on the phone, and a second step on each work account it opens."],
                   ["9. Password manager", "Yes, in effect. It opens the accounts above.", "The main login, for every person."],
                   ["10. IRS accounts", "Yes, if you use them to see client records.", "The IRS runs this sign-in. Choose the strongest second step it offers, and give each person their own account."],
@@ -187,7 +202,8 @@ export default function Guide() {
               </P>
               <P>
                 To turn a second step on, use <TextLink href="/blog/why-your-business-needs-mfa">our setup guide</TextLink>. Start
-                with email, because it can often be used to reset your other passwords.
+                with email, because it can often be used to reset your other passwords. If someone has no smartphone, there are{" "}
+                <TextLink href="/blog/second-step-without-a-smartphone">other ways to do it</TextLink>.
               </P>
             </>
           ),
@@ -198,7 +214,8 @@ export default function Guide() {
             <>
               <P>
                 Paste this into a document and fill in one line for each login. If you have two products of the same kind, add a
-                line. Our estimate is 45 minutes for one person and an hour and a half for an office of five, including turning on what you find switched off.
+                line. Our estimate is 45 minutes for one person and an hour and a half for an office of
+                five, including turning on what you find switched off.
               </P>
               <CopyText title="Login worksheet" text={WORKSHEET} />
               <P>
@@ -236,13 +253,36 @@ export default function Guide() {
           ),
         },
         {
-          title: "Can you turn off the code in your tax software?",
+          title: "Can you turn off the code in Drake or ProSeries if you work alone?",
           body: (
             <>
               <P>
-                Being tired of codes isn&apos;t enough of a reason. The rule allows it only when something reasonably equivalent or
-                stronger is in place and your Qualified Individual has approved it in writing.
+                Working alone isn&apos;t an exception, and neither is being tired of codes. The rule allows it only when something
+                reasonably equivalent or stronger is in place and your Qualified Individual has approved it in writing. In a
+                one-person office you&apos;d be approving it for yourself, and the test is the same.
               </P>
+              <H>What the settings do</H>
+              <List
+                items={[
+                  <>
+                    <strong className="text-white">Drake Tax.</strong>{" "}The second step has been on by default for every preparer since
+                    Drake Tax 2021. The main administrator can turn it off, for one person or for everyone, separately in each
+                    year&apos;s program. So check last year&apos;s program too. <Cite s={S.drakeSetup} />
+                  </>,
+                  <>
+                    <strong className="text-white">ProSeries and Lacerte.</strong>{" "}The setting is in your Intuit account, under Sign in &amp;
+                    Security. Two things there are easy to mix up. Intuit asks everyone for a code on a new computer, and again from
+                    time to time. “Two-step verification” is a separate choice that asks at every sign-in. Turning that choice off
+                    doesn&apos;t stop the first kind. The same page says a second step “will be required in tax year ’24,” so ask Intuit
+                    whether your version still gives you the choice. <Cite s={S.intuit} />
+                  </>,
+                ]}
+              />
+              <P>
+                The rule doesn&apos;t say whether a code only on new computers and from time to time is enough. We suggest turning
+                on the one that asks every time.
+              </P>
+              <H>Is it a violation to turn it off?</H>
               <P>The official sources don&apos;t describe this the same way:</P>
               <List
                 items={[
@@ -255,8 +295,8 @@ export default function Guide() {
                   </>,
                   <>
                     Drake, writing about its own product, says preparers with safeguards that meet or exceed the requirement may
-                    turn it off, and that those who do so without adequate safeguards violate the rule. It recommends leaving it
-                    on. <Cite s={S.drake} />
+                    turn it off, and that those who do so without adequate safeguards violate the rule. It says the other
+                    safeguards have to be written into your security plan, and it recommends leaving the second step on. <Cite s={S.drake} />
                   </>,
                 ]}
               />
@@ -347,7 +387,7 @@ export default function Guide() {
                 body={[
                   ["Security key or passkey", <>First choice, above all for email. CISA, the federal cybersecurity agency, recommends the kind that a fake login page can&apos;t trick. <Cite s={G.cisaRansomware} /></>],
                   ["App on your phone", "Good for most programs. Never approve a sign-in you didn't start."],
-                  ["Text message", "Better than a password alone. Use it if it's all you're offered, and note that on your worksheet."],
+                  ["Text message", <>Better than a password alone. Use it if it&apos;s all you&apos;re offered, and note that on your worksheet. Microsoft is ending its own texts and calls for Microsoft 365 work accounts on February 1, 2027, and on July 1, 2027 for Global Administrators, the people with full control. <Cite s={S.msTexts} /></>],
                   ["Code sent to your email", <>Avoid it. If someone is in your email, they get the code too. NIST, which writes federal security standards, says email shall not be used this way. The FTC rule doesn&apos;t mention it. <Cite s={G.nistPasswords} /></>],
                 ]}
               />
@@ -379,10 +419,27 @@ export default function Guide() {
           ),
         },
         {
-          title: "What isn't settled",
+          title: "Do you need a second step to open a client PDF on your own computer?",
           body: (
             <>
-              <H>Unlocking one office computer that isn&apos;t connected to anything</H>
+              <P>
+                The rule doesn&apos;t mention opening a file. It asks for a second step when a person gets into a system that holds
+                client information, or connects to one. So what matters is how you got to the PDF.
+              </P>
+              <Table
+                caption="Where a client PDF is and where the second step belongs"
+                head={["Where the PDF is", "Where the second step goes"]}
+                body={[
+                  ["In your portal, email or cloud storage", "On that sign-in. You don't need another one for each file."],
+                  ["In a cloud folder that copies files to your computer", "On the cloud account, and on the computer too, because a copy is stored there."],
+                  ["Saved only on your computer", "On the sign-in to the computer. That's our reading, and it isn't settled. See below."],
+                ]}
+              />
+              <P>
+                A password on the PDF itself isn&apos;t a second step. It&apos;s one more thing you know.{" "}
+                <TextLink href="/blog/password-protect-tax-return-pdf">What a PDF password does do</TextLink>.
+              </P>
+              <H>What isn&apos;t settled: one computer that isn&apos;t connected to anything</H>
               <P>
                 The rule doesn&apos;t say how it applies to a single stand-alone computer. The wording points toward yes: a computer
                 with client files on it contains customer information, and the IRS has said a second step “should be used to secure
@@ -394,13 +451,63 @@ export default function Guide() {
                 Hello, which opens the computer with a PIN, face or fingerprint tied to that machine. Microsoft describes Windows
                 Hello as two-factor, but says it&apos;s less secure on a “local account,” meaning one that isn&apos;t tied to a Microsoft
                 or work account. A stand-alone computer may use one, so ask. <Cite s={S.windowsHello} />{" "}Windows also has an
-                older “convenience PIN” that still uses the password behind the scenes, so ask which one you have. <Cite s={S.windowsPin} />{" "}Check whether the computer still
-                opens with only a password, because that would skip the second step.
+                older “convenience PIN” that still uses the password behind the scenes, so ask which one you have.{" "}
+                <Cite s={S.windowsPin} />{" "}Check whether the computer still opens with only a password, because that would skip the
+                second step.
               </P>
               <P>
                 If you decide not to, treat it like any other exception: write down what protects the computer instead, and have your
                 Qualified Individual approve it. An attorney can tell you whether your reasoning holds up.
               </P>
+              <P>
+                Encryption is a separate job. It protects the files if the computer is stolen.{" "}
+                <TextLink href="/blog/encrypt-tax-office-computer">How to check that it&apos;s on</TextLink>.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "Why does the software keep logging you out?",
+          body: (
+            <>
+              <P>
+                So that an open client file isn&apos;t left on the screen when you walk away. You may hear that the IRS or the FTC
+                sets the number of minutes. We found no number in the FTC rule or in IRS Publication 4557. Publication 4557 says
+                only to lock employee computers with a password “after a period of inactivity.”{" "}
+                <Cite s={G.irs4557}>Publication 4557, page 14</Cite>
+              </P>
+              <P>The number comes from the software maker:</P>
+              <Table
+                caption="When three makers say their programs lock or sign you out"
+                head={["Program", "What its maker says"]}
+                body={[
+                  ["Drake Tax", <>Locks after 30 minutes without activity, or 15 for an administrator. It also locks after 24 hours of steady use. An administrator can change the first number for each user, under “Inactivity Lockout Time.” <Cite s={S.drakeTimeout} /></>],
+                  ["Lacerte", <>Intuit says it removed the 30-minute limit, and you can leave Lacerte running for up to 12 hours. <Cite s={S.lacerte} /></>],
+                  ["ProSeries", "We found no Intuit help page that gives a number. Ask Intuit support."],
+                ]}
+              />
+              <P>
+                For comparison, NIST suggests no more than 1 hour without activity and 24 hours in all for sign-ins that use a
+                second step. It writes those standards for federal agencies, and the FTC rule doesn&apos;t adopt them.{" "}
+                <Cite s={G.nistPasswords} />
+              </P>
+              <H>Don&apos;t use a mouse jiggler</H>
+              <P>
+                A mouse jiggler is a gadget or program that moves the pointer so the computer thinks you&apos;re still there. It
+                keeps client files open to anyone who walks up, or to anyone already connected to the computer from outside. The IRS
+                sample plan says computers “must be locked from access when employees are not at their desks.” If you copied that
+                line, a jiggler makes your own plan untrue. <Cite s={G.irsTemplate}>Publication 5708, page 9</Cite>
+              </P>
+              <H>What to do about it</H>
+              <List
+                items={[
+                  "In Drake, do your daily work under a preparer login. The administrator login locks sooner.",
+                  <>If Drake locks within seconds, check the computer&apos;s date, time and time zone. Drake says a clock that doesn&apos;t match your phone can cause that. <Cite s={S.drakeSetup} /></>,
+                  "Save your work before you get up. Drake warns that you may lose unsaved work if you close the program at the lock screen.",
+                  "When you leave your desk, lock the computer yourself. On Windows, hold the Windows key and press L.",
+                  "Pick a number of minutes you can live with, set it on every computer, and write that number in your plan. We suggest 10 to 15 for the computer itself.",
+                ]}
+              />
               <H>The “remember this device” box</H>
               <P>
                 The rule doesn&apos;t mention it or say how often a second step has to be asked for. We suggest leaving it unticked on
