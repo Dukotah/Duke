@@ -15,8 +15,15 @@ function Say({ text }: { text: string }) {
   );
 }
 
+/** A cell, line by line. */
+function Lines({ text, lead }: { text: string; lead?: true }) {
+  return text.split("\n").map((line, i) => (
+    <span key={i} className={`${i || lead ? "block" : ""} ${lead && i === 0 ? "font-semibold text-white" : ""}`}><Say text={line} /></span>
+  ));
+}
+
 function PlanTable({ block }: { block: Extract<Block, { kind: "table" }> }) {
-  const { name, head, rows, widths } = block;
+  const { name, head, rows, widths, lead } = block;
   const all = widths.reduce((a, b) => a + b, 0);
   // Real columns from sm up and on paper. On phones each row stacks, with the
   // column name first. The roles keep it a table for screen readers.
@@ -35,13 +42,14 @@ function PlanTable({ block }: { block: Extract<Block, { kind: "table" }> }) {
           return (
             <tr key={r} role="row" className={`border-b border-hairline py-3 align-top sm:table-row sm:py-0 print:table-row ${byHand ? "hidden h-9" : "block"}`}>
               {row.map((cell, i) => {
-                const cls = "block break-words sm:table-cell sm:py-2.5 sm:pr-3 sm:last:pr-0 print:table-cell print:py-1.5 print:pr-3";
+                const byPen = cell === "\u00a0";
+                const cls = `${byPen ? "hidden" : "block"} break-words sm:table-cell sm:py-2.5 sm:pr-3 sm:last:pr-0 print:table-cell print:py-1.5 print:pr-3`;
                 return i === 0 && cell ? (
-                  <th key={i} role="rowheader" scope="row" className={`${cls} font-medium text-white`}><Say text={cell} /></th>
+                  <th key={i} role="rowheader" scope="row" className={`${cls} ${lead ? "font-normal text-zinc-300" : "font-medium text-white"}`}><Lines text={cell} lead={lead} /></th>
                 ) : (
                   <td key={i} role="cell" className={`${cls} mt-1 text-zinc-300 sm:mt-0`}>
                     <span aria-hidden="true" className="text-zinc-400 sm:hidden print:hidden">{head[i]}: </span>
-                    <Say text={cell} />
+                    <Lines text={cell} />
                   </td>
                 );
               })}

@@ -46,7 +46,7 @@ ${offices.map((o) => `- [${label(o.name)}](${SITE_URL}${o.href})`).join("\n")}
 ## Free tools for tax offices
 
 - [15 questions for tax offices](${SITE_URL}/tools/wisp): Shows what is in place, what to fix first and what a small office can skip. No email needed. Answers stay in the browser.
-- [Security plan builder for tax offices](${SITE_URL}/tools/wisp-builder): Answer plain questions and download a draft written information security plan (WISP) as a Word file, plus a dated list of what isn't done. The page lists every question and a full sample plan. No email needed.
+- [Security plan builder for tax offices](${SITE_URL}/tools/wisp-builder): Three short screens, mostly taps, then download a draft written information security plan (WISP) as a Word file, plus a dated list of what isn't done. The page lists every question and a full sample plan. No email needed.
 - ${TAX_ONLY ? "Offices can also go through the questions" : "Other offices can go through the questions"} by phone.
 
 ## More

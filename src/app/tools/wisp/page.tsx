@@ -51,8 +51,8 @@ export default function WispCheckPage() {
               says you need one, whatever your size.
             </p>
             <p className="mt-4 text-zinc-300">
-              Ready to write yours? <TextLink href={BUILDER_URL}>The free plan builder</TextLink> asks more and gives you a
-              draft in Word.
+              Ready to write yours? <TextLink href={BUILDER_URL}>The free plan builder</TextLink> can use your answers and
+              gives you a draft in Word.
             </p>
             <div className="mt-6 rounded-md border border-hairline p-5 text-zinc-300">
               <h2 className="font-semibold text-white">Your answers stay in this browser</h2>

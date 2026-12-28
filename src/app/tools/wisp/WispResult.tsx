@@ -337,8 +337,8 @@ export default function WispResult({
       <section className={`${card} print:hidden`}>
         <h2 className={HEADING}>Write the plan yourself</h2>
         <p className="mt-3 text-zinc-300">
-          Our free builder asks more about your office and gives you a draft written plan as a Word file, with a dated list
-          of what isn&apos;t done yet. You don&apos;t need to give an email there either. Your answers here don&apos;t carry over.
+          Our free builder turns these answers into a draft written plan as a Word file, with a dated list
+          of what isn&apos;t done yet. It asks if you want to use them, and you don&apos;t need to give an email there either.
         </p>
         <p className="mt-3"><TextLink href={BUILDER_URL}>Build my written plan</TextLink></p>
       </section>

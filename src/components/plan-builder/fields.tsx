@@ -74,7 +74,7 @@ export function Select({ label, value, options, onChange }: { label: string; val
 
 /** Pick one. Where there is no "Don't know", an answer can be cleared. */
 export function Pick({
-  label, why, note, options, value, onChange, columns = 4,
+  label, why, note, options, value, onChange, columns = 4, tight = false, clear = true,
 }: {
   label: string;
   why?: string;
@@ -83,16 +83,20 @@ export function Pick({
   value: string;
   onChange: (v: string) => void;
   columns?: 2 | 3 | 4;
+  /** Two columns on phones, for short names. */
+  tight?: boolean;
+  clear?: boolean;
 }) {
   const id = useId();
   const cols = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "grid-cols-2 sm:grid-cols-4" }[columns];
+  const phone = tight ? "grid-cols-2" : "";
   return (
     <fieldset className="min-w-0" aria-describedby={why ? `${id}-why` : undefined}>
       <legend className={`${ASK} float-left w-full`}>{label}</legend>
       <div className="clear-both">
         {why && <p id={`${id}-why`} className={WHY}>{why}</p>}
         {note}
-        <div className={`mt-3 grid gap-2 ${cols}`}>
+        <div className={`pt-3 grid gap-2 ${phone} ${cols}`}>
           {options.map((o) => (
             <label key={o.id} className={`${PICK} ${value === o.id ? PICKED : NOT_PICKED}`}>
               <input type="radio" name={id} checked={value === o.id} onChange={() => onChange(o.id)} className="h-4 w-4 shrink-0 accent-copper outline-none" />
@@ -100,7 +104,7 @@ export function Pick({
             </label>
           ))}
         </div>
-        {value && !options.some((o) => o.id === "unsure") && (
+        {clear && value && !options.some((o) => o.id === "unsure") && (
           <button type="button" onClick={() => onChange("")} className="mt-1 inline-flex min-h-11 items-center text-sm text-zinc-300 underline underline-offset-4 hover:text-copper-bright">
             Clear this answer<span className="sr-only">: {label}</span>
           </button>

@@ -3,7 +3,7 @@
 import { TextLink } from "@/components/compliance/links";
 import { GHOST_BUTTON } from "@/app/tools/wisp/styles";
 import {
-  countClash, gapsIn, isSolo, needOf, nextStep, openItems, phoneContacts, recordOf, riskOf, sizeOf, standing, suggestDates, type OpenItem,
+  countClash, gapsIn, isSolo, needOf, nextStep, openItems, phoneContacts, recordOf, riskOf, standing, sizeOf, type OpenItem,
 } from "@/lib/plan-builder/answers";
 import { MAX_ROWS } from "@/lib/plan-builder/file";
 import { STATUS_WORDS } from "@/lib/plan-builder/plan";
@@ -24,9 +24,9 @@ const ANSWERS: Choice[] = [{ id: "yes", label: "Yes" }, { id: "partly", label: "
 const YES_NO: Choice[] = [{ id: "yes", label: "Yes" }, { id: "no", label: "Not yet" }, { id: "unsure", label: "Don't know" }];
 const NAMES = "plan-names";
 const JOBS = "plan-jobs";
-const NOTE = "mt-3 border-l-4 border-copper pl-4 text-[0.9375rem] leading-relaxed text-white";
+export const NOTE = "mt-3 border-l-4 border-copper pl-4 text-[0.9375rem] leading-relaxed text-white";
 
-const words = (c: BuilderContent, a: Answers) => (id: FieldId) => {
+export const words = (c: BuilderContent, a: Answers) => (id: FieldId) => {
   const f = c.fields[id];
   return { label: say(f.ask, isSolo(a)), why: say(f.why, isSolo(a)), example: f.example };
 };
@@ -35,7 +35,7 @@ const words = (c: BuilderContent, a: Answers) => (id: FieldId) => {
 const blankMeans = (a: Answers) => (a.office.lead.trim() ? `Blank means ${a.office.lead.trim()}` : undefined);
 
 /** A link that opens beside the tool, so nobody loses their place. */
-function GuideLink({ guide }: { guide: { slug: string; title: string } }) {
+export function GuideLink({ guide }: { guide: { slug: string; title: string } }) {
   return (
     <a href={`/blog/${guide.slug}`} target="_blank" rel="noopener" className="inline-block py-1.5 text-copper-bright underline decoration-1 underline-offset-4 hover:decoration-2">
       {guide.title}<span className="sr-only"> (opens in a new tab)</span>
@@ -43,7 +43,7 @@ function GuideLink({ guide }: { guide: { slug: string; title: string } }) {
   );
 }
 
-function Help({ item }: { item: Partial<OpenItem> }) {
+export function Help({ item }: { item: Partial<OpenItem> }) {
   if (!item.guide && !item.hard) return null;
   return (
     <p className="mt-1 flex flex-wrap items-baseline gap-x-6 text-[0.9375rem] leading-relaxed text-zinc-300">
@@ -74,28 +74,16 @@ export function OfficeStep({ c, a, change, today }: StepProps) {
   const count = (patch: Partial<Answers["count"]>) => change((x) => ({ ...x, count: { ...x.count, ...patch } }));
   const person = (i: number, patch: Partial<Answers["people"][number]>) =>
     change((x) => ({ ...x, people: x.people.map((p, n) => (n === i ? { ...p, ...patch } : p)) }));
-  const size = sizeOf(c, a);
   return (
     <>
-      <Pick
-        {...w("size")}
-        options={c.sizes}
-        value={a.office.size}
-        onChange={(v) => office({ size: v as Answers["office"]["size"] })}
-        note={a.office.size === "large" && <p className={NOTE}>This tool is made for offices of up to 10 people. You can still use it, but a bigger office usually needs more than this plan covers.</p>}
-      />
-      <div className={BLOCK}><TextField {...w("officeName")} value={a.office.name} onChange={(name) => office({ name })} /></div>
-      <div className={BLOCK}><TextField {...w("address")} value={a.office.address} onChange={(address) => office({ address })} /></div>
-      <div className={`${BLOCK} space-y-6`}>
-        <TextField {...w("lead")} value={a.office.lead} onChange={(lead) => office({ lead })} />
-        {!solo && (
-          <>
-            <Pick {...w("outside")} columns={2} options={[{ id: "no", label: "Yes" }, { id: "yes", label: "No, they're from outside" }]} value={a.office.outside} onChange={(v) => office({ outside: v as "yes" | "no" | "" })} />
-            {a.office.outside === "yes" && <TextField {...w("senior")} value={a.office.senior} onChange={(senior) => office({ senior })} />}
-            <TextField {...w("backup")} value={a.office.backup} onChange={(backup) => office({ backup })} suggest={NAMES} />
-          </>
-        )}
-      </div>
+      <div><TextField {...w("address")} value={a.office.address} onChange={(address) => office({ address })} /></div>
+      {!solo && (
+        <div className={`${BLOCK} space-y-6`}>
+          <Pick {...w("outside")} columns={2} options={[{ id: "no", label: "Yes" }, { id: "yes", label: "No, they're from outside" }]} value={a.office.outside} onChange={(v) => office({ outside: v as "yes" | "no" | "" })} />
+          {a.office.outside === "yes" && <TextField {...w("senior")} value={a.office.senior} onChange={(senior) => office({ senior })} />}
+          <TextField {...w("backup")} value={a.office.backup} onChange={(backup) => office({ backup })} suggest={NAMES} />
+        </div>
+      )}
       {!solo && (
         <fieldset className={`${BLOCK} min-w-0`}>
           <legend className="float-left w-full text-lg font-semibold leading-snug text-white">{w("people").label}</legend>
@@ -126,38 +114,13 @@ export function OfficeStep({ c, a, change, today }: StepProps) {
           </div>
         </fieldset>
       )}
-      <div className={`${BLOCK} space-y-6`}>
-        <Pick
-          {...w("under")}
-          columns={3}
-          options={[{ id: "yes", label: "Yes, fewer" }, { id: "no", label: `No, ${c.sizeLine.toLocaleString("en-US")} or more` }, { id: "unsure", label: "Don't know" }]}
-          value={a.count.under}
-          onChange={(under) => count({ under: under as Answers["count"]["under"] })}
-        />
-        {a.count.under && a.count.under !== "unsure" && (
-          <div className="grid gap-x-6 gap-y-6 sm:grid-cols-2">
-            <TextField {...w("number")} value={a.count.number} onChange={(number) => count({ number })} inputMode="numeric" />
-            <TextField {...w("counted")} type="date" max={today} value={a.count.date} onChange={(date) => count({ date })} />
-          </div>
-        )}
+      <div className={BLOCK}>
+        <div className="grid gap-x-6 gap-y-6 sm:grid-cols-2">
+          <TextField {...w("number")} value={a.count.number} onChange={(number) => count({ number })} inputMode="numeric" />
+          <TextField {...w("counted")} type="date" max={today} value={a.count.date} onChange={(date) => count({ date })} />
+        </div>
         <div role="status">
-          {countClash(c, a) && <p className={NOTE}>Your number and your answer don&apos;t match. Check which one is right. Until they agree, we treat nothing as optional.</p>}
-          {!countClash(c, a) && size === "under" && (
-            <div className="rounded-md bg-ink-2 px-5 py-4 text-[0.9375rem] leading-relaxed text-zinc-300">
-              <p className="font-semibold text-white">These four are optional for you</p>
-              <ul className="mt-2 space-y-2">
-                {c.optionalParts.map((o) => <li key={o.rule}><span className="text-white">{o.skip}.</span> {o.still}</li>)}
-              </ul>
-              <p className="mt-2">Everything else still applies. An insurer, a contract or state law may ask for more.</p>
-            </div>
-          )}
-          {!countClash(c, a) && size === "over" && <p className={NOTE}>Nothing is optional because of size. Your plan will include every part.</p>}
-          {a.count.under === "unsure" && (
-            <div className={NOTE}>
-              <p>That&apos;s fine. Until you&apos;ve counted, we treat nothing as optional, and counting goes on your “not yet” list.</p>
-              <Help item={{ guide: c.setup.count.guide }} />
-            </div>
-          )}
+          {countClash(c, a) && <p className={NOTE}>This number doesn&apos;t match your answer about {c.sizeLine.toLocaleString("en-US")} people. Check which one is right. Until they agree, we treat nothing as optional.</p>}
         </div>
       </div>
     </>
@@ -372,12 +335,11 @@ export function TroubleStep({ c, a, change }: StepProps) {
   );
 }
 
-/** The dates and the "not yet" list. The buttons to take it away are in PlanBuilder. */
+/** The visitor's own dates and names. */
 export function ReviewStep({ c, a, change, today, tell }: StepProps) {
   const w = words(c, a);
   const solo = isSolo(a);
-  const open = openItems(c, a);
-  const undated = open.filter((i) => !i.date).length;
+  const open = openItems(c, a, today);
   const rec = (id: string, patch: Partial<Rec>) => change((x) => ({ ...x, records: { ...x.records, [id]: { ...recordOf(x, id), ...patch } } }));
   return (
     <>
@@ -394,23 +356,8 @@ export function ReviewStep({ c, a, change, today, tell }: StepProps) {
         ) : (
           <>
             <p className="mt-1 text-[0.9375rem] leading-relaxed text-zinc-300">
-              Give each one a date you can keep. This order is our suggestion. A date doesn&apos;t give you extra time under the rule, so start at the top.
+              The dates are our suggestions until you change them. A date doesn&apos;t give you extra time under the rule, so start at the top.
             </p>
-            {undated > 0 && (
-              <div className="mt-3">
-                <button
-                  type="button"
-                  className={GHOST_BUTTON}
-                  onClick={() => change((x) => {
-                    const dates = suggestDates(c, x, today);
-                    return { ...x, records: { ...x.records, ...Object.fromEntries(Object.entries(dates).map(([id, date]) => [id, { ...recordOf(x, id), date }])) } };
-                  })}
-                >
-                  {undated === open.length ? "Suggest dates for me" : `Suggest dates for the other ${undated}`}
-                </button>
-                <p className="mt-1.5 text-sm text-zinc-400">A few at a time, over about three months. You can change any of them.</p>
-              </div>
-            )}
             <ol className="mt-4 divide-y divide-hairline border-t border-hairline">
               {open.map((i, n) => (
                 <li key={i.id} className={`grid gap-x-6 gap-y-3 py-4 ${solo ? "sm:grid-cols-[minmax(0,1fr)_11.5rem]" : "sm:grid-cols-[minmax(0,1fr)_11.5rem_11rem]"}`}>
@@ -420,7 +367,7 @@ export function ReviewStep({ c, a, change, today, tell }: StepProps) {
                     <p className="mt-1 text-[0.9375rem] leading-relaxed text-zinc-300">{plain(tell(nextStep(i)))}</p>
                     <Help item={i} />
                   </div>
-                  <TextField small type="date" label="Finish by" value={i.date} onChange={(date) => rec(i.id, { date })} />
+                  <TextField small type="date" label={i.suggested ? "Finish by (suggested)" : "Finish by"} value={i.date} onChange={(date) => rec(i.id, { date })} />
                   {!solo && <TextField small label="Who" value={recordOf(a, i.id).who} hint={recordOf(a, i.id).who.trim() ? undefined : blankMeans(a)} onChange={(who) => rec(i.id, { who })} suggest={NAMES} />}
                 </li>
               ))}

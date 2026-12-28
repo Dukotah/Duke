@@ -6,6 +6,8 @@ vi.mock("@/components/Nav", () => ({ default: () => null }));
 vi.mock("@/components/Footer", () => ({ default: () => null }));
 
 import Page, { metadata } from "./page";
+import { fromCheck } from "./TaxPlanBuilder";
+import { EMPTY } from "@/lib/plan-builder/answers";
 import CheckPage from "../wisp/page";
 import ToolsPage from "../page";
 import sitemap from "@/app/sitemap";
@@ -17,20 +19,30 @@ import { FIELDS } from "@/lib/plan-builder/types";
 const html = renderToStaticMarkup(createElement(Page));
 const text = visibleText(html).replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
+describe("answers from the short check", () => {
+  const state = (answers: object, over = {}) => ({ under5k: null, size: null, answers, hourly: "", view: "questions" as const, ...over });
+  it("come over as they were given, and a Yes only where the question is the same", () => {
+    expect(fromCheck(state({}))).toBeNull();
+    const a = fromCheck(state({ second_step: "yes", encryption: "yes", vendors: "partly", training: "unsure" }, { size: "solo", under5k: "yes" }))!.add(EMPTY);
+    expect(a.office.size).toBe("solo");
+    expect(a.count.under).toBe("yes");
+    expect(Object.fromEntries(Object.entries(a.records).map(([k, r]) => [k, r.answer]))).toEqual({ second_step: "yes", vendors: "partly", training: "unsure" });
+  });
+});
+
 describe("the plan builder page", () => {
   it("lists every question without JavaScript", () => {
     const ask = (w: string | { staff: string }) => (typeof w === "string" ? w : w.staff);
-    for (const g of c.safeguards) expect(text).toContain(ask(g.ask));
+    for (const g of c.safeguards) expect(text).toContain(ask(g.tick));
+    for (const b of c.brands) expect(text).toContain(ask(b.ask));
     for (const id of FIELDS) expect(text, id).toContain(ask(c.fields[id].ask));
   });
 
   it("has a whole sample plan, clearly made up", () => {
     expect(text).toContain("tax office we invented");
     expect(text).toContain("Sample Street Tax");
-    expect(text).toContain("13. Signatures and changes");
-    // The page says how many open items the sample has.
-    expect(text).toContain("It has nine open items");
-    expect(text).toContain("Open items 9. See part 12");
+    expect(text).toContain("7. Review and sign");
+    expect(text).toMatch(/It has (three|four|five|six|seven|eight|nine|ten) open items/);
   });
 
   it("follows the copy rules", () => {

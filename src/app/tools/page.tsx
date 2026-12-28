@@ -33,7 +33,7 @@ export default function ToolsPage() {
       </Section>
       <Section
         title="Security plan builder for tax offices"
-        lead="Answer plain questions and leave with your own draft written plan as a Word file, plus a dated list of what isn't done yet."
+        lead="Tap through three short screens and leave with your own draft written plan as a Word file, plus a dated list of what isn't done yet."
       >
         <p><TextLink href={BUILDER_URL} className="text-lg font-semibold">Write your plan</TextLink></p>
       </Section>
