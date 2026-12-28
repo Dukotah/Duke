@@ -1,0 +1,84 @@
+/* While someone is working, the phone's Call bar would cover their answers. */
+body:has([data-plan-tool="open"]) [data-phone-bar] {
+  display: none;
+}
+
+/* The copy for paper sits at the end of the body and only shows in print. */
+[data-print-doc] {
+  display: none;
+}
+
+@page plan-paper {
+  size: letter;
+  margin: 15mm 16mm;
+}
+
+@media print {
+  body:has(> [data-print-doc]) > :not([data-print-doc]) {
+    display: none !important;
+  }
+
+  body:has(> [data-print-doc]) {
+    background: #fff;
+  }
+
+  /* Dark ink on white paper, in either look. */
+  [data-print-doc] {
+    --bg-0: #fff;
+    --bg-3: #f1ead8;
+    --copper: #6b3f1a;
+    --copper-bright: #6b3f1a;
+    --hairline: #bbb;
+    --color-white: #111;
+    --color-zinc-300: #222;
+    --color-zinc-400: #333;
+    --color-zinc-500: #777;
+    page: plan-paper;
+    display: block;
+    color: #111;
+    font-family: var(--font-heading);
+  }
+
+  /* Sizes on the page are in rem, so this sets them all for paper. */
+  html:has([data-print-doc]) {
+    font-size: 12px;
+  }
+
+  html:has([data-print-doc] .plan-compact) {
+    font-size: 10.5px;
+  }
+
+  [data-print-doc] .plan-compact :is(td, th) {
+    padding-block: 3px;
+    line-height: 1.35;
+  }
+
+  /* Keep a table with the line above it, and its headings with its first row. */
+  [data-print-doc] :is(thead, p:has(+ dl), p:has(+ table)) {
+    break-after: avoid;
+  }
+
+  [data-print-doc] dl {
+    break-inside: avoid;
+  }
+
+  [data-print-doc] .plan-compact > * + * {
+    margin-top: 8px;
+  }
+
+  [data-print-doc] :is(h2, h3, h4, h5, h6) {
+    break-after: avoid;
+  }
+
+  [data-print-doc] :is(tr, dl > div, li) {
+    break-inside: avoid;
+  }
+
+  [data-print-doc] .plan-break {
+    break-after: page;
+  }
+
+  .plan-blank {
+    print-color-adjust: exact;
+  }
+}
