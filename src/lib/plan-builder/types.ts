@@ -55,7 +55,26 @@ export type Answers = {
   pace: Pace | "";
   /** The day the suggested dates are counted from. */
   from: string;
+  /** Computers and phones they use, by setup id, so we can show the right steps. Never printed as a claim. */
+  uses: string[];
 };
+
+export type SetupNote = {
+  /** The protection it helps with. */
+  for: string;
+  title: string;
+  /** Only steps we read on the maker's own page. */
+  steps?: string[];
+  note?: string;
+  /** We couldn't confirm all of it. What to ask the maker. */
+  ask?: string;
+  maker?: Link;
+  guide?: { slug: string; title: string };
+  /** The day we read the maker's page, or looked for it. */
+  read: string;
+};
+/** One program or device, by the name visitors pick. Named like the row in `brands`, where there is one. */
+export type Setup = { id: string; kind: "email" | "software" | "computer" | "phone" | "storage"; name: string; notes: SetupNote[] };
 
 export type Pace = "fast" | "steady" | "slow";
 /** What we may guess. Each risk's rating is "risk:" and its id. Never a safeguard. */
@@ -130,6 +149,8 @@ export type PartId = (typeof PARTS)[number];
 export type DetailId = "office" | "information" | "equipment" | "trouble" | "dates" | `protections-${number}`;
 
 export type BuilderContent = {
+  /** Where this site lives, for links inside a file. */
+  site: string;
   /** Goes in the saved file, so a file from another kind of office isn't mixed up with this one. */
   trade: string;
   read: string;
@@ -147,6 +168,9 @@ export type BuilderContent = {
   devices: (Choice & { plain?: string; guess?: true })[];
   /** Common names to pick on the quick path, for these rows of `companies`. */
   brands: { company: string; ask: Words; names: string[] }[];
+  /** The settings to turn on in each program, and how to ask about each kind. */
+  setups: Setup[];
+  setupKinds: { id: Setup["kind"]; ask: string }[];
   guessKinds: string[];
   guessCadence: string;
   /** How we name each guess, on the screen and in the plan. */
@@ -170,6 +194,7 @@ export type BuilderContent = {
   /** `still` speaks to the visitor. `inPlan` is the same thing as the plan says it. */
   optionalParts: { skip: string; still: string; inPlan: string; rule: string }[];
   plan: PlanWords;
+  folder: FolderWords;
   sources: Link[];
 };
 
@@ -206,4 +231,25 @@ export type PlanWords = {
   logNote: Words;
   trainingNote: string;
   sources: string;
+};
+
+/** The other papers in the full folder. */
+export type FolderWords = {
+  staff: { title: string; start: string; rules: string[]; sign: string };
+  letter: {
+    title: string;
+    intro: Words;
+    /** Asked of every company, unless its own list says otherwise. */
+    asks: Record<string, string>;
+    /** What to call each kind of company, what it does for us, and its own questions. The keys of `asks` in `leave` aren't asked. */
+    kinds: { id: string; does: string; more: string[]; leave?: string[] }[];
+    /** Who to write to, when the name they picked is a product. */
+    makers: Record<string, string>;
+    close: string;
+    tracker: Words;
+  };
+  training: { title: string; topics: Words[]; solo: string; signing: string };
+  /** `names` is what to call a program they didn't name. */
+  log: { title: string; note: Words; names: Record<string, string>; rows: { what: Words; /** Only when this protection applies. */ only?: string; /** Only when one of these places is ticked. */ places?: string[] }[] };
+  equipment: { title: string; note: string };
 };

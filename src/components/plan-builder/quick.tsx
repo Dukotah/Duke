@@ -33,11 +33,6 @@ export function QuickOffice({ c, a, change }: Props) {
           value={a.count.under}
           onChange={(under) => change((x) => ({ ...x, count: { ...x.count, under: under as Answers["count"]["under"] } }))}
         />
-        <p role="status" className={a.count.under ? "mt-3 text-[0.9375rem] leading-relaxed text-zinc-300" : "sr-only"}>
-          {a.count.under === "yes" && "Four parts of the rule are optional for you. Your plan marks them."}
-          {a.count.under === "no" && "Nothing is optional because of size."}
-          {a.count.under === "unsure" && "That's fine. We treat nothing as optional, and counting goes on your list."}
-        </p>
       </div>
       <div className={`${BLOCK} grid gap-x-6 gap-y-4 sm:grid-cols-2`}>
         <TextField small label="Office name (you can skip this)" value={a.office.name} onChange={(name) => office({ name })} />

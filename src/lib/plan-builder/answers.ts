@@ -27,6 +27,7 @@ export const EMPTY: Answers = {
   assumed: [],
   pace: "",
   from: "",
+  uses: [],
 };
 
 export const isSolo = (a: Answers) => a.office.size === "solo";

@@ -101,6 +101,7 @@ export function readAnswers(c: BuilderContent, raw: unknown): Answers {
     assumed: [...GUESSES, ...c.risks.map((r) => `risk:${r.id}`)].filter((id) => Array.isArray(d.assumed) && d.assumed.includes(id)),
     pace: one(PACES, d.pace),
     from: day(d.from),
+    uses: ids(c.setups, d.uses),
   };
 }
 

@@ -6,11 +6,14 @@ import { GHOST_BUTTON, MAIN_BUTTON } from "@/app/tools/wisp/styles";
 import { track } from "@/lib/analytics";
 import { fillIn, needOf, nextStep, openItems, standing, worthLosing } from "@/lib/plan-builder/answers";
 import { MAX_FILE, OPEN_PROBLEMS, openFile, saveFile } from "@/lib/plan-builder/file";
+import { buildFolder, folderHolds } from "@/lib/plan-builder/folder";
 import { buildCalendar } from "@/lib/plan-builder/ics";
 import { buildList, buildPlan, guessList, voice, type PlanDoc } from "@/lib/plan-builder/plan";
+import { checklistLine, filesLine, officeLine } from "@/lib/plan-builder/shape";
 import { FIRST, planStore } from "@/lib/plan-builder/store";
 import type { Answers, BuilderContent, DetailId, Pace } from "@/lib/plan-builder/types";
 import { listed, longDate, plain, today as dayNow } from "@/lib/plan-builder/words";
+import { Fixes } from "./Fixes";
 import PlanView from "./PlanView";
 import { Pick } from "./fields";
 import { QuickChecklist, QuickFiles, QuickOffice } from "./quick";
@@ -67,7 +70,8 @@ const TITLE = "text-2xl font-semibold leading-tight text-white outline-none sm:t
 const SMALL_TITLE = "text-lg font-semibold leading-snug text-white";
 const PACES: { id: Pace; label: string }[] = [{ id: "fast", label: "Faster" }, { id: "steady", label: "About one a week" }, { id: "slow", label: "Slower" }];
 
-export type Bring = { from: string; add: (a: Answers) => Answers };
+/** `done` runs once they have used, declined or erased the answers. */
+export type Bring = { from: string; add: (a: Answers) => Answers; done?: () => void };
 
 export default function PlanBuilder({ content: c, bring }: { content: BuilderContent; bring?: Bring | null }) {
   const store = planStore(c);
@@ -81,6 +85,7 @@ export default function PlanBuilder({ content: c, bring }: { content: BuilderCon
   const [printing, setPrinting] = useState<PlanDoc | null>(null);
   const [reading, setReading] = useState(false);
   const [more, setMore] = useState(false);
+  const [rest, setRest] = useState(false);
   const [busy, setBusy] = useState(false);
   const top = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -134,6 +139,7 @@ export default function PlanBuilder({ content: c, bring }: { content: BuilderCon
 
   const erase = () => {
     store.erase();
+    bring?.done?.();
     window.history.replaceState(null, "", window.location.pathname);
     show("office", "Your answers are erased from this page and this device. Files you downloaded are still where you saved them.");
   };
@@ -171,6 +177,25 @@ export default function PlanBuilder({ content: c, bring }: { content: BuilderCon
       setMessage("Your file is ready. Look in your Downloads folder. Next, read it, fix anything that isn't true, and fill in the blanks listed on page one.", "take");
     } catch {
       setMessage("The Word file didn't work. Check your connection and try again, or use Print.", "take");
+    }
+    setBusy(false);
+  };
+  const folder = async () => {
+    if (busy) return;
+    setBusy(true);
+    setMessage("Making your folder.", "take");
+    try {
+      const [{ planToDocx }, { makeZip }] = await Promise.all([import("@/lib/plan-builder/docx"), import("@/lib/plan-builder/zip")]);
+      const files: { name: string; data: Uint8Array }[] = [];
+      for (const { name: file, doc } of buildFolder(c, a, day)) files.push({ name: `${files.length + 1}-${file}.docx`, data: new Uint8Array(await (await planToDocx(doc)).arrayBuffer()) });
+      const ics = buildCalendar(c, a);
+      if (ics) files.push({ name: `${files.length + 1}-dates-for-your-calendar.ics`, data: new TextEncoder().encode(ics) });
+      download(name("security-folder", "zip"), new Blob([makeZip(files)], { type: "application/zip" }));
+      track(DOWNLOADED);
+      store.saved();
+      setMessage("Your folder is ready. Look in your Downloads folder and open the .zip file. Start with number 1. Anything we didn't know is a marked blank.", "take");
+    } catch {
+      setMessage("The folder didn't work. Check your connection and try again, or download the plan on its own.", "take");
     }
     setBusy(false);
   };
@@ -229,6 +254,7 @@ export default function PlanBuilder({ content: c, bring }: { content: BuilderCon
   if (quick >= 0) {
     const titles = [c.quick.office, c.quick.files, c.quick.checklist];
     const props = { c, a, change };
+    const line = !started ? "" : at === "office" ? officeLine(c, a) : at === "files" ? filesLine(c, a) : checklistLine(c, a, day);
     return frame(
       <>
         <Dots n={quick} of={QUICK.length} />
@@ -246,8 +272,8 @@ export default function PlanBuilder({ content: c, bring }: { content: BuilderCon
           <div className="mt-4 rounded-md bg-ink-2 px-4 py-3">
             <p className="text-white">{bring.from} Use those answers here?</p>
             <div className="mt-1 flex flex-wrap gap-x-6">
-              <button type="button" className={`${QUIET} font-semibold`} onClick={() => { change(bring.add); setOffer(false); setMessage("Your answers are in. Check them as you go."); heading.current?.focus({ preventScroll: true }); }}>Yes, use them</button>
-              <button type="button" className={QUIET} onClick={() => { setOffer(false); heading.current?.focus({ preventScroll: true }); }}>No, start fresh</button>
+              <button type="button" className={`${QUIET} font-semibold`} onClick={() => { change(bring.add); setOffer(false); bring.done?.(); setMessage("Your answers are in. Check them as you go."); heading.current?.focus({ preventScroll: true }); }}>Yes, use them</button>
+              <button type="button" className={QUIET} onClick={() => { setOffer(false); bring.done?.(); heading.current?.focus({ preventScroll: true }); }}>No, start fresh</button>
             </div>
           </div>
         )}
@@ -256,7 +282,10 @@ export default function PlanBuilder({ content: c, bring }: { content: BuilderCon
           {at === "files" && <QuickFiles {...props} />}
           {at === "checklist" && <QuickChecklist {...props} />}
         </div>
-        <div className="mt-7 flex flex-wrap items-center gap-3">
+        <p role="status" className={line ? "mt-6 border-t border-hairline pt-3 text-[0.9375rem] leading-relaxed text-zinc-300" : "sr-only"}>
+          {line && <><span className="font-semibold text-white">In your plan: </span>{line}</>}
+        </p>
+        <div className={`${line ? "mt-4" : "mt-7"} flex flex-wrap items-center gap-3`}>
           {quick > 0 && <button type="button" className={GHOST_BUTTON} onClick={() => go(QUICK[quick - 1])}>Back</button>}
           <button type="button" className={MAIN_BUTTON} onClick={() => { change((x) => x); go(QUICK[quick + 1] ?? PLAN); }}>{QUICK[quick + 1] ? "Next" : "Show my plan"}</button>
           {!started && (
@@ -338,21 +367,39 @@ export default function PlanBuilder({ content: c, bring }: { content: BuilderCon
                 <p className="font-semibold text-white">{n + 1}. {i.title}</p>
                 <p className="mt-0.5 leading-relaxed text-zinc-300">{plain(tell(nextStep(i)))}</p>
                 <Help item={i} />
+                <Fixes c={c} a={a} change={change} item={i} />
               </li>
             ))}
           </ol>
-          {open.length > 3 && <p className="mt-3 text-zinc-300">{`${open.length - 3} more ${open.length === 4 ? "is" : "are"} in your plan, each with a first step and a date.`}</p>}
+          {open.length > 3 && (
+            <details className="mt-3" open={rest} onToggle={(e) => setRest(e.currentTarget.open)}>
+              <summary className={SUMMARY}>{`See the other ${open.length - 3}, with steps`}</summary>
+              {rest && (
+                <ol className="mt-1 space-y-4">
+                  {open.slice(3).map((i, n) => (
+                    <li key={i.id}>
+                      <p className="font-semibold text-white">{n + 4}. {i.title}</p>
+                      <p className="mt-0.5 leading-relaxed text-zinc-300">{plain(tell(nextStep(i)))}</p>
+                      <Help item={i} />
+                      <Fixes c={c} a={a} change={change} item={i} />
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </details>
+          )}
         </section>
       </div>
 
       <div className="mt-7 border-t border-hairline pt-6">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <button type="button" className={`${MAIN_BUTTON} w-full sm:w-auto`} aria-disabled={busy} onClick={() => void word(plan, name(c.fileName, "docx"), true)}>Download my plan</button>
+          <button type="button" className={`${GHOST_BUTTON} w-full sm:w-auto`} aria-disabled={busy} onClick={() => void folder()}>Get the full folder</button>
           <button type="button" className={QUIET} onClick={() => print(plan)}>Print it</button>
           <button type="button" className={QUIET} onClick={() => go("office")}>Change my answers</button>
         </div>
         {news("take")}
-        <p className="mt-2 text-sm leading-relaxed text-zinc-400">A Word file. It also opens in Google Docs and Pages. It lists your weak spots, so keep it somewhere safe.</p>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-400">The plan is a Word file. It also opens in Google Docs and Pages. The folder is a .zip with {folderHolds(a)}. They list your weak spots, so keep them somewhere safe.</p>
         <details className="mt-3" open={reading} onToggle={(e) => setReading(e.currentTarget.open)}>
           <summary className={SUMMARY}>Read it here first</summary>
           {reading && <div className="mt-2 rounded-md border border-hairline bg-ink-0 px-4 py-6 sm:px-8"><PlanView doc={plan} top={4} /></div>}

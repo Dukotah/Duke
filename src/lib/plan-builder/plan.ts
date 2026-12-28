@@ -5,7 +5,8 @@
 // rules with today's status, what's open, a bad day, and signing. Tables to look
 // things up in, and pages to write on, are in the appendix.
 
-import { countOf, isSolo, nextStep, needOf, openItems, recordOf, riskOf, sizeOf, standing } from "./answers";
+import { countOf, isSolo, nextStep, needOf, openItems, recordOf, riskOf, sizeOf, standing, type OpenItem } from "./answers";
+import { fixesFor } from "./setups";
 import { PARTS, type Answers, type BuilderContent, type Link, type PartId, type Status, type Words, type YesNo } from "./types";
 import { blank, fill, listed, longDate, runs, say, shortDate } from "./words";
 
@@ -14,13 +15,14 @@ export type Block =
   | { kind: "text"; strong?: string; text: string }
   | { kind: "note"; text: string }
   | { kind: "list"; ordered?: boolean; items: string[] }
-  | { kind: "facts"; name: string; rows: [string, string][] }
+  /** `pen` makes the rows tall enough to write in by hand. */
+  | { kind: "facts"; name: string; rows: [string, string][]; pen?: true }
   /** A line break in a cell starts a new line. `lead` makes the first line of the first cell bold, not the whole cell. */
-  | { kind: "table"; name: string; head: string[]; widths: number[]; rows: string[][]; lead?: true }
+  | { kind: "table"; name: string; head: string[]; widths: number[]; rows: string[][]; lead?: true; pen?: true }
   | { kind: "links"; items: Link[] }
   | { kind: "pageBreak" };
 
-export type PlanDoc = { title: string; office: string; footer: string; compact?: boolean; blocks: Block[] };
+export type PlanDoc = { title: string; office: string; footer: string; compact?: boolean; /** Printed at the top of each page, in place of the office and title. */ header?: string; /** Leaves out the title, for a letter. */ letter?: true; blocks: Block[] };
 
 export const STATUS_WORDS: Record<Status | "", string> = {
   yes: "In place",
@@ -70,8 +72,9 @@ export function voice(c: BuilderContent, a: Answers) {
       .replace(/(^|[.?!] )the person in charge/g, "$1The person in charge");
 }
 
-const or = (value: string, label: string) => value.trim() || blank(label);
-const lower = (s: string) => (/^(An? |[A-Z][a-z])/.test(s) && !/^[A-Z][a-z]+ [A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
+/** What they typed, or a blank to fill in. */
+export const or = (value: string, label: string) => value.trim() || blank(label);
+export const lower = (s: string) => (/^(An? |[A-Z][a-z])/.test(s) && !/^[A-Z][a-z]+ [A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 const FOOTER = "Draft. Read it, correct it, then follow it. Not legal advice.";
 
 /** Leaves out columns nobody filled in, so a quick plan has no rows of blanks. */
@@ -235,6 +238,7 @@ export function buildPlan(c: BuilderContent, a: Answers, madeOn: string): PlanDo
   b.push({
     kind: "table",
     name: "Signatures",
+    pen: true,
     head: ["Name", "Job", "Signature", "Date"],
     widths: [30, 26, 28, 16],
     rows: solo
@@ -354,7 +358,7 @@ export function buildPlan(c: BuilderContent, a: Answers, madeOn: string): PlanDo
 }
 
 /** A cell to write in by hand. It isn't a blank the visitor forgot. */
-const HAND = "\u00a0";
+export const HAND = "\u00a0";
 
 /** The labels of the blanks inside some blocks. */
 export function blankLabels(blocks: Block[]): string[] {
@@ -372,7 +376,26 @@ export function guessList(c: BuilderContent, a: Answers, dates: boolean): { id: 
   return (Object.keys(on) as (keyof typeof on)[]).filter((id) => on[id]).map((id) => ({ id, label: c.guesses[id] }));
 }
 
-/** The one-page version of the open items, to keep by the desk. */
+/** Every open item's steps for the programs and devices they picked. */
+function stepBlocks(c: BuilderContent, a: Answers, open: OpenItem[]): Block[] {
+  const b = open.flatMap((i): Block[] => {
+    const fixes = fixesFor(c, a, i.id);
+    if (!fixes.length) return [];
+    return [
+      { kind: "heading", level: 2, text: i.title },
+      ...fixes.flatMap(({ setup, note }): Block[] => [
+        { kind: "text", strong: `${setup.name}:`, text: `${note.title}.${note.steps ? "" : ` ${note.note ? `${note.note} ` : ""}`}`.trim() },
+        ...(note.steps ? [{ kind: "list" as const, ordered: true, items: note.steps }] : []),
+        ...(note.steps && note.note ? [{ kind: "text" as const, text: note.note }] : []),
+        ...(note.ask ? [{ kind: "text" as const, strong: "We couldn't confirm this, so ask the maker:", text: note.ask }] : []),
+        { kind: "links", items: [...(note.maker ? [{ ...note.maker, label: `${note.maker.label}, read ${note.read}` }] : []), ...(note.guide ? [{ label: note.guide.title, href: `${c.site}/blog/${note.guide.slug}` }] : [])] },
+      ]),
+    ];
+  });
+  return b.length ? [{ kind: "pageBreak" }, { kind: "heading", level: 1, text: "Steps for the programs and computers we use" }, { kind: "text", text: "These come from each maker's own help page on the day shown. Makers move their menus, so open the page if yours looks different." }, ...b] : [];
+}
+
+/** The open items on one page, to keep by the desk. Then the steps for their own setup. */
 export function buildList(c: BuilderContent, a: Answers, madeOn: string): PlanDoc {
   const s = voice(c, a);
   const open = openItems(c, a, madeOn);
@@ -393,6 +416,7 @@ export function buildList(c: BuilderContent, a: Answers, madeOn: string): PlanDo
             { head: "Done on", width: 9, cells: open.map(() => HAND) },
           ])]
         : [{ kind: "text" as const, text: s(c.plan.nothingOpen) }]),
+      ...stepBlocks(c, a, open),
     ],
   };
 }

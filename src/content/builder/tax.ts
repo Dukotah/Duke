@@ -14,6 +14,9 @@
 import { GUIDE_FOR } from "@/lib/wisp/guides";
 import { CAN_SKIP, QUESTIONS, type QuestionId } from "@/lib/wisp/questions";
 import { SOURCES, cfr } from "@/content/compliance/sources";
+import { SITE_URL } from "@/config/site";
+import { taxFolder } from "./taxFolder";
+import { setupKinds, setups } from "./taxSetups";
 import type { BuilderContent, Link } from "@/lib/plan-builder/types";
 
 const q = (id: QuestionId) => QUESTIONS.find((x) => x.id === id)!;
@@ -33,6 +36,7 @@ const IRS_ADVICE = "This one is IRS advice. The FTC rule doesn't name it.";
 const UNDER_LINE = "Optional for you, because you hold information on fewer than 5,000 people (16 CFR 314.6).";
 
 export const taxContent: BuilderContent = {
+  site: SITE_URL,
   trade: "tax",
   read: "December 27 and 28, 2026",
   fileName: "written-security-plan",
@@ -49,6 +53,8 @@ export const taxContent: BuilderContent = {
     { company: "software", ask: "Which tax software do you use most?", names: ["Drake Tax", "UltraTax CS", "Lacerte", "ProSeries", "ProConnect", "TaxSlayer Pro", "TaxAct Professional", "CCH Axcess", "ATX", "TaxWise"] },
     { company: "email", ask: "Which email do you use for work?", names: ["Gmail or Google Workspace", "Outlook or Microsoft 365", "Yahoo or AOL", "From our internet or web company"] },
   ],
+  setups,
+  setupKinds,
   guessKinds: ["names", "ssn", "birth", "income", "bank", "returns", "papers", "family"],
   guessCadence: "Every month",
   guesses: {
@@ -680,6 +686,7 @@ export const taxContent: BuilderContent = {
     return { ...c, still, inPlan: still.replace(/\bYou\b/g, "We").replace(/\byour\b/g, "our") };
   }),
 
+  folder: taxFolder,
   plan: {
     title: "Written information security plan",
     listTitle: "“Not yet” list",

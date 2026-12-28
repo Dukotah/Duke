@@ -19,6 +19,8 @@ const BLANK_FILL = "FFF2B3";
 const PAGE = { width: 12240, height: 15840 };
 const MARGIN = 1080;
 const COMPACT_MARGIN = 720;
+/** Room for a pen. */
+const PEN = { height: { value: 460, rule: "atLeast" as const } };
 
 export async function planToDocx(doc: PlanDoc): Promise<Blob> {
   return Packer.toBlob(planDocument(doc));
@@ -85,19 +87,19 @@ export function planDocument(doc: PlanDoc): Document {
         const [left, right] = sizes(shares);
         return [table(shares, b.rows.map(([k, v], n) => {
           const keepNext = n < b.rows.length - 1;
-          return new TableRow({ cantSplit: true, children: [cell(k, left, { head: true, keepNext }), cell(v, right, { keepNext })] });
+          return new TableRow({ cantSplit: true, ...(b.pen ? PEN : {}), children: [cell(k, left, { head: true, keepNext }), cell(v, right, { keepNext })] });
         })), gap()];
       }
       case "table": {
         const w = sizes(b.widths);
-        const empty = b.rows.some((r) => r.every((x) => x === ""));
+        const tall = b.pen || b.rows.some((r) => r.every((x) => x === ""));
         return [
           table(b.widths, [
             new TableRow({ tableHeader: true, cantSplit: true, children: b.head.map((h, i) => cell(h, w[i], { head: true, keepNext: true })) }),
             ...b.rows.map((r) => new TableRow({
               cantSplit: true,
               // Rows for writing by hand need room for a pen.
-              ...(empty || b.name === "Signatures" ? { height: { value: 460, rule: "atLeast" as const } } : {}),
+              ...(tall ? PEN : {}),
               children: r.map((x, i) => cell(x, w[i], { bold: i === 0 && x !== "" && (b.lead ? "first" : true) })),
             })),
           ]),
@@ -139,11 +141,13 @@ export function planDocument(doc: PlanDoc): Document {
     numbering: { config: [{ reference: "dots", levels: [level(LevelFormat.BULLET, "\u2022")] }, { reference: "steps", levels: [level(LevelFormat.DECIMAL, "%1.")] }] },
     sections: [{
       properties: { page: { size: PAGE, margin: { top: margin, bottom: margin, left: margin, right: margin, header: 500, footer: 500 } } },
-      headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [small([`${plain(doc.office)}. ${doc.title}`])] })] }) },
-      footers: { default: new Footer({ children: [new Paragraph({ children: [small([`${doc.footer} Page `, PageNumber.CURRENT, " of ", PageNumber.TOTAL_PAGES])] })] }) },
+      headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [small([doc.header ?? `${plain(doc.office)}. ${doc.title}`])] })] }) },
+      footers: { default: new Footer({ children: [new Paragraph({ children: doc.footer ? [small([`${doc.footer} Page `, PageNumber.CURRENT, " of ", PageNumber.TOTAL_PAGES])] : [] })] }) },
       children: [
-        new Paragraph({ heading: HeadingLevel.TITLE, children: text(doc.title) }),
-        new Paragraph({ spacing: { after: tight ? 80 : 200 }, children: text(doc.office, { size: tight ? 22 : 28, color: QUIET }) }),
+        ...(doc.letter ? [] : [
+          new Paragraph({ heading: HeadingLevel.TITLE, children: text(doc.title) }),
+          new Paragraph({ spacing: { after: tight ? 80 : 200 }, children: text(doc.office, { size: tight ? 22 : 28, color: QUIET }) }),
+        ]),
         ...doc.blocks.flatMap(draw),
       ],
     }],
