@@ -7,6 +7,8 @@ export { BOOKING_URL, EMAIL, PHONE, PHONE_HREF };
 
 /** The free online check. Its questions are for tax offices only. */
 export const CHECK_URL = "/tools/wisp";
+/** The longer tool, which writes a draft plan. */
+export const BUILDER_URL = "/tools/wisp-builder";
 
 export const OWNER = "Duke Hutcheon";
 export const HOME_BASE = "Santa Rosa, California";

@@ -43,9 +43,10 @@ ${offices.map((o) => `- [${label(o.name)}](${SITE_URL}${o.href})`).join("\n")}
 - [Current prices](${SITE_URL}/pricing)
 - [Sample plan and records for a made-up office](${SITE_URL}/sample-plan)
 
-## Free check
+## Free tools for tax offices
 
 - [15 questions for tax offices](${SITE_URL}/tools/wisp): Shows what is in place, what to fix first and what a small office can skip. No email needed. Answers stay in the browser.
+- [Security plan builder for tax offices](${SITE_URL}/tools/wisp-builder): Answer plain questions and download a draft written information security plan (WISP) as a Word file, plus a dated list of what isn't done. The page lists every question and a full sample plan. No email needed.
 - ${TAX_ONLY ? "Offices can also go through the questions" : "Other offices can go through the questions"} by phone.
 
 ## More
@@ -83,6 +84,7 @@ ${offices.map((o) => `- [${label(o.name)}](${SITE_URL}${o.href}): ${about[o.id]}
 ## Free tools
 
 - [Security check for tax offices](${SITE_URL}/tools/wisp): 15 questions. Answers stay in the browser.
+- [Security plan builder for tax offices](${SITE_URL}/tools/wisp-builder): Writes a draft plan as a Word file, with a dated list of open items. Every question and a full sample are on the page.
 - [Email header reader](${SITE_URL}/tools/email-headers)
 - [Password check](${SITE_URL}/tools/password)
 - [All tools](${SITE_URL}/tools)

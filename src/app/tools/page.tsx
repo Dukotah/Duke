@@ -1,6 +1,6 @@
 import { breadcrumbSchema } from "@/components/JsonLd";
 import { ButtonLink, CallToAction, CompliancePage, PageHeader, PlainList, Section, TextLink } from "@/components/compliance";
-import { CHECK_URL, PHONE, PHONE_HREF } from "@/content/compliance/contact";
+import { BUILDER_URL, CHECK_URL, PHONE, PHONE_HREF } from "@/content/compliance/contact";
 import { TAX_ONLY } from "@/content/compliance/open";
 import { SITE_URL } from "@/config/site";
 
@@ -17,7 +17,7 @@ export default function ToolsPage() {
     <CompliancePage schema={[breadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Free tools" }])]}>
       <PageHeader
         title="Free tools for your office"
-        lead="Three tools you can use without signing up. Start with the security check. The other two are handy when something looks odd."
+        lead="Four tools you can use without signing up. Start with the security check, or go straight to writing your plan. The other two are handy when something looks odd."
       />
       <Section
         title="Security check for tax offices"
@@ -30,6 +30,12 @@ export default function ToolsPage() {
           <TextLink href={PHONE_HREF} className="whitespace-nowrap">{PHONE}</TextLink>{" "}
           and we&apos;ll go through {TAX_ONLY ? "the questions with you" : "ones that fit your office"}, also free.
         </p>
+      </Section>
+      <Section
+        title="Security plan builder for tax offices"
+        lead="Answer plain questions and leave with your own draft written plan as a Word file, plus a dated list of what isn't done yet."
+      >
+        <p><TextLink href={BUILDER_URL} className="text-lg font-semibold">Write your plan</TextLink></p>
       </Section>
       <Section
         title="Email header reader"
@@ -46,7 +52,7 @@ export default function ToolsPage() {
       <Section title="Looking for an older tool?">
         <p className="max-w-[65ch] leading-relaxed text-zinc-300">
           The website audit, website comparison, IT health check and calculators are gone. We work on office security now,
-          and these three tools fit that better.
+          and these four tools fit that better.
         </p>
       </Section>
       <CallToAction

@@ -2,6 +2,8 @@ import { H1 } from "@/components/compliance/styles";
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { TextLink } from "@/components/compliance/links";
+import { BUILDER_URL } from "@/content/compliance/contact";
 import { remindersEnabled } from "@/lib/handoff";
 import { SOURCES } from "@/lib/wisp/questions";
 import WispCheck from "./WispCheck";
@@ -47,6 +49,10 @@ export default function WispCheckPage() {
             <p className="mt-4 text-zinc-300">
               A WISP is a written information security plan. If you prepare income tax returns for pay, the FTC Safeguards Rule
               says you need one, whatever your size.
+            </p>
+            <p className="mt-4 text-zinc-300">
+              Ready to write yours? <TextLink href={BUILDER_URL}>The free plan builder</TextLink> asks more and gives you a
+              draft in Word.
             </p>
             <div className="mt-6 rounded-md border border-hairline p-5 text-zinc-300">
               <h2 className="font-semibold text-white">Your answers stay in this browser</h2>

@@ -19,6 +19,7 @@ const pages = [
   "/pricing",
   "/sample-plan",
   "/tools/wisp",
+  "/tools/wisp-builder",
   "/tools",
   "/tools/email-headers",
   "/tools/password",

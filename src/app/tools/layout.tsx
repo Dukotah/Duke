@@ -4,7 +4,7 @@ import { pageMetadata } from "@/content/compliance/pageMetadata";
 export const metadata = pageMetadata({
   path: "/tools",
   title: "Free Security Tools for Small Offices | Copper Bay Tech",
-  description: "A free security check for tax offices, an email header reader and a password check. No sign-up.",
+  description: "A free security check and plan builder for tax offices, an email header reader and a password check. No sign-up.",
 });
 
 export default function ToolsLayout({ children }: { children: React.ReactNode }) {
