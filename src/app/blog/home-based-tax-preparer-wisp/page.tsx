@@ -251,7 +251,8 @@ export default function Guide() {
               </P>
               <CopyText title="Home office wording" text={HOME_TEXT} />
               <P>
-                To see this inside a whole plan, read{" "}
+                The line on shredding uses the size the IRS gives e-file providers. Check your machine before you keep it. To see
+                this section inside a whole plan, read{" "}
                 <TextLink href="/blog/wisp-example-one-person-tax-office">a filled-in plan for one person working at home</TextLink>.
               </P>
             </>
@@ -444,7 +445,9 @@ export default function Guide() {
                     calls a fixed location “an office owned or leased” by the firm. It says no new application is needed for a
                     place the firm owns where returns are only prepared. It doesn&apos;t say how this works for staff homes.
                     Having one person e-file from one place avoids the question. Otherwise, ask the IRS e-help Desk at 866-255-0654.{" "}
-                    <Cite s={G.irs3112}>Publication 3112, page 10</Cite>
+                    <Cite s={G.irs3112}>Publication 3112, page 10</Cite>{" "}
+                    If you&apos;re moving house, read{" "}
+                    <TextLink href="/blog/efin-when-your-firm-moves-or-changes">what a move does to your EFIN</TextLink>.
                   </>,
                   <>
                     <strong className="text-white">Where records are kept.</strong>{" "}

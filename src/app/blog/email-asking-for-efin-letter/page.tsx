@@ -366,6 +366,10 @@ export default function Guide() {
                 If you lost the letter, you probably don&apos;t need it. Print the summary. The IRS pages we read don&apos;t say how to
                 get a second copy of the letter, so ask the e-help Desk at 866-255-0654 if someone insists on it.
               </P>
+              <P>
+                Your EFIN is also on Form 8879.{" "}
+                <TextLink href="/blog/hide-efin-ptin-on-client-copy">Whether you can hide it on the client&apos;s copy</TextLink>.
+              </P>
               <H>To print the summary</H>
               <List
                 items={[

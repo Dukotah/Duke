@@ -98,7 +98,7 @@ const encryption = `These are encrypted, which means the files can't be read wit
 
 [The tax software, portal and email companies] each say in writing that they encrypt what they store. I saved a copy of each page on [December 12, 2026].
 
-The recovery keys are in [my password manager], not with the laptop.
+The recovery keys, the long codes that open a locked drive, are in [my password manager]. The laptop's key is also printed and kept in [my bank box]. No printed key is kept with the device it opens, and there are none in this plan.
 
 [The old laptop may not be encrypted. It's on the "not yet" list.]`;
 
@@ -137,7 +137,7 @@ Why that long: [the IRS makes me keep a record of returns for about three years,
 
 If a client still needs something older, such as the cost of a house, I keep that page and write down why.
 
-Each [January] I go through the laptop, the portal, the backup drive and the cabinet, and clear what is past its date. I shred paper. I wipe or destroy a drive before it leaves the office.
+Each [January] I go through the laptop, the portal, the backup drive and the cabinet, and clear what is past its date. I shred paper [in a shredder that makes pieces of 1 mm x 5 mm or smaller]. I wipe a drive, then have it destroyed. I never throw one out as it is.
 
 I write down the date and what kind of files I cleared, with no client names. I look at this schedule again each [January].`;
 
@@ -303,7 +303,9 @@ export default function Guide() {
                 says the person at a firm &ldquo;with a very small and simple information system will need less training and
                 expertise.&rdquo; Keeping a copy away from the office is IRS advice.{" "}
                 <Cite s={G.ftcParts}>314.4(a)</Cite> <Cite s={G.ftcRulemaking}>86 FR 70282</Cite>{" "}
-                <Cite s={G.irsTemplate}>Publication 5708, page 3</Cite>
+                <Cite s={G.irsTemplate}>Publication 5708, page 3</Cite>{" "}
+                <TextLink href="/blog/who-can-be-the-qualified-individual">Who can be the Qualified Individual</TextLink>{" "}
+                covers what the job includes and how to give it to someone else.
               </Part>
               <Part n={2} title="What I hold and where it is" text={places}>
                 You have to know your information, devices and systems before you can protect them. Paper counts, and so do
@@ -333,7 +335,11 @@ export default function Guide() {
               <Part n={5} title="Encryption" text={encryption}>
                 Client information has to be encrypted where you store it and when you send it over the internet. If you truly
                 can&apos;t, the person in charge has to approve another protection that works.{" "}
-                <Cite s={G.ftcParts}>314.4(c)(3)</Cite>
+                <Cite s={G.ftcParts}>314.4(c)(3)</Cite>{" "}The printed recovery key is our suggestion, in case Dana can&apos;t open the
+                password manager. Keep it away from the device it opens. Dana wants a backup drive in the bank box later (part
+                14), so that drive&apos;s key doesn&apos;t go there.{" "}
+                <TextLink href="/blog/encrypt-tax-office-computer">Our encryption guide</TextLink>{" "}
+                shows how to check each device.
               </Part>
               <Part n={6} title="Sending and receiving files" text={sending}>
                 This is the same encryption rule, applied to email and the portal. The steps for emailed papers and strange
@@ -364,7 +370,12 @@ export default function Guide() {
                 received the return, whichever is later. <Cite s={G.irs1345}>Publication 1345</Cite>{" "}States can ask for longer.
                 California&apos;s e-file handbook, <Src s={G.caEfile}>FTB Publication 1345</Src>, says four years for its own version, Form FTB 8879. Dana
                 keeps whole files longer than the IRS minimum, so the plan gives a business reason. Check your state and your
-                license before you copy the dates.
+                license before you copy the dates.{" "}
+                <TextLink href="/blog/how-long-tax-preparers-keep-client-files">How long to keep each record</TextLink>{" "}
+                goes through them one by one. The shred size is the one the IRS gives offices that e-file individual returns.{" "}
+                <Cite s={G.irs1345}>Publication 1345, page 23</Cite>{" "}
+                <TextLink href="/blog/shred-client-files-and-wipe-computers">Our shredding guide</TextLink>{" "}
+                covers which shredder makes that size and how to wipe a drive.
               </Part>
             </>
           ),
@@ -376,12 +387,16 @@ export default function Guide() {
               <Part n={10} title="Monthly checks" text={checks}>
                 The rule asks you to keep activity records, watch for misuse and regularly test your protections. It doesn&apos;t
                 say how often, so monthly is Dana&apos;s choice. <Cite s={G.ftcParts}>314.4(c)(8) and (d)(1)</Cite>{" "}The weekly
-                EFIN count and the backups come from the IRS. <Cite s={G.irs4557} />
+                EFIN count and the backups come from the IRS. <Cite s={G.irs4557} />{" "}
+                <TextLink href="/blog/wisp-log-and-records-to-keep">A filled-in month of these checks</TextLink>{" "}
+                shows what the dated note can look like.
               </Part>
               <Part n={11} title="Training" text={training}>
                 The person who runs security has to keep up with new threats. The rule also asks for staff training, and it
                 doesn&apos;t say what that means when there are no staff. A dated note shows what you did, and it takes a minute to write.{" "}
-                <Cite s={G.ftcParts}>314.4(e)</Cite>
+                <Cite s={G.ftcParts}>314.4(e)</Cite>{" "}
+                <TextLink href="/blog/wisp-training-small-tax-office">Our training guide</TextLink>{" "}
+                has a section for people who work alone, and a 30-minute talk for when you hire.
               </Part>
               <Part n={12} title="Who I call if something happens" text={calls}>
                 Under 5,000 people, the FTC rule doesn&apos;t make you write a full incident plan. The deadlines still apply. The
@@ -398,7 +413,9 @@ export default function Guide() {
                 &ldquo;A simple system may have equally simple change management procedures.&rdquo;{" "}
                 <Cite s={G.ftcParts}>314.4(c)(7) and (g)</Cite> <Cite s={G.ftcRulemaking}>86 FR 70292</Cite>{" "}The rule doesn&apos;t
                 say how often to review the plan. Yearly comes from the IRS sample, which says &ldquo;at least annually.&rdquo;{" "}
-                <Cite s={G.irsTemplate}>Publication 5708, page 5</Cite>
+                <Cite s={G.irsTemplate}>Publication 5708, page 5</Cite>{" "}
+                <TextLink href="/blog/how-often-to-update-your-wisp">When to update your plan</TextLink>{" "}
+                has a one-page review form.
               </Part>
             </>
           ),

@@ -388,12 +388,18 @@ export default function Guide() {
                 ]}
               />
               <P>
+                Also check how many returns the IRS shows for your EFIN this year.{" "}
+                <TextLink href="/blog/efin-shows-too-many-returns">More than you sent</TextLink>{" "}can mean someone else is filing with
+                it. If your software or IRS screen already says dropped or inactive,{" "}
+                <TextLink href="/blog/efin-dropped-or-inactive">see what each word means</TextLink>.
+              </P>
+              <P>
                 The IRS tells offices to work out how the thief got in, and fix it, before they go back to preparing returns and get
                 a new EFIN. Keep the repair notes from your IT person. <Cite s={G.irs4557}>Publication 4557, page 12</Cite>
               </P>
               <P>
-                Then list the clients with a due date coming up. Talk to your attorney about how to get those returns filed on
-                time. Don&apos;t borrow another office&apos;s EFIN. The IRS bars sharing them.{" "}
+                Then list the clients with a due date coming up. <TextLink href="/blog/efin-dropped-or-inactive#if-returns-are-due-now">How to get those returns filed on
+                time</TextLink>. Don&apos;t borrow another office&apos;s EFIN. The IRS bars sharing them.{" "}
                 <Cite s={G.irs3112}>Publication 3112, page 9</Cite>
               </P>
             </>
@@ -445,7 +451,7 @@ export default function Guide() {
                     body: (
                       <>
                         Losing it in public is enough to presume the information was taken. The FTC gives an example of evidence that
-                        can answer that: the laptop came back, and an expert&apos;s analysis showed the files were never opened, changed or transferred. <Cite s={S.ftcExplains}>88 FR 77499, footnote 48</Cite>
+                        can answer that: the laptop came back, and an expert&apos;s analysis showed the files were never opened, changed or transferred. <Cite s={S.ftcExplains}>88 FR 77503, footnote 48</Cite>
                       </>
                     ),
                   },
@@ -461,11 +467,82 @@ export default function Guide() {
                   },
                 ]}
               />
-              <H>What the form asks</H>
+              <H>What to gather before you open the form</H>
               <P>
-                <Src s={S.ftcForm}>The form is online</Src>. It asks for a contact person, the start and end dates, the number of
-                people affected or possibly affected, the types of information, and a short summary. Your attorney can file it for
-                you. There&apos;s a box for updating an earlier report, so you can file on time and correct the numbers later.
+                <Src s={S.ftcForm}>The form is online</Src>. The FTC estimates about 5 hours to read the instructions, gather the
+                information and fill it in. None of the boxes asks for a client&apos;s name or Social Security number. The
+                made-up answers are for the Petaluma office above.
+              </P>
+              <Table
+                caption="The boxes on the FTC form, and what to have ready for each"
+                head={["Box on the form", "What to have ready", "Made-up answer"]}
+                body={[
+                  [
+                    "Name of Affected Financial Institution",
+                    "Your firm's legal name. The rule treats a tax preparation business as a financial institution.",
+                    "The firm's name, as on its EIN letter",
+                  ],
+                  [
+                    "Contact person: name, email, phone",
+                    "Someone who will answer for the next few months. Don't give an email account that was broken into.",
+                    "The owner, with a new email address and her cell",
+                  ],
+                  [
+                    "This is an update to an existing report",
+                    "Leave it empty the first time. Check it if you file again to correct the numbers.",
+                    "Not checked",
+                  ],
+                  [
+                    "Submitter Contact Information",
+                    "Only if someone else files for you, such as your attorney: firm, name, email and phone.",
+                    "Blank, because the owner files",
+                  ],
+                  [
+                    "Start Date and End Date",
+                    <>
+                      When the break-in began and ended, which may not be the day you noticed. The rule asks for dates only if you can
+                      work them out. <Cite s={G.ftcParts}>314.4(j)(1)(iii)</Cite>
+                    </>,
+                    "February 24 to March 1, 2027, from the sign-in history",
+                  ],
+                  [
+                    "Number of Consumers Affected or Potentially Affected",
+                    "Your count of people, including those you aren't sure about.",
+                    "640",
+                  ],
+                  [
+                    "Types of information involved",
+                    "The kinds of details, not the details themselves.",
+                    "Names, addresses, birth dates, Social Security numbers, bank account numbers, wages",
+                  ],
+                  [
+                    "Summary of Notification Event",
+                    "Three or four plain sentences: what happened, how you found out, and what you did.",
+                    "“Someone signed in to one employee's mailbox without permission. The mailbox held client tax returns. We found it on March 1, 2027, locked the account and hired an outside company to investigate.”",
+                  ],
+                  [
+                    "Request Secure File Transfer Link",
+                    "For sending more documents safely. The form suggests it for someone filing one report for several businesses. Instructions should come by email within two business days.",
+                    "Not checked",
+                  ],
+                  [
+                    "Law Enforcement Delay Requested",
+                    <>
+                      Check it only if law enforcement asked for a delay in making the report public. Have the official&apos;s
+                      written statement and contact details. <Cite s={G.ftcParts}>314.4(j)(1)(vi)</Cite>
+                    </>,
+                    "Not checked",
+                  ],
+                ]}
+              />
+              <P>
+                Save a picture or a printout of what you send, with the date and time. The page doesn&apos;t say whether you&apos;ll
+                get a copy.
+              </P>
+              <P>
+                The form shows an expiration date of December 31, 2026, in the copy we read, which was saved on December 6. That&apos;s when
+                its federal approval runs out, and the FTC has asked for three more years. <Cite s={[S.ftcForm, S.ftcNotice]} />{" "}The page may look different when you open
+                it. The 30-day limit is in the rule itself, so don&apos;t wait for a new version.
               </P>
               <P>
                 The FTC may make your report public. Don&apos;t put client names or the details of a weak spot in the summary. If police say in writing that going public would hurt their investigation, the form has a box to ask for a delay in publishing. Your own deadline stays the same.{" "}
@@ -620,7 +697,7 @@ export default function Guide() {
                 [
                   "FBI",
                   <>
-                    File online with <Src s={G.fbi} />. It says it can&apos;t answer every report, so don&apos;t wait for a reply.
+                    File online with <Src s={G.fbi} />. The center says it won&apos;t contact you itself, so don&apos;t wait for a reply. An agency that gets your report might.
                   </>,
                 ],
                 [
@@ -666,9 +743,8 @@ export default function Guide() {
                 ]}
               />
               <P>
-                Say you emailed one client&apos;s return to the wrong person. Ask that person to delete it and confirm in writing.
-                Then ask the attorney and the liaison whether it has to be reported. The IRS definition covers an event that “can
-                result in” an unauthorized disclosure, and it makes no exception for one client.
+                Sending one return to the wrong person belongs here too. Ask them to delete it and confirm in writing, then ask the
+                attorney and the liaison whether to report it. The IRS definition makes no exception for one client.
               </P>
               <P>
                 If you decide a notice isn&apos;t needed, write down why, who decided and the date. Keep the evidence with it.

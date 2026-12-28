@@ -68,7 +68,7 @@ Watching for misuse. We use [file-out sheet, door code record, alarm record or c
 
 Mail and travel. Original papers go out by [method with tracking]. Papers leave the office only when needed. We take only the pages we need, never leave them unattended in a car, and return them the same day when we can.
 
-Disposal. We keep client papers for the time in our records schedule. After that we destroy them by [crosscut shredder or shredding company]. Until then they stay in a locked bin.
+Disposal. We keep client papers for the time in our records schedule. After that we destroy them by [a shredder that makes pieces of 1 mm x 5 mm or smaller, or a shredding company under a written agreement]. Until then they stay in a locked bin.
 
 Testing. Every [three months], [name] tries each lock, checks the key list against the real keys, and picks five client files to see that they are where they should be.
 
@@ -309,7 +309,7 @@ export default function Guide() {
                     "It has a lock that nobody uses, or the key hangs beside it.",
                     <>
                       The IRS says to lock the room or cabinet when nobody is there, and to protect storage areas from fire and
-                      floods. <Cite s={G.irs4557} /> We&apos;d keep the key somewhere else, and boxes off the floor.
+                      floods. <Cite s={G.irs4557} />{" "}We&apos;d keep the key somewhere else, and boxes off the floor.
                     </>,
                   ],
                   [
@@ -323,7 +323,11 @@ export default function Guide() {
                   [
                     "Printer and copier",
                     "Pages are left in the tray, or an original is left on the glass.",
-                    "Collect pages right away. Before a copier leaves, ask the company that supplied it whether it stores copies and how to erase them.",
+                    <>
+                      Collect pages right away. Before a copier leaves, ask the company that supplied it whether it stores copies
+                      and how to erase them.{" "}
+                      <TextLink href="/blog/shred-client-files-and-wipe-computers">More on copiers and old computers</TextLink>.
+                    </>,
                   ],
                   [
                     "Mail coming in",
@@ -445,6 +449,11 @@ export default function Guide() {
                 This covers the paper part of a plan. Change anything that isn&apos;t true for your office, because the plan should
                 describe what you really do. You still need the other parts, such as risks, training and outside companies.
               </P>
+              <P>
+                The shred size in it comes from the IRS handbook for e-file providers. If you aren&apos;t one, that size isn&apos;t
+                a rule for you. It&apos;s still a good target, and you can write in the size your own machine makes.{" "}
+                <Cite s={G.irs1345}>Publication 1345, page 23</Cite>
+              </P>
               <CopyText title="Paper records section" text={PLAN_TEXT} />
             </>
           ),
@@ -461,7 +470,7 @@ export default function Guide() {
                 have. <Cite s={[G.safeguardsWho, G.ftcParts]} />
               </P>
               <P>
-                With fewer people, the IRS still asks you to report the loss. <Cite s={G.irs4557} /> State breach laws differ,
+                With fewer people, the IRS still asks you to report the loss. <Cite s={G.irs4557} />{" "}State breach laws differ,
                 and some are written for computer data, so ask an attorney whether yours covers paper.
               </P>
               <P>

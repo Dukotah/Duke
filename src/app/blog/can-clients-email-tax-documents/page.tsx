@@ -76,6 +76,16 @@ If none of those work, call [office phone number] before you send anything and w
 
 [Your name]`;
 
+const letterText = `How we exchange documents
+
+We send and receive your tax papers through [portal name], in person or by mail. Please don't send us tax forms, Social Security numbers, bank details or ID by ordinary email or text message.
+
+If you send papers by ordinary email or text anyway, we will save them to your file and delete the message from our mailbox or phone. We can't protect the copy that stays in your own account.
+
+We won't send your return, or anything with your full Social Security number or bank details, by ordinary email, even if you ask us to. If you can't use [portal name], call [office phone number] and we will agree on another way.
+
+If we get a message asking us to change your bank details, we will call you at the number in our file before we change them.`;
+
 const planText = `How clients send us documents
 
 Clients send us tax documents through [portal name], on paper in person, or by mail. We tell them this before each season.
@@ -116,10 +126,11 @@ export default function Guide() {
         S.microsoftMessage, S.microsoftDelete,
       ]}
       related={[
-        "mfa-for-tax-preparers-which-logins",
-        "wisp-example-one-person-tax-office",
-        "tax-office-data-breach-who-to-tell",
-        "google-workspace-vs-microsoft-365-small-business",
+        "client-texted-photo-of-w2",
+        "password-protect-tax-return-pdf",
+        "collect-ssn-with-online-form",
+        "client-tax-files-in-google-drive-or-dropbox",
+        "how-long-tax-preparers-keep-client-files",
       ]}
       next={{ title: "See what else your office still needs to do" }}
       sections={[
@@ -144,7 +155,7 @@ export default function Guide() {
                     body: "Files you send. When a client emails you, the client is the one sending. The rule doesn't say what your duty is while that message is on its way.",
                   },
                   {
-                    name: "“Held by you” and “at rest”",
+                    name: "“Held” and “at rest”",
                     body: "Files you keep. Once the W-2 is in your mailbox you hold it, whoever sent it and however it got there. The same goes for a copy on your phone or in your downloads folder.",
                   },
                   {
@@ -195,6 +206,10 @@ export default function Guide() {
                   </>,
                 ]}
               />
+              <P>
+                Some clients also email a password, such as the login for a crypto exchange. Don&apos;t sign in with it.{" "}
+                <TextLink href="/blog/crypto-client-exchange-login">What to do if a client sends you a login</TextLink>.
+              </P>
               <P>
                 If you use the sample plan, read that part before you sign. It says your firm doesn&apos;t send client
                 information by unprotected email. Make sure that&apos;s true.
@@ -259,7 +274,11 @@ export default function Guide() {
                   [
                     "File locked with a password",
                     "One or two papers from a client who is good with computers.",
-                    "Get the password by phone. Save the file in the client's folder and delete the email. The free Acrobat Reader can't lock a PDF.",
+                    <>
+                      Get the password by phone. Save the file in the client&apos;s folder and delete the email. The free Acrobat
+                      Reader can&apos;t lock a PDF.{" "}
+                      <TextLink href="/blog/password-protect-tax-return-pdf">How to choose a good password</TextLink>.
+                    </>,
                   ],
                   [
                     "Encrypted email service",
@@ -387,8 +406,8 @@ export default function Guide() {
                 ]}
               />
               <P>
-                The same steps work for a photo sent by text. Save it, delete the message, then check that the photo didn&apos;t
-                also copy itself to a photo backup.
+                A photo sent by text needs the same care, and phones make extra copies of their own.{" "}
+                <TextLink href="/blog/client-texted-photo-of-w2">What to do with a texted W-2</TextLink>.
               </P>
               <Example title="Example: one emailed W-2 at a made-up office">
                 <P>
@@ -433,7 +452,8 @@ export default function Guide() {
                     title: "Check what you have to keep",
                     body: (
                       <p>
-                        Look at your record-keeping schedule. If there&apos;s a dispute, an audit or a legal request about a client,
+                        Look at your record-keeping schedule. If you don&apos;t have one, start with{" "}
+                        <TextLink href="/blog/how-long-tax-preparers-keep-client-files">how long to keep each record</TextLink>. If there&apos;s a dispute, an audit or a legal request about a client,
                         don&apos;t delete anything of theirs until you&apos;ve asked your attorney.
                       </p>
                     ),
@@ -507,6 +527,37 @@ export default function Guide() {
           ),
         },
         {
+          title: "Can a client sign something and keep using ordinary email?",
+          body: (
+            <>
+              <P>
+                It isn&apos;t settled, and we wouldn&apos;t count on it. The encryption rule is written as your duty. We found
+                nothing in it, or in the FTC&apos;s 2021 explanation, that says a client&apos;s permission lifts that duty or that
+                it doesn&apos;t. <Cite s={[G.ftcParts, G.ftcRulemaking]} />
+              </P>
+              <P>A signed form leaves these problems in place:</P>
+              <List
+                items={[
+                  "The papers still sit in your mailbox, where you hold them. The client's signature doesn't change who can get in with your password.",
+                  "The one written exception is for encryption that's infeasible. The person in charge of your plan has to approve other protections that work. A client's signature isn't part of that.",
+                  "A joint return has two people's information on it, and often their children's. One spouse's signature may not speak for everyone.",
+                ]}
+              />
+              <P>
+                If you want to use a form like this, or already have a drawer of signed ones, show it to an attorney who knows the
+                Safeguards Rule. Until you have an answer, treat those clients&apos; papers like everyone else&apos;s.
+              </P>
+              <H>What to put in your engagement letter instead</H>
+              <P>
+                This wording tells clients how you work and doesn&apos;t ask them to give anything up. It&apos;s ours, not from the
+                rule. Have an attorney read it before it goes in a letter clients sign, and change anything that isn&apos;t true for
+                your office.
+              </P>
+              <CopyText title="Engagement letter paragraph" text={letterText} />
+            </>
+          ),
+        },
+        {
           title: "Does a line in your email signature help?",
           body: (
             <>
@@ -557,10 +608,6 @@ export default function Guide() {
                         taxpayers, “Standard email is not encrypted.” <Cite s={S.irsEmail} />{" "}We&apos;d follow the more careful reading.
                       </>
                     ),
-                  },
-                  {
-                    name: "Whether a client can agree to plain email",
-                    body: "The rule doesn't say that a client's permission changes your duty. We wouldn't rely on a signed form without asking an attorney.",
                   },
                   {
                     name: "What you owe before the email arrives",

@@ -45,6 +45,18 @@ const CONTRACT = `Protecting client information
 
 7. When the work ends. Within [30] days, [Bookkeeper] will return or securely destroy Client Information, except what the law requires it to keep, and will confirm this in writing. It will keep protecting anything it keeps. [Tax Office] will turn off [Bookkeeper]'s logins on the last day of work.`;
 
+const WORK_LIST = `What work this plan covers
+
+[Business name] does [bookkeeping, payroll, income tax returns, notary work]. This one plan covers all of it, because the same people, computers, email and file cabinets are used for all of it.
+
+Income tax returns, since [date]. The FTC Safeguards Rule, 16 CFR Part 314, applies to this work and to the client information that comes with it.
+
+Payroll, bookkeeping and notary work. We protect these records the same way: [second login step, encryption, locked paper, limited access].
+
+Where each kind of record is kept: [payroll software], [bookkeeping software], [tax software], [notary journal, in a locked drawer].
+
+Who can open each kind: [names].`;
+
 const SHORT_PLAN = `Information security plan for [business name]
 Date: [date]. Next review: [date one year from now].
 
@@ -97,7 +109,7 @@ export default function Guide() {
         G.safeguardsWho, G.ftcWritten, G.ftcParts, G.ftcExempt, G.safeguardsRule, G.ftcGuide, G.ftcRulemaking, S.privacyGuide, S.fedList,
         G.irsTemplate, S.ptinQuestions, S.taxPrivacy, G.taxExceptions, S.caSecurity, G.caBreachLaw,
       ]}
-      related={["what-is-a-wisp", "wisp-example-one-person-tax-office", "under-5000-clients-ftc-safeguards", "mfa-for-tax-preparers-which-logins"]}
+      related={["starting-a-tax-practice-security", "wisp-example-one-person-tax-office", "under-5000-clients-ftc-safeguards", "who-can-ask-to-see-your-wisp"]}
       next={{ title: "See which protections you already have" }}
       sections={[
         {
@@ -351,6 +363,59 @@ export default function Guide() {
                 email address or username with the password to an online account. If you run payroll or collect W-9 forms from
                 contractors, you probably hold some. The section doesn&apos;t mention a written plan. Writing down what you do is
                 a practical way to show it.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "Adding tax returns, payroll or notary work",
+          body: (
+            <>
+              <P>Many bookkeepers take on new work one client at a time. Here&apos;s what each kind changes.</P>
+              <Table
+                caption="What changes when a bookkeeper adds tax returns, payroll or notary work"
+                head={["New work", "Security plan", "What else to know"]}
+                body={[
+                  [
+                    "Your first paid income tax returns",
+                    <>
+                      Once you&apos;re in the business of preparing these returns, the FTC rule requires a written plan. We&apos;d have it
+                      ready before the first client&apos;s papers arrive. <Cite s={[G.safeguardsWho, G.ftcWritten]} />
+                    </>,
+                    <>
+                      You need a PTIN before you prepare a federal return for pay. <Cite s={S.ptinQuestions} />
+                    </>,
+                  ],
+                  [
+                    "Payroll, beside tax returns",
+                    "Put it in the same plan. You already need one for the returns, and payroll files hold Social Security numbers and bank details.",
+                    <>
+                      The IRS says someone paid to prepare payroll returns, such as Form 941, needs a PTIN if they also give clients
+                      tax advice. Someone who uses no judgment and gives no tax advice doesn&apos;t.{" "}
+                      <Cite s={S.ptinQuestions} />
+                    </>,
+                  ],
+                  [
+                    "Payroll alone",
+                    "Not settled. The rule doesn't name payroll companies.",
+                    "Ask an attorney if you need a firm answer. State security and breach laws can still apply.",
+                  ],
+                  [
+                    "Notary work, beside tax returns",
+                    "Put the journal and any ID copies in the same plan. The rule doesn't mention notaries, so we can't say whether it reaches those records.",
+                    "Your state may have its own rules on keeping a notary journal. Check with the office that issued your commission.",
+                  ],
+                ]}
+              />
+              <P>
+                One plan is enough. The rule says it can be “written in one or more readily accessible parts,” so you can keep a page
+                for each kind of work. <Cite s={G.ftcWritten} />
+              </P>
+              <CopyText title="A paragraph for a plan that covers several kinds of work" text={WORK_LIST} />
+              <P>
+                If your first tax season is coming, go to{" "}
+                <TextLink href="/blog/starting-a-tax-practice-security">starting a tax practice</TextLink>. It has the work in order for
+                the first week, and a section on what changes for a bookkeeper.
               </P>
             </>
           ),

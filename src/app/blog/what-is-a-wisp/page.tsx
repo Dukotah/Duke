@@ -27,8 +27,8 @@ export default function Guide() {
       answer={
         <>
           A WISP is a written plan for keeping your clients&apos; information safe. WISP stands for Written Information
-          Security Plan. If you&apos;re in the business of preparing income tax returns, federal rules say you need one, even
-          if you work alone.
+          Security Plan. You may also hear it called a data security plan. If you&apos;re in the
+          business of preparing income tax returns, federal rules say you need one, even if you work alone.
         </>
       }
       lead={
@@ -45,6 +45,7 @@ export default function Guide() {
         G.ftcRulemaking,
         G.abaCase,
         G.irsTemplate,
+        G.irs4557,
         S.practiceOffice,
         S.volunteerSites,
         S.treasuryProposal,
@@ -96,7 +97,8 @@ export default function Guide() {
                     "Yes",
                     <>
                       The rule makes no exception for a home office. Client records count “whether in paper, electronic,
-                      or other form,” so a file drawer at home is included. <Cite s={S.who}>314.2(d)</Cite>
+                      or other form,” so a file drawer at home is included. <Cite s={S.who}>314.2(d)</Cite>{" "}
+                      <TextLink href="/blog/home-based-tax-preparer-wisp">What a home plan says</TextLink>.
                     </>,
                   ],
                   [
@@ -122,8 +124,9 @@ export default function Guide() {
                     "The site needs one",
                     <>
                       This comes from the IRS program. Sites, except some self-service ones, “must prepare an annual security plan
-                      to safeguard taxpayer data.” Volunteers have to know what it says.{" "}
-                      <Cite s={S.volunteerSites}>Publication 4299, pages 10 and 11</Cite>
+                      to safeguard taxpayer data.” They can use the program&apos;s own Form 15272. Volunteers have to know what the plan
+                      says. If you also prepare returns for pay, the FTC rule still applies to that work,
+                      so your own office needs its own plan. <Cite s={S.volunteerSites}>Publication 4299, pages 10 and 11</Cite>
                     </>,
                   ],
                   [
@@ -160,7 +163,17 @@ export default function Guide() {
               <P>
                 The rule says you must have an “information security program that is written in one or more readily accessible
                 parts.” <Cite s={G.ftcWritten}>314.3(a)</Cite>{" "}
-                It never uses the word WISP. That&apos;s the name the IRS uses for the same document.
+                It never uses the word WISP. That&apos;s the name the IRS uses for the same document. IRS papers also call it a
+                “data security plan.” <Cite s={G.irs4557}>Publication 4557, page 4</Cite>{" "}
+                All of these names mean the same plan.
+              </P>
+              <H>The main requirement for a tax preparer</H>
+              <P>
+                You must “develop, implement, and maintain” a written security program that fits your office.{" "}
+                <Cite s={G.ftcWritten}>314.3(a)</Cite>{" "}
+                In plain words, write the plan, do what it says and keep it up to date. The rule then lists what the
+                plan has to include, such as one person in charge, a look at your own risks, a second step at login, encryption, staff training
+                and checks on the outside companies you use. <Cite s={G.ftcParts} />
               </P>
               <P>
                 You hear about it from the IRS because the IRS reminds preparers and publishes a free sample plan. Its own
@@ -188,7 +201,13 @@ export default function Guide() {
                 caption="Six questions a security plan answers, with a made-up example"
                 head={["The plan says", "A made-up solo preparer might write"]}
                 body={[
-                  ["Who is in charge of it", "I'm responsible for this plan and for keeping it up to date."],
+                  [
+                    <>
+                      Who is in charge of it.{" "}
+                      <TextLink href="/blog/who-can-be-the-qualified-individual">Who can do the job</TextLink>
+                    </>,
+                    "I'm responsible for this plan and for keeping it up to date.",
+                  ],
                   [
                     "What client information you have, and where",
                     "Client files are in my tax software, my email, one laptop, one backup drive and a locked cabinet.",
@@ -235,18 +254,22 @@ export default function Guide() {
               </P>
               <P>
                 The FTC rule has no step for sending your plan to anyone or having it approved. Volunteer tax sites are
-                different, because they send theirs to the IRS each year.
+                different. A local IRS office has to approve theirs before the site opens.{" "}
+                <Cite s={S.volunteerSites}>Publication 4299, page 11</Cite>
               </P>
               <P>
                 Keep it where you and your staff
                 can open it. The IRS publication also recommends a copy outside the office or in the cloud.{" "}
                 <Cite s={G.irsTemplate}>Publication 5708, page 3</Cite>{" "}
-                A client, an insurer or an agency could still ask about it.
+                A client, an insurer or an agency could still ask about it.{" "}
+                <TextLink href="/blog/who-can-ask-to-see-your-wisp">Who can ask, and what to show them</TextLink>.
               </P>
               <P>
                 You also have to keep it current. The rule says to adjust it after a big change in the business, or when your
                 checks turn up a problem. <Cite s={G.ftcParts}>314.4(g)</Cite>{" "}
-                The IRS sample says to review it at least once a year. <Cite s={G.irsTemplate}>Publication 5708, page 5</Cite>
+                The IRS sample says to review it at least once a year. <Cite s={G.irsTemplate}>Publication 5708, page 5</Cite>{" "}
+                <TextLink href="/blog/how-often-to-update-your-wisp">When to update it</TextLink>{" "}
+                has examples and a form.
               </P>
             </>
           ),
@@ -308,7 +331,8 @@ export default function Guide() {
                     "Pay someone to help",
                     <>
                       Someone to write it with you and set up what it describes. We sell this, and{" "}
-                      <TextLink href="/tax-security#prices">our prices are posted</TextLink>.
+                      <TextLink href="/tax-security#prices">our prices are posted</TextLink>.{" "}
+                      <TextLink href="/blog/what-should-a-wisp-cost">How to judge any offer</TextLink>, ours included.
                     </>,
                     "You stay responsible for the plan. Read it before you sign, and make sure you could explain it.",
                   ],
@@ -366,6 +390,33 @@ export default function Guide() {
                       After the example and the template guide above, use{" "}
                       <TextLink href="/blog/tax-office-risk-assessment-example">the risk assessment example</TextLink>{" "}
                       to work out what could go wrong in your office.
+                    </>
+                  ),
+                },
+                {
+                  name: "I'm opening my first office",
+                  body: (
+                    <>
+                      <TextLink href="/blog/starting-a-tax-practice-security">Starting a tax practice</TextLink>{" "}
+                      puts the setup and the plan in order, one week from start to finish.
+                    </>
+                  ),
+                },
+                {
+                  name: "I already have a plan",
+                  body: (
+                    <>
+                      <TextLink href="/blog/is-my-wisp-good-enough">Is it good enough?</TextLink>{" "}
+                      has ten questions to ask it.
+                    </>
+                  ),
+                },
+                {
+                  name: "I saw a deadline in an ad",
+                  body: (
+                    <>
+                      <TextLink href="/blog/is-there-a-wisp-deadline">Is there a WISP deadline?</TextLink>{" "}
+                      lists the real dates.
                     </>
                   ),
                 },
@@ -457,8 +508,8 @@ export default function Guide() {
                     body: (
                       <>
                         In 2005 a federal appeals court ruled that the FTC couldn&apos;t apply the same law&apos;s privacy rules to
-                        attorneys practicing law. <Cite s={G.abaCase} />{" "} The case didn&apos;t decide
-                        anything on security plans, but both sets of rules are written for a “financial institution.” The
+                        attorneys practicing law. <Cite s={G.abaCase} />{" "}
+                        The case didn&apos;t decide anything on security plans, but both sets of rules are written for a “financial institution.” The
                         Treasury statement in the table came later. It&apos;s in the explanation of a proposed rule on
                         representing taxpayers before the IRS, so it isn&apos;t a rule itself. We found nothing
                         that settles how the two fit together for a law office that prepares returns.
@@ -469,10 +520,14 @@ export default function Guide() {
                     name: "Business returns only",
                     body: (
                       <>
-                        The rule protects information about people who use your service for “personal, family, or household
-                        purposes.” <Cite s={S.who}>314.2(b)(1)</Cite>{" "}
-                        It doesn&apos;t say how that works for an office that only prepares business returns. Those files often hold
-                        owners&apos; Social Security numbers too, so we&apos;d write the plan.
+                        Two parts of the rule point different ways. Its tax preparer example says “income tax returns” and
+                        doesn&apos;t leave out business ones. <Cite s={S.who}>314.2(h)(2)(viii)</Cite>{" "}
+                        But in 2021 the FTC wrote that the rule “applies only to transactions” that are for personal, family or
+                        household purposes. It was explaining the rule for another kind of business, companies that bring buyers and sellers
+                        together. <Cite s={G.ftcRulemaking}>86 FR 70276</Cite>{" "}
+                        We found nothing from the FTC on an office that prepares only business returns. If you do even one owner&apos;s
+                        personal return as part of the business, look at the rows for paid preparers instead. Business files often hold owners&apos;
+                        Social Security numbers too, so we&apos;d write the plan either way.
                       </>
                     ),
                   },

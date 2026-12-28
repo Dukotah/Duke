@@ -9,13 +9,12 @@ export const metadata = guideMetadata(SLUG);
 
 const S = {
   privacyNotice: { label: "12 CFR 1016.9", href: "https://www.ecfr.gov/current/title-12/section-1016.9" },
-  returnCopies: { label: "26 CFR 1.6107-1", href: "https://www.ecfr.gov/current/title-26/section-1.6107-1" },
   irs5709: { label: "IRS Publication 5709", href: "https://www.irs.gov/pub/irs-pdf/p5709.pdf" },
   excelDuplicates: {
     label: "Microsoft's page on removing duplicates",
     href: "https://support.microsoft.com/en-us/excel/get-started/filter-for-unique-values-or-remove-duplicate-values",
   },
-  returnPeriod: { label: "26 CFR 1.6060-1", href: "https://www.ecfr.gov/current/title-26/section-1.6060-1" },
+  massachusetts: { label: "201 CMR 17.00", href: "https://www.sec.state.ma.us/reg_pub/pdf/200/201017.pdf" },
 } as const satisfies Record<string, Source>;
 
 const COUNT_SHEET = `CLIENT COUNT FOR THE FTC'S 5,000 LINE (16 CFR 314.6)
@@ -61,6 +60,8 @@ On [date] we counted the people whose information we hold, including former clie
 
 Because this is fewer than 5,000 consumers, the FTC Safeguards Rule does not require us to follow 16 CFR 314.4(b)(1), (d)(2), (h) or (i). See 16 CFR 314.6. All other parts of the rule still apply to us.
 
+This count is only for the federal rule. Our clients live in [states]. We asked [attorney] on [date] what those states require.
+
 We have chosen to keep these optional parts anyway: [list them, or write "none"].
 
 [Name] will count again by [date], and whenever we take over files from another preparer. If the total reaches 5,000, we will add the four parts to this plan.`;
@@ -72,8 +73,8 @@ export default function Guide() {
       answer={
         <>
           Count people, not returns. Include every current and former client whose information you still hold, once each. If
-          the total is fewer than 5,000, four parts of the FTC Safeguards Rule don&apos;t apply to you, but you still need a
-          written security plan.
+          the total is fewer than 5,000, four parts of the FTC Safeguards Rule don&apos;t apply to you. You still need a
+          written security plan, and state rules can still apply.
         </>
       }
       lead={
@@ -88,20 +89,19 @@ export default function Guide() {
         G.safeguardsWho,
         G.ftcWritten,
         G.ftcRulemaking,
-        G.caEfile,
         S.privacyNotice,
-        S.returnCopies,
-        S.returnPeriod,
-        G.irs1345,
         G.irsTemplate,
         S.irs5709,
         S.excelDuplicates,
+        S.massachusetts,
+        G.caBreachLaw,
       ]}
       read="December 27, 2026"
       related={[
         "what-is-a-wisp",
         "wisp-example-one-person-tax-office",
         "tax-office-risk-assessment-example",
+        "how-long-tax-preparers-keep-client-files",
         "tax-office-data-breach-who-to-tell",
       ]}
       next={{ title: "See what your office still has to do" }}
@@ -126,7 +126,6 @@ export default function Guide() {
               <List
                 items={[
                   "Ten years of returns for one person is one person.",
-                  "A client who left six years ago still counts if you still have the file.",
                   <>
                     Paper counts, and so does a file another company stores for you. The rule covers records “in paper,
                     electronic, or other form” that are kept “by or on behalf of you.”{" "}
@@ -142,6 +141,32 @@ export default function Guide() {
               <P>
                 The written security plan, often called a WISP, is required on either side of the line.{" "}
                 <TextLink href="/blog/what-is-a-wisp">What a WISP is, and who needs one</TextLink>.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "Do past clients count?",
+          body: (
+            <>
+              <P>
+                Yes, for as long as you hold their information. The FTC&apos;s words are “both current and former
+                customers,” and neither the rule nor that note gives a year when an old client stops counting.{" "}
+                <Cite s={G.ftcRulemaking}>Footnote 344</Cite>
+              </P>
+              <Table
+                caption="Whether a past client counts toward 5,000"
+                head={["The past client", "Count them?"]}
+                body={[
+                  ["Left six years ago, and the return is still in your tax software", "Yes, once."],
+                  ["Only in a box in storage, or on an old backup drive", "Yes. Where you keep it doesn't matter."],
+                  ["Came with a practice you bought, and never hired you", "We'd count them. You hold their file, and the rule doesn't say to leave them out."],
+                  ["Everything about them has been destroyed, backups included", "No."],
+                  ["Left, then came back this year", "Once, as a current client."],
+                ]}
+              />
+              <P>
+                So counting only this season&apos;s clients can put you on the wrong side of the line.
               </P>
             </>
           ),
@@ -468,6 +493,39 @@ export default function Guide() {
           ),
         },
         {
+          title: "State rules can still apply under 5,000",
+          body: (
+            <>
+              <P>
+                The 5,000 line belongs to the FTC rule. A state can ask for more, and which state&apos;s rules you follow can depend on
+                where your clients live. Two examples:
+              </P>
+              <List
+                items={[
+                  <>
+                    <strong className="text-white">Massachusetts.</strong>{" "}
+                    Its rule covers “all persons that own or license personal information about a resident,” such as a name with a
+                    Social Security number. It calls for a written security program that includes “identifying and assessing” risks,
+                    and it has no exemption for a small number of clients. The program may fit the size of your business. If you
+                    have clients there, we&apos;d put your risk assessment in writing.{" "}
+                    <Cite s={S.massachusetts}>17.01 to 17.03</Cite>
+                  </>,
+                  <>
+                    <strong className="text-white">California.</strong>{" "}
+                    Its breach law sets no minimum number of people for telling residents that their information was taken. The FTC
+                    notice starts at 500. <Cite s={G.caBreachLaw} />
+                  </>,
+                ]}
+              />
+              <P>
+                The Massachusetts text doesn&apos;t say how the state treats an office somewhere else. We didn&apos;t check every
+                state. While you have your client list open for the count, write down the states your clients live in, and ask an
+                attorney what those states add.
+              </P>
+            </>
+          ),
+        },
+        {
           title: "Common mistakes",
           body: (
             <Named
@@ -497,7 +555,8 @@ export default function Guide() {
                   body: (
                     <>
                       You can skip continuous monitoring and penetration tests. You still have to check regularly that your protections work.{" "}
-                      <Cite s={G.ftcParts}>314.4(d)(1)</Cite>
+                      <Cite s={G.ftcParts}>314.4(d)(1)</Cite>{" "}
+                      Here are <TextLink href="/blog/penetration-test-small-tax-office">five tests you can do yourself</TextLink>.
                     </>
                   ),
                 },
@@ -518,7 +577,8 @@ export default function Guide() {
                       <Src s={G.irsTemplate} />{" "}
                       doesn&apos;t mention the 5,000 line. If you started from it, look for promises about monitoring and
                       testing that you don&apos;t keep. Change them to what your office really does,
-                      and make sure that still includes regular checks.
+                      and make sure that still includes regular checks. See{" "}
+                      <TextLink href="/blog/publication-4557-5708-and-the-ftc-rule">where the IRS booklets differ from the rule</TextLink>.
                     </>
                   ),
                 },
@@ -538,41 +598,20 @@ export default function Guide() {
                 The rule also requires every office to have a way to safely get rid of client information no later than two years after it was last used
                 to serve that client. There are exceptions. You can keep what you need for business or another legitimate
                 purpose, what a law says to keep, and what can&apos;t reasonably be separated out.{" "}
-                <Cite s={G.ftcParts}>314.4(c)(6)</Cite>
+                <Cite s={G.ftcParts}>314.4(c)(6)</Cite>{" "}
+                Our <TextLink href="/blog/how-long-tax-preparers-keep-client-files">record-by-record table</TextLink>{" "}
+                shows how long to keep each paper.
               </P>
-              <H>Check these before you shred or delete</H>
-              <List
-                items={[
-                  <>
-                    <strong className="text-white">Returns you signed.</strong>{" "}
-                    Federal tax rules say to keep a copy, or a list with the name, taxpayer number, tax year and type of return.
-                    You also keep a record of which preparer had to sign. Keep these for three years after the “return period”
-                    ends. That period runs from July 1 to June 30, so the three years don&apos;t start on the filing date. If the
-                    return came due in a later period, count from the end of that one.{" "}
-                    <Cite s={[S.returnCopies, S.returnPeriod]} />
-                  </>,
-                  <>
-                    <strong className="text-white">E-file signature forms.</strong>{" "}
-                    Keep Forms 8879 and 8878 for three years from the return&apos;s due date or the date the IRS received it,
-                    whichever is later. <Cite s={G.irs1345} />
-                  </>,
-                  <>
-                    <strong className="text-white">State rules.</strong>{" "}
-                    They can ask for longer. California says four years for its own e-file signature form, FTB 8879.{" "}
-                    <Cite s={G.caEfile} />{" "} Part 9 of{" "}
-                    <TextLink href="/blog/wisp-example-one-person-tax-office">our example plan</TextLink>{" "}
-                    sets one date that covers both.
-                  </>,
-                  "Your professional license, your insurance policy and your contracts. Any of them may ask for longer too.",
-                  "Any audit, complaint or lawsuit. Ask an attorney before you destroy anything connected to one.",
-                ]}
-              />
+              <P>
+                Look there before you shred or delete. Some periods don&apos;t start on the filing date, and some states ask for
+                longer. If there&apos;s an open audit, complaint or lawsuit, ask an attorney first.
+              </P>
               <H>When someone comes off the count</H>
               <P>
                 A person comes off when you no longer hold their information anywhere. Check the tax software, portal, email,
                 cloud folders, backups and paper. If you delete the return but keep a list with the person&apos;s name and Social
                 Security number, you still hold information about them, so keep counting them. Even the
-                fact that someone was your client can count as protected information. <Cite s={G.safeguardsWho}>314.2(o)</Cite> The shorter list still leaves less to steal.
+                fact that someone was your client can count as protected information. <Cite s={G.safeguardsWho}>314.2(o)</Cite>{" "}The shorter list still leaves less to steal.
               </P>
               <P>
                 Write down what you destroyed, how and when. List it by year or box, without client names.
@@ -598,7 +637,8 @@ export default function Guide() {
               />
               <P>
                 In a small office, we&apos;d keep a short written risk list and a one-page incident plan. We&apos;d leave out
-                yearly penetration tests unless an insurer or contract asks for them.
+                yearly penetration tests unless an insurer or contract asks for them, or a check turns up something you
+                can&apos;t explain.
               </P>
               <P>
                 If both your counts are under 5,000, you can put this in your plan. Fill in the brackets and take out anything

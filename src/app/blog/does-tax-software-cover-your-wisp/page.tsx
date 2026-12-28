@@ -525,6 +525,11 @@ export default function Guide() {
                 Do the tax software first, then email, client portal, cloud storage, backup and IT help. To see where the vendor
                 list fits, look at the{" "}
                 <TextLink href="/blog/wisp-example-one-person-tax-office">filled-in plan for a one-person office</TextLink>.
+                If you have clients with crypto, there&apos;s a{" "}
+                <TextLink href="/blog/crypto-client-exchange-login#vendor-entry-for-the-crypto-software">
+                  vendor entry for crypto tax software
+                </TextLink>{" "}
+                too.
               </P>
             </>
           ),
