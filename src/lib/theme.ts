@@ -32,6 +32,7 @@ const LIGHT: Record<string, string> = {
   "--text-3": "#525E63",
   "--hairline": "rgba(26,35,38,.17)",
   "--copper": "#94501F",
+  "--logo-letters": "#FFFFFF",
   "--copper-bright": "#834316",
   "--copper-dim": "rgba(131,67,22,.42)",
   "--copper-glow": "rgba(148,80,31,.28)",
@@ -60,6 +61,7 @@ const LIGHT_INK: Record<string, string> = {
   "--text-3": "#B3BEC0",
   "--hairline": "rgba(242,245,244,.18)",
   "--copper": "#D9A273",
+  "--logo-letters": "#1E292D",
   "--copper-bright": "#E6BC93",
   "--color-white": "#F2F5F4",
 };

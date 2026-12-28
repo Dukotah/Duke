@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+import LogoMark from "@/components/LogoMark";
 import { usePathname } from "next/navigation";
 import { BUSINESS_NAME, PHONE, PHONE_HREF } from "@/config/site";
 import { mainLinks, menuButton, whoWeHelp, type NavLink } from "@/content/compliance/navigation";
@@ -147,7 +147,7 @@ export default function Nav() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
         <Link href="/" aria-label={`${BUSINESS_NAME}, home`} className={`flex min-h-11 shrink-0 items-center gap-2 rounded-md`}>
-          <Image src="/logos/logo-icon.png" alt="" width={32} height={32} priority className="h-8 w-8 rounded-md" />
+          <LogoMark className="h-8 w-8 shrink-0" />
           <span className="whitespace-nowrap text-lg font-bold tracking-tight">
             Copper Bay <span className="text-copper-bright">Tech</span>
           </span>

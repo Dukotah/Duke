@@ -19,7 +19,7 @@ export default function manifest(): MetadataRoute.Manifest {
       },
       {
         src: "/logos/logo-icon.png",
-        sizes: "192x192",
+        sizes: "250x250",
         type: "image/png",
         purpose: "any",
       },

@@ -33,6 +33,7 @@
      Refined bronze-copper: a touch less saturated + warmer than pumpkin orange,
      so it reads antique-metal, not Halloween. */
   --copper: #C68A5A;          /* base (was #C07A3E) */
+  --logo-letters: #1E1A16;    /* the letters on the copper logo tile */
   --copper-bright: #DDAA75;   /* hover / emphasis / count-up numbers (was #DB9355) */
   --copper-dim: rgba(198, 138, 90, 0.30);
   --copper-glow: rgba(221, 170, 117, 0.40);

@@ -223,7 +223,7 @@ export function organizationSchema(): Json {
       "@type": "ImageObject",
       url: `${SITE}/logos/logo-horizontal.png`,
       width: 1080,
-      height: 680,
+      height: 360,
     },
     telephone: PHONE,
     email: EMAIL,

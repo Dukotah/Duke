@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import LogoMark from "@/components/LogoMark";
 import { SOCIAL } from "@/config/site";
 import JsonLd, { localBusinessSchema } from "@/components/JsonLd";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -41,7 +41,7 @@ export default function Footer() {
         <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
           <div className="max-w-sm">
             <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 text-xl font-bold tracking-tight">
-              <Image src="/logos/logo-icon.png" alt="" width={36} height={36} className="h-9 w-9 rounded-md" />
+              <LogoMark className="h-9 w-9 shrink-0" />
               <span>
                 Copper Bay <span className="text-copper-bright">Tech</span>
               </span>
