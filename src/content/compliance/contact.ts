@@ -9,6 +9,10 @@ export { BOOKING_URL, EMAIL, PHONE, PHONE_HREF };
 export const CHECK_URL = "/tools/wisp";
 /** The longer tool, which writes a draft plan. */
 export const BUILDER_URL = "/tools/wisp-builder";
+/** Three small tools. Each answers one question and hands its answer to the builder. */
+export const COUNT_URL = "/tools/5000-client-count";
+export const LETTER_URL = "/tools/vendor-security-letter";
+export const SETUP_URL = "/tools/fix-my-setup";
 
 export const OWNER = "Duke Hutcheon";
 export const HOME_BASE = "Santa Rosa, California";

@@ -4,7 +4,7 @@ import {
 } from "@/components/compliance";
 import PlanView from "@/components/plan-builder/PlanView";
 import { SITE_URL } from "@/config/site";
-import { BUILDER_URL } from "@/content/compliance/contact";
+import { BUILDER_URL, COUNT_URL, LETTER_URL, SETUP_URL } from "@/content/compliance/contact";
 import { pageMetadata } from "@/content/compliance/pageMetadata";
 import { SOURCES } from "@/content/compliance/sources";
 import { taxContent } from "@/content/builder/tax";
@@ -178,12 +178,19 @@ export default function WispBuilderPage() {
         <Steps
           items={[
             { title: "Your plan", body: "A Word file you can change. The first pages say who is in charge, what you hold and where, your rules with where each one stands today, what isn't done yet, what to do if something goes wrong, and where to sign. Page one lists the blanks to finish. The back has the risk table, a map to each part of the rule, and pages to copy for your records." },
-            { title: "Your “not yet” list", body: "Each thing that isn't done, with a first step and a suggested date. The ones that matter most and take the least time come first. It comes as its own page, and as a file you can add to your calendar." },
+            { title: "Your “not yet” list", body: "Each thing that isn't done, with a first step and a suggested date. The ones that matter most and take the least time come first. It comes as its own file, and as dates you can add to your calendar." },
+            { title: "Steps for what you use", body: "Pick your tax software, email and computer, and each open item shows how to fix it, with a link to the maker's page and the day we read it. Where we couldn't confirm the steps, it says so and tells you what to ask." },
+            { title: "The full folder, if you want it", body: "One more button makes a .zip file with the papers that go with the plan: staff rules with a sign-off sheet, a letter to each outside company, a training record, a monthly check log and an equipment list. If you work alone, it leaves out the staff rules." },
             { title: "Your answers", body: "A file you keep, so you can come back and change the plan when something changes." },
           ]}
         />
         <p className={styles.BODY}>
           The plan only says something is in place if you said so. Names and details you skipped print as blanks to fill in. The few things we guess to save you time are marked as guesses.
+        </p>
+        <p className={styles.BODY}>
+          Only need one piece? <TextLink href={COUNT_URL}>Count your clients</TextLink>,{" "}
+          <TextLink href={LETTER_URL}>write a letter to a company</TextLink> or{" "}
+          <TextLink href={SETUP_URL}>get the settings for your programs</TextLink>.
         </p>
       </Section>
 

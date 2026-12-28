@@ -494,7 +494,10 @@ export default function Guide() {
           title: "Six questions to send the software company",
           body: (
             <>
-              <P>Send this to support or your sales contact. Don&apos;t attach a return or mention a client.</P>
+              <P>
+                Send this to support or your sales contact. Don&apos;t attach a return or mention a client. For your other
+                companies, <TextLink href="/tools/vendor-security-letter">this free tool writes the letter</TextLink>.
+              </P>
               <CopyText title="Email to your tax software company" text={QUESTIONS} />
               <H>What a useful answer looks like</H>
               <List

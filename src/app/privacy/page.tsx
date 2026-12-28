@@ -27,7 +27,7 @@ const automatic = [
   { name: "How you found us", body: "The first page you opened here, and the site or ad link that sent you. We only get this if you send us a form or chat message." },
   { name: "Page visits", body: "Which pages are opened and which buttons are used, counted without cookies." },
   { name: "Your internet address", body: "Used for about ten minutes to stop one sender from flooding our forms. The company that hosts the site may also log it." },
-  { name: "Saved in your browser", body: "Your light or dark choice, how you found us, and your answers on the WISP Check. The check has a button that clears your answers. The plan builder keeps a draft in your browser only if you turn that on, and it has a button that erases it." },
+  { name: "Saved in your browser", body: "Your light or dark choice, how you found us, and your answers on the WISP Check. The check has a button that clears your answers. The plan builder keeps a draft in your browser only if you turn that on, and it has a button that erases it. If you go from a small tool, such as the client counter, to the plan builder, what you entered waits in your browser until the builder asks if you want to use it." },
 ];
 
 const companies = [
