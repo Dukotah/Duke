@@ -53,7 +53,7 @@ export default function LetterPage() {
         <Steps
           items={[
             { title: "Read it against the letter", body: "Did it answer each question? If it points to a page, open the page and save a dated copy." },
-            { title: "Find the promise", body: "Open the contract or terms and find the part it named. If there's no such part, ask for wording you can both sign." },
+            { title: "Find the promise", body: "Open the contract or terms and find the part it named. If there's no such part, ask for wording that could be added." },
             { title: "Write it down", body: "In your plan, note the company, the day you checked, where the answer is kept, and anything you still don't know." },
           ]}
         />

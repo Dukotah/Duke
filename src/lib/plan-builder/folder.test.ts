@@ -73,9 +73,9 @@ describe("the full folder", () => {
 
   it("is filled from the answers, with marked blanks for the rest", () => {
     const get = (a: Answers, name: string) => texts(a).find(([n]) => n === name)![1];
-    expect(get(solo, "letters-to-outside-companies")).toContain("To: ProSeries");
+    expect(get(solo, "letters-to-outside-companies")).toContain("To: Intuit, maker of ProSeries");
     expect(get(solo, "letters-to-outside-companies")).toContain("To: Google\n");
-    expect(get(solo, "monthly-check-log")).toContain("Activity in ProSeries");
+    expect(get(solo, "monthly-check-log")).toContain("Does ProSeries show any activity");
     expect(get(cases[0][1], "staff-rules-and-sign-off")).toContain("[phone]");
     expect(get(taxSample, "staff-rules-and-sign-off")).toContain(taxSample.office.lead);
     for (const p of taxSample.people) expect(get(taxSample, "training-record")).toContain(p.name);
@@ -87,7 +87,7 @@ describe("the full folder", () => {
   });
 
   it("never says we when someone works alone, outside the maker's wording", () => {
-    for (const [file, t] of texts(solo)) if (file !== "not-yet-list" && file !== "written-security-plan") expect(t.match(/.{0,40}\b(we(?! can both)|our|us)\b.{0,40}/gi) ?? [], file).toEqual([]);
+    for (const [file, t] of texts(solo)) if (file !== "not-yet-list" && file !== "written-security-plan") expect(t.match(/.{0,40}\b(we|our|us)\b.{0,40}/gi) ?? [], file).toEqual([]);
   });
 
   it("follows the copy rules", () => {
@@ -100,7 +100,32 @@ describe("the full folder", () => {
 
   it("still makes sense when one person writes", () => {
     const t = letterText(c, { kind: "software", company: "Example Co", office: "", from: "", date: "", solo: true });
-    expect(t).not.toMatch(/\bI can both\b/);
+    expect(t).toContain("wording I could add");
+    expect(t).not.toMatch(/\b(we|our|us)\b/i);
+  });
+
+  it("claims no training, check or agreement that nobody has signed for", () => {
+    for (const [name, a] of cases) {
+      const get = (file: string) => texts(a).find(([n]) => n === file)?.[1] ?? "";
+      expect(get("training-record"), name).not.toMatch(/I trained|was covered\n|we trained/i);
+      expect(get("training-record"), name).toContain("Topics to cover");
+      expect(get("letters-to-outside-companies"), name).toContain("This letter only asks questions.");
+      expect(get("letters-to-outside-companies"), name).not.toMatch(/\bmust\b|\bboth sign\b|we agree/i);
+      expect(get("staff-rules-and-sign-off"), name).not.toMatch(/\bfired?\b|disciplin|terminat|condition of/i);
+    }
+    // Every line of the check log asks. None says it was found that way.
+    for (const r of c.folder.log.rows) for (const w of [r.what].flatMap((x) => (typeof x === "string" ? [x] : [x.staff, x.solo]))) expect(w).toMatch(/^(Do|Does|Is|Are|Did)\b.*\?/);
+  });
+
+  it("asks for a company's name, not the name of an email", () => {
+    const all = cases.flatMap(([, a]) => texts(a).map(([, t]) => t)).join("\n");
+    expect(all).not.toMatch(/\[name of your (email|cloud storage|client portal|online backup)\]/);
+  });
+
+  it("doesn't say we read a page that wouldn't open", () => {
+    const notes = c.setups.flatMap((s) => s.notes);
+    for (const n of notes.filter((x) => /wouldn't open/.test(x.note ?? "") && x.maker)) expect(n.unread, n.title).toBe(true);
+    for (const n of notes.filter((x) => x.unread)) expect(n.steps, n.title).toBeUndefined();
   });
 
   it("asks a shredding company nothing about logins", () => {

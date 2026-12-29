@@ -23,7 +23,7 @@ export default function SetupSteps({ from, note, newTab }: { from?: string; note
       {note.note && <p className="mt-1.5 leading-relaxed text-zinc-300">{note.note}</p>}
       {note.ask && <p className="mt-1.5 leading-relaxed text-zinc-300"><strong className="font-semibold text-white">{note.steps ? "One thing to ask the maker:" : "We couldn't confirm the steps. Ask the maker:"}</strong> “{note.ask}”</p>}
       <p className="mt-1 text-[0.9375rem] leading-relaxed text-zinc-400">
-        {note.maker && <>From the maker: <Go href={note.maker.href} newTab={newTab}>{note.maker.label}</Go>, read {note.read}. </>}
+        {note.maker && <>From the maker: <Go href={note.maker.href} newTab={newTab}>{note.maker.label}</Go>{note.unread ? ". It wouldn't open for us. " : `, read ${note.read}. `}</>}
         {!note.maker && <>Last looked for on {note.read}. </>}
         {note.guide && <>Our guide: <Go href={`/blog/${note.guide.slug}`} newTab={newTab}>{note.guide.title}</Go></>}
       </p>

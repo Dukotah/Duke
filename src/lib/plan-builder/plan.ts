@@ -72,6 +72,11 @@ export function voice(c: BuilderContent, a: Answers) {
       .replace(/(^|[.?!] )the person in charge/g, "$1The person in charge");
 }
 
+/** A blank for a company's name. */
+export const companyBlank = (c: BuilderContent, id: string) => {
+  const known = c.companies.find((x) => x.id === id);
+  return blank(`name of your ${known?.called ?? lower(known?.label ?? "company")}`);
+};
 /** What they typed, or a blank to fill in. */
 export const or = (value: string, label: string) => value.trim() || blank(label);
 export const lower = (s: string) => (/^(An? |[A-Z][a-z])/.test(s) && !/^[A-Z][a-z]+ [A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
@@ -158,7 +163,7 @@ export function buildPlan(c: BuilderContent, a: Answers, madeOn: string): PlanDo
   else
     b.push(table("Programs and outside companies", [
       { head: "Program or company", width: 26, cells: a.companies.map((r) => labelOf(r, c.companies)) },
-      { head: "Name", width: 26, cells: a.companies.map((r) => (c.companies.some((x) => x.id === r.id) ? or(r.name, `name of your ${lower(labelOf(r, c.companies))}`) : "")) },
+      { head: "Name", width: 26, cells: a.companies.map((r) => (c.companies.some((x) => x.id === r.id) ? r.name.trim() || companyBlank(c, r.id) : "")) },
       { head: "Second step at login", width: 23, cells: a.companies.map((r) => (c.companies.find((x) => x.id === r.id)?.noLogin ? "No login" : r.second ? YES_NO[r.second] : follow("second_step"))) },
       { head: "Contract protects client information", width: 25, cells: a.companies.map((r) => (r.promise ? YES_NO[r.promise] : follow("vendors"))) },
     ]));
@@ -176,7 +181,7 @@ export function buildPlan(c: BuilderContent, a: Answers, madeOn: string): PlanDo
     const need = needOf(c, a, g);
     const status = standing(c, a, g.id);
     const rec = recordOf(a, g.id);
-    if (need.kind === "skip") { left.push(say(g.onlyWith?.inPlan ?? need.reason, solo)); return []; }
+    if (need.kind === "skip") { left.push(s(g.onlyWith?.inPlan ?? need.reason)); return []; }
     if (need.kind === "optional" && !need.list && !status) { left.push(`${g.title}: optional for this office, and not chosen.`); return []; }
     const at = open.findIndex((o) => o.id === g.id);
     const checked = rec.checked && rec.checked <= madeOn ? longDate(rec.checked) : "";
@@ -261,7 +266,7 @@ export function buildPlan(c: BuilderContent, a: Answers, madeOn: string): PlanDo
       what: s(r.label),
       rating: label ? `${label}${guessed(`risk:${r.id}`) ? " (a guess)" : ""}` : rating === "unsure" ? "Don't know yet" : blank("how serious each risk is"),
       on: names(true) || "Nothing confirmed yet",
-      off: names(false) || (used.length ? "Nothing, going by our answers" : "Nothing on our list covers this"),
+      off: names(false) || (used.length ? "Nothing our answers show" : "Nothing on our list covers this"),
       decision: decision === "accept" ? `Accept what is left, because ${blank("why you accept a risk")}` : decision === "reduce" || (!decision && names(false)) ? "Reduce it: finish what is open" : decision === "unsure" ? "Don't know yet" : "Keep what is in place, and check it",
     };
   });
@@ -269,7 +274,7 @@ export function buildPlan(c: BuilderContent, a: Answers, madeOn: string): PlanDo
   b.push(table("What could go wrong", [
     { head: "What could go wrong", width: 28, cells: riskRows.map((r) => r.what) },
     { head: "How serious", width: 13, cells: riskRows.map((r) => r.rating) },
-    { head: "In place now", width: 21, cells: riskRows.map((r) => say(r.on, solo)) },
+    { head: "In place, by our answers", width: 21, cells: riskRows.map((r) => say(r.on, solo)) },
     { head: "Still open", width: 21, cells: riskRows.map((r) => say(r.off, solo)) },
     { head: "What we do about it", width: 21, cells: riskRows.map((r) => (decisions ? r.decision : "")) },
   ].map((x) => ({ ...x, head: say(x.head, solo) }))));
@@ -291,22 +296,25 @@ export function buildPlan(c: BuilderContent, a: Answers, madeOn: string): PlanDo
       const chosen = !x.safeguards.length || missing.length < used.length;
       const where = [...x.parts.map((p) => `part ${PARTS.indexOf(p) + 1}`), ...(x.safeguards.length ? [`part ${PARTS.indexOf("rules") + 1}`] : [])];
       const blanks = !x.fixed && x.parts.some((p) => blanksIn(b.slice(0, front), p).length > 0);
+      // A guess nobody has checked is still open.
+      const guess = (x.parts.includes("risks") && c.risks.some((r) => guessed(`risk:${r.id}`))) || (x.parts.includes("hold") && (guessed("kinds") || guessed("devices")));
+      const parts = [blanks && "Blanks to fill in", guess && "Guesses to check"].filter(Boolean).join("; ");
       return [
         x.rule,
         s(x.asks),
         spare && !chosen ? "Optional for us, and left out" : listed(where).replace(/^p/, "P") + (spare ? ". Optional for us" : ""),
-        spare && !chosen ? "" : missing.length ? missing.map((g) => g.title).join("; ") : blanks ? "Blanks to fill in" : x.safeguards.length ? "Nothing, going by our answers" : "",
+        spare && !chosen ? "" : missing.length ? missing.map((g) => g.title).join("; ") : parts ? parts : x.safeguards.length ? "Nothing our answers show" : "",
       ].map((cell) => say(cell, solo));
     }),
   });
   const advice = c.safeguards.filter((g) => g.need === "advice").map((g) => lower(g.title));
-  if (advice.length) b.push({ kind: "text", text: `These rules in part ${PARTS.indexOf("rules") + 1} come from agency advice. The rule itself doesn't name them: ${advice.join("; ")}.` });
+  if (advice.length) b.push({ kind: "text", text: `These rules in part ${PARTS.indexOf("rules") + 1} come from agency advice. The rule itself doesn't name them: ${advice.join("; ")}. Some details in the other rules, such as how often to do a thing, go further than the rule's own words too.` });
   b.push({ kind: "text", text: s(w.sources) }, { kind: "links", items: c.sources });
 
   appendix("proof", "Proof and changes", false);
   text(w.proofNote);
   const proven = c.safeguards.filter((g) => rules.some((r) => r[0].startsWith(`${g.title}\n`)));
-  b.push({ kind: "table", name: "Proof", head: ["Protection", "What counts as proof", "Where it's kept", "Last checked"], widths: [27, 33, 24, 16], rows: proven.map((g) => [g.title, g.proof, recordOf(a, g.id).proof.trim() || HAND, HAND]) });
+  b.push({ kind: "table", name: "Proof", head: ["Protection", "What to keep", "Where it's kept", "Last checked"], widths: [27, 33, 24, 16], rows: proven.map((g) => [g.title, g.proof, recordOf(a, g.id).proof.trim() || HAND, HAND]) });
   b.push({ kind: "text", strong: "Also keep:", text: `${w.records.map((x) => lower(s(x))).join("; ")}.` });
   b.push({ kind: "table", name: "Changes to this plan", head: ["Date", "What changed in this plan", "Approved by"], widths: [22, 50, 28], rows: [[longDate(madeOn), "First draft made", HAND], ["", "", ""], ["", "", ""]] });
 
@@ -388,7 +396,7 @@ function stepBlocks(c: BuilderContent, a: Answers, open: OpenItem[]): Block[] {
         ...(note.steps ? [{ kind: "list" as const, ordered: true, items: note.steps }] : []),
         ...(note.steps && note.note ? [{ kind: "text" as const, text: note.note }] : []),
         ...(note.ask ? [{ kind: "text" as const, strong: "We couldn't confirm this, so ask the maker:", text: note.ask }] : []),
-        { kind: "links", items: [...(note.maker ? [{ ...note.maker, label: `${note.maker.label}, read ${note.read}` }] : []), ...(note.guide ? [{ label: note.guide.title, href: `${c.site}/blog/${note.guide.slug}` }] : [])] },
+        { kind: "links", items: [...(note.maker ? [{ ...note.maker, label: note.unread ? note.maker.label : `${note.maker.label}, read ${note.read}` }] : []), ...(note.guide ? [{ label: note.guide.title, href: `${c.site}/blog/${note.guide.slug}` }] : [])] },
       ]),
     ];
   });

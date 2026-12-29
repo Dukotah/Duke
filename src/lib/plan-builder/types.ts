@@ -69,6 +69,8 @@ export type SetupNote = {
   /** We couldn't confirm all of it. What to ask the maker. */
   ask?: string;
   maker?: Link;
+  /** The maker's page wouldn't open for us, so we don't say we read it. */
+  unread?: true;
   guide?: { slug: string; title: string };
   /** The day we read the maker's page, or looked for it. */
   read: string;
@@ -182,7 +184,7 @@ export type BuilderContent = {
   /** Each part of the rule, and where the plan covers it. */
   coverage: { rule: string; asks: string; parts: PartId[]; safeguards: string[]; optional?: true; /** We wrote all of it, so no blank of theirs is part of it. */ fixed?: true }[];
   /** `noLogin` ones have nothing to sign in to. */
-  companies: (Choice & { noLogin?: true })[];
+  companies: (Choice & { noLogin?: true; /** How a blank asks for its name, when the label alone would read oddly. */ called?: string })[];
   cadences: Choice[];
   states: Choice[];
   groups: Choice[];
@@ -248,7 +250,7 @@ export type FolderWords = {
     close: string;
     tracker: Words;
   };
-  training: { title: string; topics: Words[]; solo: string; signing: string };
+  training: { title: string; topics: Words[]; cover: string; solo: string; signing: string };
   /** `names` is what to call a program they didn't name. */
   log: { title: string; note: Words; names: Record<string, string>; rows: { what: Words; /** Only when this protection applies. */ only?: string; /** Only when one of these places is ticked. */ places?: string[] }[] };
   equipment: { title: string; note: string };
