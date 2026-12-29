@@ -2,12 +2,12 @@
 // says a thing is done: what an office checks, signs and finds is left to write in.
 
 import { isSolo, needOf } from "./answers";
-import { HAND, buildList, buildPlan, lower, or, voice, type Block, type PlanDoc } from "./plan";
+import { HAND, buildList, buildPlan, companyBlank, lower, or, voice, type Block, type PlanDoc } from "./plan";
 import type { Answers, BuilderContent, CompanyRow } from "./types";
 import { blank, fill, longDate, plain, say } from "./words";
 
 const KEEP = "Keep this with your written security plan.";
-const STEP: Record<string, string> = { yes: "Yes", no: "Not yet", unsure: "Don't know" };
+const STEP: Record<string, string> = { yes: "Yes, by our answer. Checked on:", no: "Not yet", unsure: "Don't know" };
 
 type Letter = { kind: string; company: string; holds?: string[]; office: string; from: string; date: string; solo?: boolean };
 
@@ -78,7 +78,7 @@ export function buildFolder(c: BuilderContent, a: Answers, day: string): FolderF
 
   const companies = a.companies.filter((r) => f.letter.kinds.some((k) => k.id === r.id) || r.name.trim());
   const maker = (r: CompanyRow) => f.letter.makers[r.name.trim()] ?? r.name.trim();
-  const called = (r: CompanyRow) => maker(r) || blank(`name of your ${lower(c.companies.find((x) => x.id === r.id)?.label ?? "company")}`);
+  const called = (r: CompanyRow) => maker(r) || companyBlank(c, r.id);
   const does = (r: CompanyRow) => c.companies.find((x) => x.id === r.id)?.label ?? HAND;
   const letterTo = (r: CompanyRow | null): Block[] => [
     { kind: "pageBreak" },
@@ -98,7 +98,7 @@ export function buildFolder(c: BuilderContent, a: Answers, day: string): FolderF
     ]), header: "", footer: "" },
   });
 
-  const covered: Block[] = [{ kind: "heading", level: 1, text: "What was covered" }, { kind: "list", items: f.training.topics.map((t) => say(t, solo)) }];
+  const covered: Block[] = [{ kind: "heading", level: 1, text: "Topics to cover" }, { kind: "list", items: f.training.topics.map((t) => say(t, solo)) }, { kind: "text", text: f.training.cover }];
   const facts = (list: string[]): Block => ({ kind: "facts", name: "About this training", pen: true, rows: list.map((x) => [x, HAND]) });
   out.push({
     name: "training-record",
@@ -133,7 +133,7 @@ export function buildFolder(c: BuilderContent, a: Answers, day: string): FolderF
       ...(guessed ? [{ kind: "text" as const, strong: "Check this:", text: "The first lines are a guess at what most small offices have. Cross out what isn't yours." }] : []),
       {
         kind: "table", pen: true, name: "Equipment", widths: [23, 22, 17, 15, 23],
-        head: ["What", "Make, model and serial number", solo ? "Where it's kept" : "Who uses it", "Encrypted, and checked on", "Left on, and how it was wiped"],
+        head: ["What", "Make, model and serial number", solo ? "Where it's kept" : "Who uses it", "Encrypted, and the day it was checked", "Left on, and how it was wiped"],
         rows: [
           ...a.devices.map((d) => {
             const known = c.devices.find((x) => x.id === d.id);

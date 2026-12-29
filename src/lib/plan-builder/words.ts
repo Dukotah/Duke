@@ -21,8 +21,7 @@ export const plain = (s: string) => runs(s).map((r) => r.text).join("");
 const ALONE: [RegExp, string][] = [
   [/\bwe are\b/gi, "I am"],
   [/\bwe were\b/gi, "I was"],
-  // "We can both sign" means the office and the other company, so it stays.
-  [/\bwe\b(?! can both\b)/gi, "I"],
+  [/\bwe\b/gi, "I"],
   [/\bOurs\b/g, "Mine"],
   [/\bours\b/g, "mine"],
   [/\bOur\b/g, "My"],
