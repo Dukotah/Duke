@@ -25,7 +25,7 @@ export const ALWAYS_UP = [
 
 export const BATCHES: Batch[] = [
   // Launch
-  { live: null, slugs: [
+  { live: "2026-12-28", slugs: [
     "what-is-a-wisp",
     "wisp-example-one-person-tax-office",
     "tax-office-data-breach-who-to-tell",
