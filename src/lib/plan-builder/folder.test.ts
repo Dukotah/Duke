@@ -87,7 +87,7 @@ describe("the full folder", () => {
   });
 
   it("never says we when someone works alone, outside the maker's wording", () => {
-    for (const [file, t] of texts(solo)) if (file !== "not-yet-list" && file !== "written-security-plan") expect(t.match(/.{0,40}\b(we|our|us)\b.{0,40}/gi) ?? [], file).toEqual([]);
+    for (const [file, t] of texts(solo)) if (file !== "not-yet-list" && file !== "written-security-plan") expect(t.match(/.{0,40}\b(we(?! can both)|our|us)\b.{0,40}/gi) ?? [], file).toEqual([]);
   });
 
   it("follows the copy rules", () => {
@@ -96,6 +96,11 @@ describe("the full folder", () => {
     expect(unpostedPrices(all)).toEqual([]);
     expect(all).not.toMatch(/%|\bPTIN\b|\$\d|\bpercent\b/);
     expect(all).not.toMatch(/HIPAA|\bpatients?\b|\bdental|\bmortgage|\bmedical|\bhealth\b/i);
+  });
+
+  it("still makes sense when one person writes", () => {
+    const t = letterText(c, { kind: "software", company: "Example Co", office: "", from: "", date: "", solo: true });
+    expect(t).not.toMatch(/\bI can both\b/);
   });
 
   it("asks a shredding company nothing about logins", () => {
