@@ -4,7 +4,7 @@ import { EMAIL } from "@/content/compliance/contact";
 import { pageMetadata } from "@/content/compliance/pageMetadata";
 import { SITE_URL } from "@/config/site";
 
-const UPDATED = "December 23, 2026";
+const UPDATED = "December 28, 2026";
 
 export const metadata = pageMetadata({
   path: "/terms",
@@ -45,7 +45,15 @@ export default function TermsPage() {
         <Prose>
           <p>
             A result shows what you told the tool, or what it could see. It can be wrong or incomplete, and it doesn&apos;t
-            show that you&apos;ve met any rule. When you use a tool, please don&apos;t:
+            show that you&apos;ve met any rule.
+          </p>
+          <p>
+            A plan, letter or form that a tool writes is a draft, built from your answers. We don&apos;t check it. Read it,
+            correct it, and ask an attorney about anything you&apos;re unsure of before you sign it or rely on it. You may
+            change it and use it for your own office.
+          </p>
+          <p>
+            When you use a tool, please don&apos;t:
           </p>
         </Prose>
         <PlainList
