@@ -1,132 +1,130 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import { breadcrumbSchema } from "@/components/JsonLd";
+import { CompliancePage, PageHeader, PlainList, Prose, Section, TextLink } from "@/components/compliance";
+import { EMAIL } from "@/content/compliance/contact";
+import { pageMetadata } from "@/content/compliance/pageMetadata";
+import { SITE_URL } from "@/config/site";
 
-export const metadata: Metadata = {
-  title: "Terms of Service | Copper Bay Tech",
-  description: "Terms governing use of the Copper Bay Tech website and free tools.",
-};
+const UPDATED = "December 28, 2026";
 
-const EFFECTIVE_DATE = "May 30, 2026";
-const COMPANY = "Copper Bay Tech";
-const EMAIL = "duke@copperbaytech.com";
-const SITE = "copperbaytech.com";
-
-const sections = [
-  {
-    heading: "1. Acceptance of Terms",
-    body: `By accessing or using ${SITE} and any free tools provided on it, you agree to be bound by these Terms of Service. If you do not agree, please do not use the site.`,
-  },
-  {
-    heading: "2. Use of Free Tools",
-    body: `${COMPANY} provides free website audit tools (speed, SSL, SEO, broken links, mobile, and ADA checks), an IT security self-assessment, and a pricing estimator for informational purposes only.
-
-Results from these tools are estimates and should not be relied upon as professional advice, legal compliance certification, or a guarantee of any particular outcome. For authoritative assessments, consult a qualified IT or security professional.
-
-You agree not to use these tools to:
-• Submit URLs of websites you do not own or have permission to audit
-• Probe, scan, or test systems in an unauthorized manner
-• Attempt to overload, disrupt, or circumvent our services or third-party APIs we use`,
-  },
-  {
-    heading: "3. Accuracy of Information",
-    body: `We strive to provide accurate information on this website, but we make no warranties — express or implied — about the completeness, accuracy, or reliability of any content, audit results, pricing estimates, or recommendations.
-
-Pricing ranges shown in the estimator tool are rough ballparks only and do not constitute a quote or binding offer. Actual pricing is determined after a free consultation.`,
-  },
-  {
-    heading: "4. Intellectual Property",
-    body: `All content on this website — including text, design, logos, and code — is owned by ${COMPANY} and protected by applicable copyright and trademark laws. You may not reproduce, distribute, or create derivative works from our content without written permission.`,
-  },
-  {
-    heading: "5. Third-Party Services",
-    body: `Our website integrates with third-party services including:
-• Google PageSpeed Insights — for website performance analysis
-• Resend — for transactional email delivery
-• Calendly — for meeting scheduling
-
-Use of these services is subject to their respective terms of service and privacy policies. ${COMPANY} is not responsible for the practices of these third parties.`,
-  },
-  {
-    heading: "6. Limitation of Liability",
-    body: `To the fullest extent permitted by law, ${COMPANY} shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of your use of this website or our services, even if advised of the possibility of such damages.
-
-Our total liability to you for any claims arising out of or related to these terms shall not exceed the amount you paid us in the twelve months preceding the claim.`,
-  },
-  {
-    heading: "7. Disclaimer of Warranties",
-    body: `This website and its tools are provided "as is" and "as available" without any warranty of any kind, either express or implied, including but not limited to implied warranties of merchantability, fitness for a particular purpose, or non-infringement.`,
-  },
-  {
-    heading: "8. Governing Law",
-    body: `These Terms of Service are governed by and construed in accordance with the laws of the State of California, without regard to its conflict of law provisions. Any disputes arising under these terms shall be subject to the exclusive jurisdiction of courts located in Sonoma County, California.`,
-  },
-  {
-    heading: "9. Changes to Terms",
-    body: `We reserve the right to modify these terms at any time. Updated terms will be posted on this page with a revised effective date. Continued use of the website after changes constitutes acceptance of the updated terms.`,
-  },
-  {
-    heading: "10. Contact",
-    body: `Questions about these terms? Contact us at ${EMAIL}.`,
-  },
-];
+export const metadata = pageMetadata({
+  path: "/terms",
+  title: "Terms of Use | Copper Bay Tech",
+  description: "The terms for using the Copper Bay Tech website and its free tools. Paid work has its own written agreement.",
+});
 
 export default function TermsPage() {
   return (
-    <div className="theme-dark min-h-screen bg-ink-0 text-white">
-      <Nav />
-
-      <main className="pt-32 pb-24 px-6">
-        <div className="max-w-2xl mx-auto">
-          <p
-            className="text-xs font-semibold uppercase tracking-widest text-copper-bright mb-4"
-            style={{ fontFamily: "var(--font-heading)" }}
-          >
-            Legal
+    <CompliancePage schema={[breadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Terms of use" }])]}>
+      <PageHeader
+        title="Terms of use"
+        lead="These terms cover this website and its free tools. If you hire us, the written agreement we both sign covers that work."
+        note={`Last updated ${UPDATED}.`}
+      />
+      <Section title="Using this site">
+        <Prose>
+          <p>
+            By using copperbaytech.com, you agree to these terms. If you don&apos;t agree, please don&apos;t use the site.
+            &ldquo;We&rdquo; and &ldquo;us&rdquo; mean Copper Bay Tech.
           </p>
-          <h1
-            className="text-4xl font-bold text-white mb-2"
-            style={{ fontFamily: "var(--font-heading)" }}
-          >
-            Terms of Service
-          </h1>
-          <p className="text-zinc-400 text-sm mb-12" style={{ fontFamily: "var(--font-body)" }}>
-            Effective date: {EFFECTIVE_DATE}
+        </Prose>
+      </Section>
+      <Section title="Information, not advice">
+        <Prose>
+          <p>
+            The pages, guides and tools here are general information. They aren&apos;t legal, tax or insurance advice, and
+            using them doesn&apos;t make us your adviser. Rules change. Read the rule we link to, and ask an attorney how
+            it applies to your office.
           </p>
-
-          <p className="text-zinc-300 leading-relaxed mb-10" style={{ fontFamily: "var(--font-body)" }}>
-            Please read these Terms of Service carefully before using the {COMPANY} website and tools.
+          <p>
+            Your office stays responsible for its own security and for following the rules that cover it. Copper Bay Tech
+            is a private business. No government agency has reviewed or approved this site.
           </p>
-
-          <div className="space-y-10">
-            {sections.map((s) => (
-              <div key={s.heading}>
-                <h2
-                  className="text-lg font-bold text-white mb-3"
-                  style={{ fontFamily: "var(--font-heading)" }}
-                >
-                  {s.heading}
-                </h2>
-                <div className="text-zinc-300 text-sm leading-relaxed whitespace-pre-line" style={{ fontFamily: "var(--font-body)" }}>
-                  {s.body}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-16 pt-8 border-t border-hairline flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-            <Link href="/" className="text-sm text-copper-bright hover:underline" style={{ fontFamily: "var(--font-heading)" }}>
-              ← Back to home
-            </Link>
-            <Link href="/privacy" className="text-sm text-zinc-400 hover:text-white transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
-              Privacy Policy →
-            </Link>
-          </div>
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+        </Prose>
+      </Section>
+      <Section title="The free tools">
+        <Prose>
+          <p>
+            A result shows what you told the tool, or what it could see. It can be wrong or incomplete, and it doesn&apos;t
+            show that you&apos;ve met any rule.
+          </p>
+          <p>
+            A plan, letter or form that a tool writes is a draft, built from your answers. We don&apos;t check it. Read it,
+            correct it, and ask an attorney about anything you&apos;re unsure of before you sign it or rely on it. You may
+            change it and use it for your own office.
+          </p>
+          <p>
+            When you use a tool, please don&apos;t:
+          </p>
+        </Prose>
+        <PlainList
+          items={[
+            "Enter someone else's password or private details",
+            "Enter a website address that you don't own or have permission to check",
+            "Use it to test or get into systems without permission",
+            "Overload it, or try to get around its limits",
+          ]}
+        />
+      </Section>
+      <Section title="Prices on this site">
+        <Prose>
+          <p>
+            Posted prices can change, and they aren&apos;t an offer you can accept online. The price that counts is the
+            one we give you in writing before work starts.
+          </p>
+        </Prose>
+      </Section>
+      <Section title="Our content">
+        <Prose>
+          <p>
+            We own the text, design and code on this site, apart from what belongs to others. You may print or share a
+            page for use in your own office. Please ask before you republish it or sell it.
+          </p>
+        </Prose>
+      </Section>
+      <Section title="Other companies' services">
+        <Prose>
+          <p>
+            Some parts of the site use other companies&apos; services, and some links lead to other sites. They have their
+            own terms and privacy policies, and we aren&apos;t responsible for what they do. Our{" "}
+            <TextLink href="/privacy">privacy policy</TextLink> lists the ones that may handle your information.
+          </p>
+        </Prose>
+      </Section>
+      <Section title="No warranty">
+        <Prose>
+          <p>
+            The site and tools are provided &ldquo;as is&rdquo; and &ldquo;as available,&rdquo; without warranties of any
+            kind, express or implied. That includes implied warranties of merchantability, fitness for a particular
+            purpose and non-infringement.
+          </p>
+        </Prose>
+      </Section>
+      <Section title="Limits on our liability">
+        <Prose>
+          <p>
+            As far as the law allows, we aren&apos;t liable for indirect, incidental, special, consequential or punitive
+            damages from your use of this website, its tools or our services, even if we were told they could happen. Our
+            total liability for any claim under these terms is limited to the amount you paid us in the twelve months
+            before the claim. If you hired us, what your signed agreement says about this comes first.
+          </p>
+          <p>Some limits don&apos;t apply everywhere, and nothing here takes away rights the law says you can&apos;t give up.</p>
+        </Prose>
+      </Section>
+      <Section title="Which law applies">
+        <Prose>
+          <p>
+            California law governs these terms. Any dispute about them goes to the courts in Sonoma County, California.
+          </p>
+        </Prose>
+      </Section>
+      <Section title="Changes and questions">
+        <Prose>
+          <p>
+            If we change these terms, we&apos;ll post the new version here with a new date. Using the site after that means
+            you accept it. Questions? Email <TextLink href={`mailto:${EMAIL}`}>{EMAIL}</TextLink>.
+          </p>
+        </Prose>
+      </Section>
+    </CompliancePage>
   );
 }

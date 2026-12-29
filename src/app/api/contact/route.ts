@@ -1,10 +1,38 @@
 import { NextRequest, NextResponse } from "next/server";
-import { captureContactLead } from "@/lib/crm/intake";
+import { captureContactLead, contactHandoff, type ContactIntake } from "@/lib/crm/intake";
+import { crmEmailNote, handOffLead, handoffEnabled, remindersEnabled, saveLeadNow } from "@/lib/handoff";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
 import { formatAttribution } from "@/lib/attribution";
 import { withTimeout } from "@/lib/withTimeout";
 import { greetingName, htmlText, isPlainEmail, subjectText } from "@/lib/emailText";
 import { mayEmailVisitor } from "@/lib/mayEmailVisitor";
+import { REMINDER_SERVICE, readReminderTick } from "@/lib/wisp/reminders";
+
+// Leaves room for the CRM retries that run after the response.
+export const maxDuration = 60;
+
+/**
+ * The reminder box on the WISP Check. It only saves the request in the CRM. It
+ * sends no email, so nobody here gets the "back to you" reply, and it says
+ * `saved` only when the CRM has it.
+ */
+async function saveReminderRequest(consent: unknown, details: ContactIntake) {
+  if (!remindersEnabled()) return NextResponse.json({ error: "Reminders are off" }, { status: 503 });
+  const tick = readReminderTick(consent);
+  const lead = contactHandoff(details);
+  const counted = lead.leadType === "check" && lead.openItems !== undefined && lead.openItems <= 15;
+  if (!tick || !counted || !details.name || !details.business || !isPlainEmail(details.email)) {
+    return NextResponse.json({ error: "Invalid reminder request" }, { status: 400 });
+  }
+  const saved = await saveLeadNow({
+    ...lead,
+    service: REMINDER_SERVICE,
+    consent: { ...tick, at: new Date().toISOString() },
+  });
+  return saved
+    ? NextResponse.json({ ok: true, saved: true })
+    : NextResponse.json({ error: "Not saved" }, { status: 502 });
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -34,6 +62,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
+    // Anything with a consent field stops here, even a bad one, so it can never
+    // be answered as a request for a call.
+    if (body.consent !== undefined) {
+      return await saveReminderRequest(body.consent, { name, business, email, phone, service, message });
+    }
+
     if (!name || !business || !email || !service) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
@@ -42,12 +76,13 @@ export async function POST(req: NextRequest) {
     // in the /crm queue (deduped by email). Isolated + non-fatal so a CRM/Redis
     // hiccup never breaks the visitor's submission or the email notifications.
     try {
-      // Timed so a hung Redis can't stall the whole submission (lead blackout).
-      await withTimeout(
-        captureContactLead({ name, business, email, phone, service, message, attribution: source }),
-        3000,
-        "captureContactLead",
-      );
+      const lead = { name, business, email, phone, service, message, attribution: source };
+      if (handoffEnabled()) {
+        handOffLead(contactHandoff(lead));
+      } else {
+        // Timed so a hung Redis can't stall the whole submission (lead blackout).
+        await withTimeout(captureContactLead(lead), 3000, "captureContactLead");
+      }
     } catch (e) {
       console.error("Contact→CRM bridge failed (non-fatal):", e);
     }
@@ -94,7 +129,7 @@ export async function POST(req: NextRequest) {
             <p><strong>Service:</strong> ${htmlText(service)}</p>
             ${message ? `<p><strong>Message:</strong><br>${htmlText(message, 10000).replace(/\n/g, "<br>")}</p>` : ""}
             ${source ? `<p><strong>Source:</strong> ${htmlText(source, 1000)}</p>` : ""}
-          `,
+          ${crmEmailNote()}`,
         }),
       }),
       // Auto-reply to submitter
@@ -105,14 +140,14 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify({
           from: "Duke @ Copper Bay Tech <contact@copperbaytech.com>",
           to: [email],
-          subject: "Got your message — Copper Bay Tech",
+          subject: "Copper Bay Tech got your message",
           html: `
             <p>Hi ${greetingName(name)},</p>
-            <p>Thanks for reaching out — I got your message and will be back to you within one business day.</p>
-            <p>If anything's urgent, feel free to call or text me directly at <strong>(707) 239-6725</strong>.</p>
-            <p>Talk soon,<br>Duke<br>Copper Bay Tech · Sonoma County, CA</p>
+            <p>Thanks for getting in touch. I got your message and will get back to you within one business day.</p>
+            <p>If it can't wait, call or text me at <strong>(707) 239-6725</strong>. Please don't reply with passwords, or anything about a client or patient.</p>
+            <p>Duke<br>Copper Bay Tech, Santa Rosa, California</p>
             <hr style="border:none;border-top:1px solid #eee;margin:20px 0">
-            <p style="font-size:12px;color:#999;">Copper Bay Tech · Sonoma County IT & Web · copperbaytech.com</p>
+            <p style="font-size:12px;color:#999;">Written security plans and setup for small offices. copperbaytech.com</p>
           `,
         }),
       }),

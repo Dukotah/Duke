@@ -1,0 +1,54 @@
+/* The call page is a working tool for Duke, so the site-wide floating buttons go. */
+@media screen {
+  body:has([data-wisp="call"]) > :is(.fixed, [aria-hidden="true"]) {
+    display: none;
+  }
+}
+
+/* Keep a focused answer clear of the phone Call / Book bar when tabbing. */
+@media (max-width: 767px) {
+  html:has([data-wisp="public"]) {
+    scroll-padding-bottom: 9rem;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body:has([data-wisp]) {
+    background: #fff;
+  }
+
+  body:has([data-wisp]) > :not(#main-content) {
+    display: none !important;
+  }
+
+  /* Dark ink on white paper, in either site theme. */
+  [data-wisp] {
+    --bg-0: #fff;
+    --bg-1: #fff;
+    --bg-2: #fff;
+    --bg-3: #fff;
+    --copper: #6b3f1a;
+    --copper-bright: #6b3f1a;
+    --copper-dim: #999;
+    --hairline: #bbb;
+    --text-warm: #111;
+    --color-white: #111;
+    --color-zinc-300: #222;
+    --color-zinc-400: #333;
+    background: #fff;
+    color: #111;
+  }
+
+  [data-wisp] :is(h2, h3) {
+    break-after: avoid;
+  }
+
+  [data-wisp] li,
+  [data-wisp] dl > div {
+    break-inside: avoid;
+  }
+}

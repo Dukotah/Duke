@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { redirects } from "./src/config/redirects";
+import { HEALTH, MORTGAGE } from "./src/content/compliance/open";
 
 // Baseline security headers applied to every route. Intentionally NOT setting a
 // strict Content-Security-Policy yet: the site uses inline styles (style={{…}}),
@@ -41,6 +43,10 @@ const securityHeaders = [
 // non-Google bots only read X-Robots-Tag, not the <meta> noindex).
 const noindexHeader = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 
+// The social image names the offices we work with. /og-image.png itself names all
+// of them. While some are held back, the same address serves one that doesn't.
+const socialImage = HEALTH ? (MORTGAGE ? null : "/og/tax-health.png") : MORTGAGE ? "/og/tax-mortgage.png" : "/og/tax.png";
+
 const nextConfig: NextConfig = {
   async headers() {
     return [
@@ -50,32 +56,14 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [
-      {
-        source: "/assessment",
-        destination: "/it-health-check",
-        permanent: true,
-      },
-      // Duplicate audit tool with no lead capture — funnel it to the real /tools
-      // suite so warm prospects don't slip through uncaptured.
-      { source: "/tools/health-check", destination: "/tools", permanent: true },
-      // The nav uses the /#contact anchor, but people type/​link /contact directly —
-      // send that to the homepage contact section instead of a 404.
-      { source: "/contact", destination: "/#contact", permanent: true },
-      // Consolidate duplicate service pages onto one canonical URL each to stop
-      // keyword cannibalization. The bare /cybersecurity, /it-support,
-      // /web-development pages and the /services/* variants all targeted the
-      // same queries as the location-qualified pages below, with no canonical.
-      { source: "/cybersecurity", destination: "/cybersecurity-small-business", permanent: true },
-      { source: "/services/cybersecurity", destination: "/cybersecurity-small-business", permanent: true },
-      { source: "/it-support", destination: "/it-support-sonoma-county", permanent: true },
-      { source: "/services/it-support", destination: "/it-support-sonoma-county", permanent: true },
-      { source: "/web-development", destination: "/web-design-sonoma-county", permanent: true },
-      { source: "/services/web-development", destination: "/web-design-sonoma-county", permanent: true },
-      // /testimonials held illustrative (non-real) 5-star "client" quotes with
-      // invented business names — removed 2026-07-13; /reviews is the honest page.
-      { source: "/testimonials", destination: "/reviews", permanent: true },
-    ];
+    return redirects;
+  },
+  async rewrites() {
+    return {
+      beforeFiles: socialImage ? [{ source: "/og-image.png", destination: socialImage }] : [],
+      afterFiles: [],
+      fallback: [],
+    };
   },
 };
 

@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { captureToolLead, toolLabel } from "@/lib/crm/intake";
+import { captureToolLead, toolHandoff, toolLabel } from "@/lib/crm/intake";
+import { crmEmailNote, handOffLead, handoffEnabled } from "@/lib/handoff";
 import { rateLimit, clientIp } from "@/lib/rateLimit";
 import { formatAttribution } from "@/lib/attribution";
 import { greetingName, htmlText, isPlainEmail, knownTool, subjectText } from "@/lib/emailText";
 import { mayEmailVisitor } from "@/lib/mayEmailVisitor";
+
+// Leaves room for the CRM retries that run after the response.
+export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
   try {
@@ -27,7 +31,9 @@ export async function POST(req: NextRequest) {
     // independent of email sending, so a Redis/CRM hiccup never breaks the
     // visitor-facing capture (and leads still land even without RESEND configured).
     try {
-      await captureToolLead({ email, name, website, context: context ?? "Free tool", attribution: formatAttribution(attribution) });
+      const lead = { email, name, website, context: context ?? "Free tool", attribution: formatAttribution(attribution) };
+      if (handoffEnabled()) handOffLead(toolHandoff(lead));
+      else await captureToolLead(lead);
     } catch (err) {
       console.error("Capture → CRM lead failed (non-fatal):", err);
     }
@@ -62,7 +68,7 @@ export async function POST(req: NextRequest) {
             <p><strong>Email:</strong> ${htmlText(email)}</p>
             ${name ? `<p><strong>Name:</strong> ${htmlText(name)}</p>` : ""}
             <p><strong>Source:</strong> ${htmlText(displayContext, 2000)}</p>
-          `,
+          ${crmEmailNote()}`,
         }),
       }),
       // Auto-reply to the lead

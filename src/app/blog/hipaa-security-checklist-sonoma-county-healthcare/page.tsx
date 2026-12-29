@@ -1,159 +1,228 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import JsonLd, { blogPostingSchema, breadcrumbSchema } from "@/components/JsonLd";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import ArticleHeader from "@/components/ArticleHeader";
+import { TextLink } from "@/components/compliance";
+import { cfr } from "@/content/compliance/sources";
+import GuidePage, { guideMetadata } from "../_guides/GuidePage";
+import { Cite, Checklist, H, List, P, Src, type Check } from "../_guides/pieces";
+import { G } from "../_guides/sources";
 
-const blogSchema = blogPostingSchema({
-  title: "HIPAA Security Checklist for Sonoma County Healthcare Practices",
-  description:
-    "A practical HIPAA technical security checklist for small healthcare practices in Sonoma County. What you actually need — and what most practices are missing.",
-  url: "https://copperbaytech.com/blog/hipaa-security-checklist-sonoma-county-healthcare",
-  datePublished: "2026-05-01",
+const SLUG = "hipaa-security-checklist-sonoma-county-healthcare";
+export const metadata = guideMetadata(SLUG);
+
+const R = "Required";
+const A = "Addressable";
+/** "308(a)(2)" links to section 164.308. No mark means the rule states it as a standard. */
+const c = (item: string, cite: string, mark?: string): Check => ({
+  item,
+  cite: `164.${cite}`,
+  href: cfr(45, `164.${cite.slice(0, 3)}`),
+  mark,
 });
 
-export const metadata: Metadata = {
-  title: "HIPAA Security Checklist for Sonoma County Healthcare Practices | Copper Bay Tech",
-  description:
-    "A practical HIPAA technical security checklist for small healthcare practices in Sonoma County. What you actually need — and what most practices are missing.",
-  keywords: "HIPAA compliance Sonoma County, HIPAA security small practice, healthcare IT Petaluma Santa Rosa, HIPAA checklist",
-  alternates: { canonical: "https://copperbaytech.com/blog/hipaa-security-checklist-sonoma-county-healthcare" },
-  openGraph: {
-    title: "HIPAA Security Checklist for Sonoma County Healthcare Practices",
-    description:
-      "A practical HIPAA technical security checklist for small healthcare practices in Sonoma County. What you actually need — and what most practices are missing.",
-    url: "https://copperbaytech.com/blog/hipaa-security-checklist-sonoma-county-healthcare",
-    siteName: "Copper Bay Tech",
-    type: "article",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-  },
-};
-
-const checks = [
-  {
-    category: "Access Controls",
-    items: [
-      { label: "Unique login credentials for every staff member — no shared passwords", critical: true },
-      { label: "Multi-factor authentication (MFA) on email and practice management software", critical: true },
-      { label: "Automatic screen lock after 5–10 minutes of inactivity", critical: false },
-      { label: "Documented process to revoke access when staff leave", critical: true },
-      { label: "Role-based access — staff only see data they need for their role", critical: false },
-    ],
-  },
-  {
-    category: "Data Protection",
-    items: [
-      { label: "Encrypted hard drives on all computers that hold patient data", critical: true },
-      { label: "Encrypted email for transmitting PHI (patient health information)", critical: true },
-      { label: "Automated backups that run daily, stored offsite or in the cloud", critical: true },
-      { label: "Backup restoration tested at least once in the past 12 months", critical: true },
-      { label: "Business Associate Agreements (BAAs) signed with all cloud vendors", critical: false },
-    ],
-  },
-  {
-    category: "Network Security",
-    items: [
-      { label: "Router firmware updated in the last 12 months", critical: true },
-      { label: "Separate guest Wi-Fi network — patients and visitors not on your business network", critical: false },
-      { label: "Firewall enabled and configured (not just the factory default)", critical: true },
-      { label: "No remote desktop access without VPN or equivalent security", critical: true },
-    ],
-  },
-  {
-    category: "Devices & Software",
-    items: [
-      { label: "Windows/macOS automatic updates enabled on all workstations", critical: false },
-      { label: "Antivirus/endpoint protection on all devices", critical: false },
-      { label: "Inventory of all devices that access patient data", critical: false },
-      { label: "Policy for what happens if a device is lost or stolen", critical: true },
-    ],
-  },
-  {
-    category: "Documentation",
-    items: [
-      { label: "Written Security Risk Analysis on file (required by HIPAA)", critical: true },
-      { label: "Security policies distributed to all staff", critical: false },
-      { label: "Staff training on phishing and security basics in the last year", critical: false },
-      { label: "Incident response plan — what to do if you suspect a breach", critical: true },
-    ],
-  },
+const paperwork = [
+  c("We've written down where patient information is kept, what could go wrong, and how likely and serious each risk is", "308(a)(1)", R),
+  c("We've acted on what we found, and can show it", "308(a)(1)", R),
+  c("We have written security policies that staff can get to", "316"),
+  c("One named person is in charge of security", "308(a)(2)"),
+  c("Staff know what happens if they break the rules", "308(a)(1)", R),
+  c("Someone regularly looks at login and activity records", "308(a)(1)", R),
+];
+const people = [
+  c("Each person can open only what their job needs", "308(a)(4)(i)"),
+  c("We've written down how someone gets access, and how it's changed", "308(a)(4)(ii)", A),
+  c("Logins are shut off when someone leaves", "308(a)(3)", A),
+  c("Everyone has had security training, the owner included", "308(a)(5)"),
+  c("Staff know who to tell when something looks wrong, and we write it down", "308(a)(6)", R),
+];
+const vendors = [
+  c("We have a signed agreement with each company that handles patient information for us", "308(b)(3)", R),
+];
+const badDay = [
+  c("We have backups we can restore from", "308(a)(7)", R),
+  c("We have a written plan to get lost records back", "308(a)(7)", R),
+  c("We know how we'd keep records safe while working through an emergency", "308(a)(7)", R),
+  c("We've tested those plans", "308(a)(7)", A),
+];
+const rooms = [
+  c("Computers are placed and secured so visitors can't use or read them", "310(b), (c)"),
+  c("Old drives, phones and copiers are wiped or destroyed", "310(d)", R),
+  c("We track where devices go when they move or leave", "310(d)", A),
+];
+const computers = [
+  c("Each person has their own login", "312(a)(2)(i)", R),
+  c("We can still reach records in an emergency", "312(a)(2)(ii)", R),
+  c("Screens sign out when nobody is there", "312(a)(2)(iii)", A),
+  c("Stored patient information is encrypted", "312(a)(2)(iv)", A),
+  c("Our systems keep a record of who did what", "312(b)"),
+  c("We confirm people are who they say they are before they get in", "312(d)"),
+  c("Patient information is protected when we send it", "312(e)(1)"),
+  c("It's encrypted when we send it", "312(e)(2)(ii)", A),
 ];
 
-export default function Article() {
+export default function Guide() {
   return (
-    <>
-      <JsonLd schema={blogSchema} />
-      <JsonLd schema={breadcrumbSchema([{ name: "Home", url: "https://copperbaytech.com" }, { name: "Blog", url: "https://copperbaytech.com/blog" }, { name: "HIPAA Security Checklist Healthcare" }])} />
-      <Nav />
-      <main>
-        <ArticleHeader tag="Cybersecurity" title="HIPAA Security Checklist for Sonoma County Healthcare Practices" date="May 1, 2026" readTime="7 min read" />
-
-        <section className="py-12 bg-ink-0">
-          <div className="max-w-2xl mx-auto px-6">
-            <div style={{ fontFamily: "var(--font-body)" }}>
-              <p className="text-lg text-zinc-400 leading-relaxed mb-4">
-                HIPAA is not just a compliance checkbox — it&apos;s a minimum baseline for protecting your patients and your practice. Most small healthcare practices in Sonoma County have significant gaps, usually not from negligence but from never having had someone audit the technical side.
-              </p>
-              <p className="text-zinc-400 text-sm leading-relaxed mb-8 p-4 rounded-lg bg-ink-0 border border-hairline">
-                <strong>Disclaimer:</strong> This checklist covers technical safeguards under the HIPAA Security Rule. It is not legal advice. For full compliance assessment including administrative and physical safeguards, consult a qualified HIPAA consultant or attorney.
-              </p>
-
-              <div className="flex items-center gap-4 mb-6 text-xs">
-                <div className="flex items-center gap-1.5"><CheckCircle2 size={14} color="#DC2626" /><span className="text-zinc-400">= Required / critical gap if missing</span></div>
-                <div className="flex items-center gap-1.5"><CheckCircle2 size={14} color="#22C55E" /><span className="text-zinc-400">= Best practice</span></div>
-              </div>
-
-              {checks.map((cat) => (
-                <div key={cat.category} className="mb-8">
-                  <h2 className="text-xl font-bold text-white mb-4" style={{ fontFamily: "var(--font-heading)" }}>{cat.category}</h2>
-                  <div className="space-y-2">
-                    {cat.items.map((item) => (
-                      <div key={item.label} className="flex items-start gap-3 p-3 rounded-lg bg-ink-0 border border-hairline">
-                        <CheckCircle2 size={16} color={item.critical ? "#DC2626" : "#22C55E"} className="flex-shrink-0 mt-0.5" />
-                        <span className="text-sm text-zinc-400">{item.label}</span>
-                        {item.critical && (
-                          <span className="ml-auto text-[10px] font-semibold text-red-500 bg-red-50 border border-red-200 px-2 py-0.5 rounded flex-shrink-0" style={{ fontFamily: "var(--font-heading)" }}>Required</span>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                The most common gaps we find
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-4">
-                When we run security assessments for healthcare practices in Sonoma County, these four issues come up almost every time:
-              </p>
-              <ul className="space-y-3 mb-8">
-                {[
-                  { issue: "No MFA on email", detail: "A compromised email account is the most common vector for healthcare data breaches. MFA takes 10 minutes to set up and blocks the vast majority of credential-based attacks." },
-                  { issue: "Shared login credentials", detail: "Multiple staff logging in with the same username and password makes it impossible to audit who accessed what — which is itself a HIPAA violation." },
-                  { issue: "Untested backups", detail: "Many practices have backups running — they just haven't tested whether those backups can actually be restored. A backup you've never tested is a backup you can't count on." },
-                  { issue: "No written Security Risk Analysis", detail: "HIPAA requires a documented risk analysis. If you've never done one, you're out of compliance regardless of how good your technical controls are." },
-                ].map((item) => (
-                  <li key={item.issue} className="rounded-xl border border-hairline p-4 bg-ink-0">
-                    <p className="text-sm font-bold text-white mb-1" style={{ fontFamily: "var(--font-heading)" }}>{item.issue}</p>
-                    <p className="text-sm text-zinc-400">{item.detail}</p>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="bg-ink-2 rounded-xl p-6 text-center">
-                <p className="text-white font-bold text-lg mb-2" style={{ fontFamily: "var(--font-heading)" }}>Want a hands-on security assessment for your practice?</p>
-                <p className="text-white/60 text-sm mb-5">We run practical HIPAA-aligned security audits for small healthcare practices in Sonoma County. Most critical issues are fixed same day.</p>
-                <Link href="/cybersecurity-small-business" className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-semibold text-white bg-copper hover:bg-copper-bright transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
-                  Book a Security Audit <ArrowRight size={14} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <GuidePage
+      slug={SLUG}
+      lead="This is the HIPAA Security Rule in plain words, for an office of ten or fewer. Check a box only if it's true today and you could show someone. The links go to the rule itself."
+      sources={[G.hipaaWho, G.whoIsCovered, G.hipaaFlexible, G.hipaaRisk, G.hipaaPhysical, G.hipaaTechnical, G.hipaaWritten, G.hhsRisk, G.hhsCloud, G.hhsEmail, G.hipaaBreach, G.caBreachLaw, G.caClinics, G.caMedical, G.riskTool, G.hhsProposal, G.hhsPrivacyChange]}
+      related={["ai-for-healthcare-practices-sonoma-county", "first-day-lost-laptop-suspicious-login", "how-to-back-up-your-small-business-data"]}
+      next={{ title: "Want to go through it with someone?" }}
+      sections={[
+        {
+          title: "Does HIPAA cover your office?",
+          body: (
+            <>
+              <P>
+                HIPAA covers health care providers who send health information electronically for things like claims to health
+                plans or coverage checks, even when a billing service does it for them. <Cite s={G.hipaaWho} />
+              </P>
+              <P>
+                If your office never does any of that, HIPAA may not cover you. California has its own medical privacy law. It
+                covers licensed providers such as dentists, therapists and chiropractors, and it doesn&apos;t depend on how you bill.{" "}
+                <Cite s={G.caMedical} />
+              </P>
+              <P>
+                Not sure? <Src s={G.whoIsCovered}>This free question and answer tool</Src>{" "}from the Centers for Medicare and
+                Medicaid Services helps you find out.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "Two words on this list",
+          body: (
+            <>
+              <P>
+                <strong className="font-semibold text-white">Required</strong>{" "}means do it.
+              </P>
+              <P>
+                <strong className="font-semibold text-white">Addressable</strong>{" "}doesn&apos;t mean optional. You do it if it&apos;s
+                reasonable for your office. If it isn&apos;t, you write down why, and use another safeguard where that&apos;s reasonable.{" "}
+                <Cite s={G.hipaaFlexible}>164.306(d)</Cite>
+              </P>
+              <P>
+                Lines with neither word are standards. You have to meet them, but the rule leaves you more room on how. An office
+                can weigh its size and its costs. Being small doesn&apos;t excuse it.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "The checklist",
+          body: (
+            <>
+              <H>Your risks and your policies</H>
+              <Checklist items={paperwork} />
+              <H>Your people</H>
+              <Checklist items={people} />
+              <H>Outside companies</H>
+              <Checklist items={vendors} />
+              <P>
+                That can include practice software, email, cloud backup, billing and IT help. A storage company counts even if the
+                files are encrypted and it can&apos;t read them. <Cite s={G.hhsCloud} />
+              </P>
+              <H>If something goes wrong</H>
+              <Checklist items={badDay} />
+              <H>Rooms and devices</H>
+              <Checklist items={rooms} />
+              <H>Computers and logins</H>
+              <Checklist items={computers} />
+              <P>
+                This list leaves out some smaller parts of the rule, and it doesn&apos;t cover the Privacy Rule. Finishing it doesn&apos;t
+                prove you&apos;ve met HIPAA.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "If you only have an hour",
+          body: (
+            <>
+              <P>We&apos;d start here. This is our advice, not an order set by the rule.</P>
+              <List
+                items={[
+                  <>
+                    Add a second step to email and records logins. The Security Rule doesn&apos;t name it, but it&apos;s one of the most
+                    useful things you can do. <TextLink href="/blog/why-your-business-needs-mfa">Here&apos;s how</TextLink>.
+                  </>,
+                  "End shared logins at the front desk.",
+                  "Restore one file from your backup, to see that it works.",
+                  "Look at your list of users, and shut off anyone who has left.",
+                  <>
+                    Download <Src s={G.riskTool} />. It walks a small or medium office through the risk part. Using it isn&apos;t
+                    required, and it doesn&apos;t prove you&apos;ve met the rule.
+                  </>,
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          title: "How often, and how long to keep it",
+          body: (
+            <>
+              <P>
+                The rule sets no yearly deadline for the risk analysis or for training. HHS says to keep the analysis going and
+                look again when things change, such as new technology, new owners or an incident. <Cite s={G.hhsRisk} />{" "}We suggest
+                once a year, and whenever something big changes.
+              </P>
+              <P>
+                Keep each policy for six years after you write it or stop using it, whichever is later. That&apos;s for your policies
+                and security records, not patient charts. <Cite s={G.hipaaWritten}>164.316(b)(2)</Cite>
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "Your website and your email",
+          body: (
+            <>
+              <P>
+                Having a website or using email doesn&apos;t bring you under HIPAA by itself. But if HIPAA covers you, a form on your
+                site that collects health details is part of the picture. The company that runs the form may need a signed
+                agreement.
+              </P>
+              <P>
+                The simplest fix is to ask for less. A name, a phone number and “call me about an appointment” is enough for most
+                offices.
+              </P>
+              <P>
+                HHS says the Security Rule doesn&apos;t forbid sending patient information by email. It has to be protected, and you
+                have to write down how you decided. <Cite s={G.hhsEmail} />
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "If patient information gets out",
+          body: (
+            <>
+              <P>
+                HIPAA says to tell the people affected without unreasonable delay, and no later than 60 days after you find out.{" "}
+                <Cite s={G.hipaaBreach} />{" "}California has a separate law for computer records, with a 30-day limit.{" "}
+                <Cite s={G.caBreachLaw} />{" "}Both can apply, so plan around the shorter one.
+              </P>
+              <P>
+                Some state-licensed clinics must report within 15 business days. <Cite s={G.caClinics} />{" "}Ask your attorney
+                whether that&apos;s you.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "What's changing",
+          body: (
+            <>
+              <P>
+                HHS proposed a stronger Security Rule in January 2025. As of December 23, 2026 it isn&apos;t final, and the current
+                rule still applies. <Cite s={G.hhsProposal} />
+              </P>
+              <P>
+                A separate Privacy Rule change was published in November 2026. Offices have until July 19, 2027 to follow it.
+                Your privacy notice and your steps for records requests may need an update. <Cite s={G.hhsPrivacyChange} />
+              </P>
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }

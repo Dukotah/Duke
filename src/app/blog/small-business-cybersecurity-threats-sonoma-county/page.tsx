@@ -1,228 +1,277 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import JsonLd, { blogPostingSchema, faqSchema, breadcrumbSchema } from "@/components/JsonLd";
-import { ArrowRight } from "lucide-react";
-import ArticleHeader from "@/components/ArticleHeader";
+import { TextLink } from "@/components/compliance";
+import { FTC_OFFICES, HEALTH } from "@/content/compliance/open";
+import GuidePage, { guideMetadata } from "../_guides/GuidePage";
+import { Cite, H, List, Numbered, P, Src, Table } from "../_guides/pieces";
+import { linkIsUp } from "../_guides/posting";
+import { G } from "../_guides/sources";
 
-const blogSchema = blogPostingSchema({
-  title: "The 5 Cybersecurity Threats Most Likely to Hit a Sonoma County Small Business in 2026",
-  description:
-    "The five cyber threats most likely to hit a Sonoma County small business this year — phishing, ransomware, weak passwords, unpatched software, and lost devices — plus what actually stops them.",
-  url: "https://copperbaytech.com/blog/small-business-cybersecurity-threats-sonoma-county",
-  datePublished: "2026-06-01",
-});
+const SLUG = "small-business-cybersecurity-threats-sonoma-county";
+export const metadata = guideMetadata(SLUG);
 
-export const metadata: Metadata = {
-  title: "Small Business Cybersecurity Threats in Sonoma County (2026) | Copper Bay Tech",
-  description:
-    "The five cyber threats most likely to hit a Sonoma County small business this year — phishing, ransomware, weak passwords, unpatched software, and lost devices — plus what actually stops them.",
-  keywords:
-    "small business cybersecurity Sonoma County, ransomware protection Santa Rosa, phishing prevention Petaluma, IT security small business",
-  alternates: {
-    canonical:
-      "https://copperbaytech.com/blog/small-business-cybersecurity-threats-sonoma-county",
-  },
-  openGraph: {
-    title: "Small Business Cybersecurity Threats in Sonoma County (2026) | Copper Bay Tech",
-    description:
-      "The five cyber threats most likely to hit a Sonoma County small business this year — phishing, ransomware, weak passwords, unpatched software, and lost devices — plus what actually stops them.",
-    url: "https://copperbaytech.com/blog/small-business-cybersecurity-threats-sonoma-county",
-    siteName: "Copper Bay Tech",
-    type: "article",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-  },
-};
-
-export default function Article() {
+export default function Guide() {
   return (
-    <>
-      <JsonLd schema={blogSchema} />
-      <JsonLd schema={breadcrumbSchema([{ name: "Home", url: "https://copperbaytech.com" }, { name: "Blog", url: "https://copperbaytech.com/blog" }, { name: "Cybersecurity Threats Sonoma County" }])} />
-      <JsonLd schema={faqSchema([
-        { q: "What are the most common cybersecurity threats for small businesses?", a: "Phishing emails, ransomware, weak or reused passwords, unpatched software, and lost or stolen devices account for the vast majority of small business breaches. All five are preventable with the right controls." },
-        { q: "Do small businesses really get hacked?", a: "Yes. Many attacks are automated and look for weak passwords and outdated software, whatever the size of the business. Small businesses often have fewer defenses than large companies." },
-        { q: "How can a small business protect itself from ransomware?", a: "The core protections are: reliable off-site backups, patched software, MFA on all accounts, and employee training. Ransomware typically gets in through phishing emails or exploiting unpatched vulnerabilities." },
-        { q: "How much does a cybersecurity audit cost for a small business?", a: "A cybersecurity audit for a small business typically costs $500–$2,500 depending on scope. Copper Bay Tech provides written audit reports with prioritized findings for Sonoma County businesses." },
-      ])} />
-      <Nav />
-      <main>
-        <ArticleHeader tag="Cybersecurity" title="The 5 Cybersecurity Threats Most Likely to Hit a Sonoma County Small Business in 2026" date="June 1, 2026" readTime="6 min read" />
-
-        <section className="py-12 bg-ink-0">
-          <div className="max-w-2xl mx-auto px-6">
-            <div style={{ fontFamily: "var(--font-body)" }}>
-              <p className="text-lg text-zinc-400 leading-relaxed mb-8">
-                Attackers don&apos;t skip small businesses because they&apos;re small — they target them because they&apos;re easier. A five-person office in Petaluma or Santa Rosa rarely has a dedicated security team, so the basics get missed. The good news: nearly every attack we see locally exploits one of the same five gaps, and all five are fixable without an enterprise budget.
-              </p>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                1. Phishing emails (still the #1 way in)
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-4">
-                The vast majority of breaches start with someone clicking a link or entering a password into a fake login page. Modern phishing is convincing — it copies real invoices, mimics your bank, or impersonates the owner asking an employee to buy gift cards. What stops it:
-              </p>
-              <ul className="space-y-2 mb-8">
-                {[
-                  "Multi-factor authentication (MFA) on email and every critical account — a stolen password becomes useless",
-                  "A 10-minute habit of checking the actual sender address, not the display name",
-                  "Email filtering that catches spoofed domains before they reach the inbox",
-                  "A clear internal rule: nobody moves money or shares credentials based on an email alone",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0 mt-1.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                2. Ransomware and no working backup
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-8">
-                Ransomware encrypts your files and demands payment to unlock them. For a small business, the real damage isn&apos;t always the ransom — it&apos;s the days of downtime and the customer data you can&apos;t recover. The single most important defense is a backup that is automatic, off-site, and tested. A backup you&apos;ve never restored from is a guess, not a safety net. If you handle patient records, this overlaps directly with the technical safeguards in our{" "}
-                <Link href="/blog/hipaa-security-checklist-sonoma-county-healthcare" className="font-semibold text-copper-bright hover:underline">
-                  HIPAA security checklist
-                </Link>
-                .
-              </p>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                3. Weak and reused passwords
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-4">
-                When one password protects five accounts, one leak compromises all five. Attackers buy lists of leaked credentials and try them everywhere automatically. The fix is unglamorous but effective:
-              </p>
-              <ul className="space-y-2 mb-8">
-                {[
-                  "A password manager so every account gets a unique, long password nobody has to memorize",
-                  "MFA everywhere it's offered — especially banking, email, and payroll",
-                  "Immediate offboarding when someone leaves: disable accounts the same day",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0 mt-1.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                4. Unpatched software and forgotten devices
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-8">
-                Most successful attacks use vulnerabilities that already had a fix available — the business just never installed it. That old router, the laptop running an operating system that stopped getting updates, the plugin nobody&apos;s touched in two years: each is an open door. Keeping patches current across every device is exactly the kind of routine that{" "}
-                <Link href="/blog/managed-it-support-vs-break-fix-sonoma-county" className="font-semibold text-copper-bright hover:underline">
-                  managed IT support
-                </Link>{" "}
-                handles on a schedule, so it doesn&apos;t depend on anyone remembering.
-              </p>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                5. Lost or stolen laptops and phones
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-4">
-                A device left in a car or forgotten at a café is a data breach waiting to happen — unless it&apos;s protected. Three settings turn a lost laptop from a disaster into a minor inconvenience:
-              </p>
-              <ul className="space-y-2 mb-8">
-                {[
-                  "Full-disk encryption (FileVault on Mac, BitLocker on Windows) so the data is unreadable without the password",
-                  "A screen lock with a strong PIN or password on every device",
-                  "Remote wipe enabled, so you can erase a missing device from anywhere",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-copper flex-shrink-0 mt-1.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <h2 className="text-2xl font-bold text-white mt-10 mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-                Where to start if this feels overwhelming
-              </h2>
-              <p className="text-zinc-400 leading-relaxed mb-4">
-                You don&apos;t have to fix everything at once. In order of impact for most Sonoma County businesses:
-              </p>
-              <ul className="space-y-2 mb-8">
-                {[
-                  "Turn on MFA for email and banking today — it's free and blocks most account takeovers",
-                  "Confirm you have a backup, then actually test restoring a file from it",
-                  "Roll out a password manager to the whole team",
-                  "Patch or replace anything running outdated, unsupported software",
-                  "Encrypt every laptop and phone that touches business data",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-ink-2 flex-shrink-0 mt-1.5" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <p className="text-zinc-400 leading-relaxed mb-8">
-                We help small businesses across the county close these gaps — whether that&apos;s{" "}
-                <Link href="/cybersecurity-small-business" className="font-semibold text-copper-bright hover:underline">
-                  cybersecurity for small business
-                </Link>
-                , ongoing{" "}
-                <Link href="/it-support-santa-rosa" className="font-semibold text-copper-bright hover:underline">
-                  IT support in Santa Rosa
-                </Link>{" "}
-                and{" "}
-                <Link href="/it-support-petaluma" className="font-semibold text-copper-bright hover:underline">
-                  Petaluma
-                </Link>
-                , or just a second opinion on where you stand.
-              </p>
-
-              <div className="bg-ink-2 rounded-xl p-6 text-center">
-                <p className="text-white font-bold text-lg mb-2" style={{ fontFamily: "var(--font-heading)" }}>Want to know which gaps you actually have?</p>
-                <p className="text-white/60 text-sm mb-5" style={{ fontFamily: "var(--font-body)" }}>Free 30-minute security review — no jargon, no sales pressure. We&apos;ll tell you the three things to fix first.</p>
-                <Link href="/cybersecurity-small-business" className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-semibold text-white bg-copper hover:bg-copper-bright transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
-                  Get a Security Review <ArrowRight size={14} />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-16 bg-ink-0">
-          <div className="max-w-2xl mx-auto px-6">
-            <h2 className="text-2xl font-bold text-white mb-8" style={{ fontFamily: "var(--font-heading)" }}>
-              Frequently Asked Questions
-            </h2>
-            <div className="space-y-4">
-              {[
-                { q: "What are the most common cybersecurity threats for small businesses?", a: "Phishing emails, ransomware, weak or reused passwords, unpatched software, and lost or stolen devices account for the vast majority of small business breaches. All five are preventable with the right controls." },
-                { q: "Do small businesses really get hacked?", a: "Yes. Many attacks are automated and look for weak passwords and outdated software, whatever the size of the business. Small businesses often have fewer defenses than large companies." },
-                { q: "How can a small business protect itself from ransomware?", a: "The core protections are: reliable off-site backups, patched software, MFA on all accounts, and employee training. Ransomware typically gets in through phishing emails or exploiting unpatched vulnerabilities." },
-                { q: "How much does a cybersecurity audit cost for a small business?", a: "A cybersecurity audit for a small business typically costs $500–$2,500 depending on scope. Copper Bay Tech provides written audit reports with prioritized findings for Sonoma County businesses." },
-              ].map((item) => (
-                <div key={item.q} className="border border-hairline rounded-xl p-6 bg-ink-0">
-                  <p className="text-base font-bold text-white mb-2" style={{ fontFamily: "var(--font-heading)" }}>
-                    <span className="text-copper-bright mr-2">Q.</span>{item.q}
-                  </p>
-                  <p className="text-sm text-zinc-400 leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>{item.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="py-16 bg-ink-2">
-          <div className="max-w-2xl mx-auto px-6 text-center">
-            <h2 className="text-2xl font-bold text-white mb-4" style={{ fontFamily: "var(--font-heading)" }}>
-              Want to know where your business is exposed?
-            </h2>
-            <p className="text-white/60 mb-8 max-w-lg mx-auto" style={{ fontFamily: "var(--font-body)" }}>
-              A cybersecurity audit finds the gaps before an attacker does. Most Sonoma County businesses are surprised by what we find.
-            </p>
-            <Link href="/cybersecurity-small-business" className="inline-flex items-center gap-2 px-6 py-3 rounded-md text-sm font-semibold text-white bg-copper hover:bg-copper-bright transition-colors" style={{ fontFamily: "var(--font-heading)" }}>
-              Get a Security Audit <ArrowRight size={14} />
-            </Link>
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+    <GuidePage
+      slug={SLUG}
+      answer={
+        <>
+          Look for five things: fake messages, one password used in many places, computers that stopped getting updates, laptops
+          and phones that aren&apos;t locked down, and logins nobody closed. If you can only do three things, add a second step to email,
+          restore one file from your backup and shut off old accounts.
+        </>
+      }
+      lead="For an owner or office manager who wants to know where to look first. Each part has a fix you can start this week."
+      read="December 28, 2026"
+      sources={[G.irs4557, G.ftcParts, G.nistPasswords, G.windows10]}
+      related={["tax-office-risk-assessment-example", "tax-season-security-checklist", "why-your-business-needs-mfa", "ransomware-protection-small-business"]}
+      sections={[
+        {
+          title: "1. Fake emails, texts and calls",
+          body: (
+            <>
+              <P>
+                The message looks like it&apos;s from someone you deal with. The IRS warns tax offices about ones that pose as your
+                tax software company, your storage service, the IRS, your bank or a new client. It says they often have an urgent
+                subject line, such as “Update Your Account Now.” <Cite s={G.irs4557}>Publication 4557, page 9</Cite>
+                {HEALTH && " In a health office it might be an insurer, a lab or a supplier."}
+              </P>
+              <H>What to do</H>
+              <List
+                items={[
+                  "If a message wants a login, a payment or a file, check it another way. Call a number you already have.",
+                  "Never change where money is sent because of an email alone.",
+                  <>
+                    Don&apos;t open attachments from people you don&apos;t know, new clients included. The IRS says to “make contact
+                    first by phone, for example.” <Cite s={G.irs4557}>Page 10</Cite>{" "}
+                    <TextLink href="/blog/new-client-email-scam-tax-preparer">How to answer a new client email</TextLink>
+                  </>,
+                  <>
+                    Slow down when an email asks for your EFIN papers. Call the company at a number you already have before you send
+                    anything.
+                    {linkIsUp("/blog/email-asking-for-efin-letter") && (
+                      <>
+                        {" "}
+                        <TextLink href="/blog/email-asking-for-efin-letter">How to tell if the request is real</TextLink>
+                      </>
+                    )}
+                  </>,
+                  "Tell everyone in the office when one comes in. Others may have it too.",
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          title: "2. One password used in many places",
+          body: (
+            <>
+              <P>
+                When a shopping site leaks its passwords, thieves try the same ones on email and bank logins. If yours match, they can
+                get in without guessing.
+              </P>
+              <H>What to do</H>
+              <List
+                items={[
+                  "Use a password manager, so every account has its own.",
+                  <>
+                    Make the passwords you have to remember long. Several unrelated words are easier than symbols. Current federal
+                    guidelines call for at least 15 characters when a password is the only step. They&apos;re written for government
+                    systems, but the advice works in a small office. <Cite s={G.nistPasswords} />
+                  </>,
+                  <>
+                    <TextLink href="/blog/mfa-for-tax-preparers-which-logins">Add a second step to your logins</TextLink>, starting
+                    with email. An email account can often be used to reset the other passwords.
+                  </>,
+                ]}
+              />
+              {linkIsUp("/blog/tax-office-password-rules") && (
+                <P>
+                  Our guide to <TextLink href="/blog/tax-office-password-rules">password rules for a tax office</TextLink>{" "}
+                  covers how often to change them and how to move from a notebook to a manager.
+                </P>
+              )}
+            </>
+          ),
+        },
+        {
+          title: "3. Computers that stopped getting updates",
+          body: (
+            <>
+              <P>
+                Updates fix holes that people already know how to use. Windows 10 is the one to look for. Microsoft ended support
+                on October 14, 2025. Since then a Windows 10 computer gets security fixes only if it&apos;s signed up for
+                Microsoft&apos;s extended updates, and the personal version of that program ends October 12, 2027.{" "}
+                <Cite s={G.windows10} />
+                {linkIsUp("/blog/windows-10-tax-office") && (
+                  <>
+                    {" "}
+                    <TextLink href="/blog/windows-10-tax-office">How to check yours</TextLink>
+                  </>
+                )}
+              </P>
+              <H>What to do</H>
+              <List
+                items={[
+                  `Walk around and write down what each computer runs. Don't forget the one attached to the scanner${HEALTH ? " or x-ray" : ""}.`,
+                  "Turn on automatic updates for the system and the browser, and restart when they ask.",
+                  "Update the router, or replace it if the maker has stopped supporting it.",
+                  "Give visitors their own guest Wi-Fi, so their phones and laptops aren't on the office network.",
+                  "If an old machine has to stay for one program, keep it off the internet.",
+                  <>
+                    Check that <TextLink href="/blog/free-antivirus-vs-managed-security-small-business">the built-in antivirus</TextLink>{" "}
+                    is on and updating.
+                  </>,
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          title: "4. Lost laptops and phones",
+          body: (
+            <>
+              <P>A laptop left in a car is a much smaller problem if nobody can read what&apos;s on it.</P>
+              <H>What to do</H>
+              <List
+                items={[
+                  <>
+                    <TextLink href="/blog/encrypt-tax-office-computer">Turn on encryption</TextLink>{" "}
+                    on every computer, and keep the recovery key somewhere other than that computer.
+                  </>,
+                  "Set a lock screen that comes on by itself, on phones too.",
+                  "Set up tracking and remote lock now. You usually can't add them once the device is gone.",
+                  linkIsUp("/blog/first-day-lost-laptop-suspicious-login") ? (
+                    <>
+                      Print <TextLink href="/blog/first-day-lost-laptop-suspicious-login">what to do on the first day</TextLink>{" "}
+                      and keep it off the computer.
+                    </>
+                  ) : (
+                    "Write down who to call if one goes missing. Keep that list on paper."
+                  ),
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          title: "5. Accounts nobody closed",
+          body: (
+            <>
+              <P>
+                Last year&apos;s helper, the old IT company and the bookkeeper who moved on may all still have a login. If someone
+                steals one of those passwords, there may be nobody using the account who would notice.
+              </P>
+              <H>What to do</H>
+              <List
+                items={[
+                  `Open the user list in email, your ${HEALTH ? "main" : "tax"} software, client portal and cloud storage. Shut off anyone who has left.`,
+                  "Change any password they shared with others, including the Wi-Fi.",
+                  <>
+                    Put the next look on the calendar. We suggest every three months, and on the last day of anyone who leaves.
+                    {linkIsUp("/blog/seasonal-staff-logins-tax-season") && (
+                      <>
+                        {" "}
+                        <TextLink href="/blog/seasonal-staff-logins-tax-season">How to handle seasonal logins</TextLink>
+                      </>
+                    )}
+                  </>,
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          title: "What a first look can turn up",
+          body: (
+            <>
+              <P>
+                Here are the notes from a made-up four-person tax office. It spent one morning looking for all five. Yours will differ, but
+                the notes can be this short.
+              </P>
+              <Table
+                caption="A made-up office's notes on the five problems"
+                head={["Problem", "What they found", "What they did"]}
+                body={[
+                  ["Fake messages", "Two people had received the same “new client” email. Neither had told the other.", "Agreed to forward anything odd to Priya. Reminded everyone to call first."],
+                  ["Shared passwords", "The owner used one password for email, the bank and a hotel account.", "Changed all three. Added a second step to email and the bank that day."],
+                  ["Missed updates", "Three computers were current. The scanning computer ran Windows 10 and wasn't signed up for extended updates.", "Took it off the internet. Ordered a replacement for January 8."],
+                  ["Lost devices", "Both laptops were encrypted. Nobody could find the recovery key for one.", "Saved a new copy of the key and put a printout in the locked file cabinet."],
+                  ["Old accounts", "A helper who left in April could still open the client portal.", "Shut it off. Checked the portal's activity list back to April and found no sign-ins."],
+                ]}
+              />
+              <P>
+                Keep notes like these with your security plan. They can also be the start of{" "}
+                <TextLink href="/blog/tax-office-risk-assessment-example">a risk assessment</TextLink>.
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "If you can only do three things",
+          body: (
+            <>
+              <Numbered
+                items={[
+                  { title: "Add a second step to email", body: <p>Everyone in the office, not only the owner.</p> },
+                  {
+                    title: "Restore one file from your backup",
+                    body: (
+                      <p>
+                        If you can&apos;t, fix that next.{" "}
+                        <TextLink href="/blog/how-to-back-up-your-small-business-data">How to run the test</TextLink>
+                      </p>
+                    ),
+                  },
+                  { title: "Shut off old accounts", body: <p>Start with email and the client portal.</p> },
+                ]}
+              />
+              <P>
+                This order is our suggestion. For {FTC_OFFICES}{" "}offices, the FTC rule also asks for a second step at login,
+                encryption, and limits on who can open client information.{" "}
+                <Cite s={G.ftcParts}>314.4(c)(1), (3) and (5)</Cite>
+              </P>
+            </>
+          ),
+        },
+        {
+          title: "Signs that someone may already be in",
+          body: (
+            <>
+              <P>Publication 4557 lists warning signs for tax offices. These are some of them.</P>
+              <List
+                items={[
+                  <>
+                    The IRS shows more returns filed under your EFIN than you sent.
+                    {linkIsUp("/blog/efin-shows-too-many-returns") && (
+                      <>
+                        {" "}
+                        <TextLink href="/blog/efin-shows-too-many-returns">What to do about it</TextLink>
+                      </>
+                    )}
+                  </>,
+                  "Clients receive tax transcripts they didn't ask for.",
+                  "People reply to emails you never sent.",
+                  "The cursor moves or numbers change without anyone touching the keyboard.",
+                  "Computers lock you out.",
+                ]}
+              />
+              <P>
+                The full list is on page 8 of <Src s={G.irs4557} />.
+              </P>
+              <P>
+                If you see one of these, take that computer off the network, leave it on, and don&apos;t wipe anything. Change your email
+                and tax software passwords from a different device. Then call your insurer and your IT person. Tax offices also have to
+                report within set times, so read{" "}
+                <TextLink href="/blog/tax-office-data-breach-who-to-tell">who to tell, and by when</TextLink>.
+                {linkIsUp("/blog/first-day-lost-laptop-suspicious-login") && (
+                  <>
+                    {" "}The rest is in <TextLink href="/blog/first-day-lost-laptop-suspicious-login">the first-day steps</TextLink>.
+                  </>
+                )}
+              </P>
+            </>
+          ),
+        },
+      ]}
+    />
   );
 }

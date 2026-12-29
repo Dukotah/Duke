@@ -1,32 +1,41 @@
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import ToolDeck from "@/components/tools/ToolDeck";
+import EmailHeadersTool from "@/components/tools/EmailHeadersTool";
+import { breadcrumbSchema } from "@/components/JsonLd";
+import { CallToAction, CompliancePage, PageHeader, PlainList, Section } from "@/components/compliance";
+import { pageMetadata } from "@/content/compliance/pageMetadata";
+import { SITE_URL } from "@/config/site";
+
+export const metadata = pageMetadata({
+  path: "/tools/email-headers",
+  title: "Check a Suspicious Email's Headers | Copper Bay Tech",
+  description: "Paste an email's headers to see where it came from and whether it passed SPF, DKIM and DMARC. It runs in your browser and sends us nothing.",
+});
+
+const find = [
+  "Gmail: open the email, press the three dots beside Reply, then “Show original.”",
+  "Outlook on the web: open the email, press the three dots, then “View” and “View message source.”",
+  "Outlook for Windows, older version: open the email in its own window, then File, then Properties.",
+];
 
 export default function EmailHeadersPage() {
   return (
-    <div className="theme-dark min-h-screen bg-ink-0 text-white">
-      <Nav />
-      <main className="pt-16">
-        <section className="relative overflow-hidden px-6 pt-20 pb-10 text-center">
-          <div className="mx-auto max-w-2xl">
-            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-copper-dim bg-copper/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-copper-bright">
-              Free tool
-            </span>
-            <h1 className="text-balance text-4xl font-black tracking-tight sm:text-5xl">
-              Email Header Inspector — Check SPF, DKIM &amp; DMARC
-            </h1>
-            <p className="text-pretty mx-auto mt-5 max-w-xl text-lg text-zinc-400">
-              Paste raw email headers to verify SPF, DKIM, and DMARC authentication, trace the delivery path, and catch spoofing — all in your browser.
-            </p>
-          </div>
-        </section>
-        <section className="px-6 pb-24">
-          <div className="mx-auto max-w-3xl">
-            <ToolDeck initial="email-headers" />
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </div>
+    <CompliancePage
+      schema={[breadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Free tools", url: `${SITE_URL}/tools` }, { name: "Email header reader" }])]}
+    >
+      <PageHeader
+        title="See where an email really came from"
+        lead="Every email carries hidden lines called headers. They show which servers sent it and whether it passed the usual checks. Paste them below to read them in plain words."
+      />
+      <Section title="Read the headers">
+        <EmailHeadersTool />
+      </Section>
+      <Section title="Where to find them" lead="Open the email, but don't click anything inside it. Menus change, so yours may look a little different.">
+        <PlainList items={find} />
+      </Section>
+      <CallToAction
+        check="phone"
+        title="Not sure about an email?"
+        body="Call the person it claims to be from, using a number you already have. If your office needs a plan for this kind of thing, call us and we'll go through the free check with you."
+      />
+    </CompliancePage>
   );
 }

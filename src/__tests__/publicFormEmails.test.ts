@@ -15,6 +15,7 @@ import { POST as capture } from "@/app/api/capture/route";
 import { POST as contact } from "@/app/api/contact/route";
 import { POST as subscribe } from "@/app/api/subscribe/route";
 import { POST as auditLead } from "@/app/api/audit-lead/route";
+import { POST as analysis } from "@/app/api/business-analysis/submit/route";
 import { greetingName, isPlainEmail, knownTool, subjectText } from "@/lib/emailText";
 
 type Mail = { to: string[]; subject: string; html: string };
@@ -129,6 +130,25 @@ describe("who gets the automatic email", () => {
     expect((await post(req(good))).status).toBe(200);
     expect(toVisitor()).toEqual([]);
     expect(sent).toHaveLength(1);
+  });
+});
+
+describe("the business analysis report", () => {
+  const scores = { overall: 50, website: 50, local: 50, social: 50, branding: 50 };
+  const report = { email: "visitor@example.com", website: "https://example.com", scores, grade: "C", recommendedService: "SEO" };
+
+  it("goes to a visitor who hasn't opted out", async () => {
+    expect((await analysis(req(report))).status).toBe(200);
+    expect(toVisitor()).toHaveLength(1);
+  });
+
+  it.each([
+    ["the visitor opted out", async () => ["Visitor@Example.com"]],
+    ["the opt-out list can't be read", async () => { throw new Error("down"); }],
+  ])("isn't sent when %s", async (_n, list) => {
+    optOut.list = list;
+    expect((await analysis(req(report))).status).toBe(200);
+    expect(sent).toEqual([]);
   });
 });
 

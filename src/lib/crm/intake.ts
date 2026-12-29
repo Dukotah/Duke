@@ -8,8 +8,12 @@
 //
 // NOTE: this deliberately targets db.ts (what the dashboard reads), NOT the
 // parallel crm/store.ts power-dialer store, which the UI doesn't surface.
+//
+// These capture*Lead writers only run while CRM_CAPTURE_TOKEN is unset. Once it
+// is set, the routes use the *Handoff builders below and @/lib/handoff instead.
 
 import { createCustomLead, findCustomLeadId, getUserByEmail, listUsers } from "@/lib/db";
+import type { HandoffLead } from "@/lib/handoff";
 
 /** Bare hostname for a friendly business label / website field. */
 export function hostLabel(u: string): string {
@@ -202,4 +206,52 @@ export async function captureContactLead(input: ContactIntake): Promise<IntakeRe
     notes: buildContactNote(input),
   });
   return { leadId: lead.id, created: true, ownerId };
+}
+
+/** The contact form, booking page, chat and WISP Check all post to /api/contact. Tell them apart. */
+export function contactHandoff(input: ContactIntake): HandoffLead {
+  const base = {
+    name: input.business?.trim() || input.name,
+    contactName: input.name,
+    email: input.email,
+    phone: input.phone,
+    service: input.service,
+  };
+  // The Check page promises that only contact details and a count are sent, so
+  // the message itself is never passed on, whatever it holds.
+  if (input.service === "WISP Check") {
+    const count = /^Number of open items: (\d{1,2})$/.exec(input.message?.trim() ?? "");
+    return { ...base, leadType: "check", source: "WISP Check", openItems: count ? Number(count[1]) : undefined };
+  }
+  const rest = { message: input.message, source: input.attribution || "Website" };
+  if (input.business === "Chat Widget") return { ...base, ...rest, leadType: "chat", name: input.name };
+  const booking = input.message?.startsWith("Consultation Request\n");
+  return { ...base, ...rest, leadType: booking ? "booking" : "contact" };
+}
+
+export function toolHandoff(input: ToolIntake & { business?: string; phone?: string }): HandoffLead {
+  const url = input.website?.trim();
+  return {
+    leadType: "tool",
+    name: input.business?.trim() || (url ? hostLabel(url) : "") || input.name?.trim() || input.email,
+    contactName: input.name,
+    email: input.email,
+    phone: input.phone,
+    website: url,
+    service: toolLabel(input.context),
+    message: input.context,
+    source: input.attribution || "Website",
+  };
+}
+
+export function auditHandoff(input: AuditIntake & { email: string }): HandoffLead {
+  return {
+    leadType: "tool",
+    name: hostLabel(input.url),
+    email: input.email,
+    website: input.url,
+    service: "Website audit",
+    message: `Website audit. Performance score ${input.score}/100.`,
+    source: "Website",
+  };
 }
