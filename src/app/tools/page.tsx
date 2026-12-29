@@ -6,6 +6,12 @@ import { SITE_URL } from "@/config/site";
 
 // The title and description are in ./layout.tsx.
 
+const planFacts = [
+  "Tap what your office has. If you aren't sure, skip it and it goes on your list",
+  "Add a staff sign-off sheet, a vendor letter and a check log, ready to print",
+  "Your answers stay in your browser, and you don't need to give an email",
+];
+
 const checkFacts = [
   "15 questions about logins, laptops, backups, training and your written plan",
   "A list of what's in place, what to fix first and what a small office can skip",
@@ -23,25 +29,26 @@ export default function ToolsPage() {
     <CompliancePage schema={[breadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Free tools" }])]}>
       <PageHeader
         title="Free tools for your office"
-        lead="Seven tools you can use without signing up. Start with the security check, or go straight to writing your plan. The small ones each answer one question."
+        lead="Seven tools you can use without signing up. Write your plan, or take the security check first to see where you stand. The small ones each answer one question."
       />
+      <Section
+        title="Security plan builder for tax offices"
+        lead="Tap through three short screens and leave with your own draft written plan as a Word file, plus a dated list of what isn't done yet."
+      >
+        <PlainList items={planFacts} />
+        <ButtonLink href={BUILDER_URL}>Write your plan, free</ButtonLink>
+      </Section>
       <Section
         title="Security check for tax offices"
         lead="See where your written security plan stands, in plain questions."
       >
         <PlainList items={checkFacts} />
-        <ButtonLink href={CHECK_URL}>Start the free check</ButtonLink>
+        <ButtonLink href={CHECK_URL} look="second">Start the free check</ButtonLink>
         <p className="max-w-[65ch] leading-relaxed text-zinc-300">
           {TAX_ONLY ? "Rather do it by phone? Call" : "Not a tax office? The questions online are about the tax rule. Call"}{" "}
           <TextLink href={PHONE_HREF} className="whitespace-nowrap">{PHONE}</TextLink>{" "}
           and we&apos;ll go through {TAX_ONLY ? "the questions with you" : "ones that fit your office"}, also free.
         </p>
-      </Section>
-      <Section
-        title="Security plan builder for tax offices"
-        lead="Tap through three short screens and leave with your own draft written plan as a Word file, plus a dated list of what isn't done yet."
-      >
-        <p><TextLink href={BUILDER_URL} className="text-lg font-semibold">Write your plan</TextLink></p>
       </Section>
       <Section
         title="Three quick ones for tax offices"

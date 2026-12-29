@@ -17,7 +17,7 @@ import {
   SubSection,
   TextLink,
 } from "@/components/compliance";
-import { BOOKING_URL, CHECK_URL } from "@/content/compliance/contact";
+import { BOOKING_URL, BUILDER_URL, CHECK_URL } from "@/content/compliance/contact";
 import { ONE_TIME_RANGE, officePrices } from "@/content/compliance/prices";
 import { keeps, services } from "@/content/compliance/services";
 import { SOURCES, cfr } from "@/content/compliance/sources";
@@ -75,10 +75,11 @@ export default function TaxSecurityPage() {
         lead="If your business prepares tax returns, a federal rule says you need a written security plan. Here is what it asks for, what a small office can skip, and how to do it yourself for free. If you'd rather hand it off, our prices are below."
         actions={
           <>
-            <ButtonLink href={CHECK_URL}>See where you stand, free</ButtonLink>
-            <ButtonLink href={BOOKING_URL} look="second">Book a call</ButtonLink>
+            <ButtonLink href={BUILDER_URL}>Write your plan, free</ButtonLink>
+            <ButtonLink href={CHECK_URL} look="second">Start the free check</ButtonLink>
           </>
         }
+        note={<>Rather hand it off? <TextLink href={BOOKING_URL}>Book a call</TextLink>.</>}
       />
 
       <JumpLinks

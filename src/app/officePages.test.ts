@@ -70,10 +70,11 @@ describe.each(pages)("$path", ({ path, kind, html, meta }) => {
 });
 
 describe("the office pages together", () => {
-  it("leave the menu's free check in place for tax offices and the home page", () => {
-    expect(menuButton("/tax-security").href).toBe("/tools/wisp");
-    expect(menuButton("/").href).toBe("/tools/wisp");
+  it("leave the menu's plan builder button in place for tax offices and the home page", () => {
+    expect(menuButton("/tax-security").href).toBe("/tools/wisp-builder");
+    expect(menuButton("/").href).toBe("/tools/wisp-builder");
     expect(menuButton("/tools/wisp").href).toBe("/schedule");
+    expect(menuButton("/tools/wisp-builder").href).toBe("/schedule");
   });
 
   it("tells cash-only therapy and chiropractic offices to check", () => {

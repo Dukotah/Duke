@@ -28,7 +28,7 @@ import {
   SubSection,
   TextLink,
 } from "@/components/compliance";
-import { CHECK_URL, PHONE, PHONE_HREF } from "@/content/compliance/contact";
+import { BUILDER_URL, CHECK_URL, PHONE, PHONE_HREF } from "@/content/compliance/contact";
 import { HEALTH, OFFICE_KINDS, TAX_ONLY } from "@/content/compliance/open";
 import { offices } from "@/content/compliance/offices";
 import { PRICES, allPrices, dollars } from "@/content/compliance/prices";
@@ -54,7 +54,7 @@ const questions = [
 ];
 
 const facts = [
-  { name: "Free check", body: "15 questions, no email needed" },
+  { name: "Free plan builder", body: "Three short screens, no email needed" },
   { name: "One-time setup", body: `${dollars(PRICES.setupSmall)} for 1 to 3 people` },
   { name: "Visits", body: "Sonoma and Marin, or by screen share" },
   { name: "You hear back", body: "Within one business day" },
@@ -86,13 +86,13 @@ export default function Home() {
         lead="We write the plan with you, then set up what's in it: logins, encrypted laptops, backups and staff training. You keep the plan and the records that show it's done."
         actions={
           <>
-            <ButtonLink href={CHECK_URL}>Start the free check</ButtonLink>
-            <ButtonLink href={PHONE_HREF} look="second">Call {PHONE}</ButtonLink>
+            <ButtonLink href={BUILDER_URL}>Write your plan, free</ButtonLink>
+            <ButtonLink href={CHECK_URL} look="second">Start the free check</ButtonLink>
           </>
         }
         note={
           TAX_ONLY
-            ? "The check is 15 plain questions, with no email needed. Rather talk? Call and we'll go through them with you, also free."
+            ? <>The builder gives you a draft as a Word file. The check is 15 plain questions. Neither asks for an email. Rather talk? Call <TextLink href={PHONE_HREF} className="whitespace-nowrap">{PHONE}</TextLink>, also free.</>
             : "The online check is written for tax offices. For any other office, call and we'll go through the questions with you, also free."
         }
         aside={<PlanSheet />}

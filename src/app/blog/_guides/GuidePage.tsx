@@ -10,7 +10,7 @@ import {
   TextLink,
 } from "@/components/compliance";
 import { H1, H2, LEAD, SMALL, WIDTH } from "@/components/compliance/styles";
-import { CHECK_URL } from "@/content/compliance/contact";
+import { BUILDER_URL } from "@/content/compliance/contact";
 import type { Source } from "@/content/compliance/sources";
 import { BUSINESS_NAME, SITE_URL } from "@/config/site";
 import { guideBySlug, longDate } from "./library";
@@ -158,11 +158,11 @@ export default function GuidePage({
                   <h2 className={H2}>{s.title}</h2>
                   {s.body}
                 </section>
-                {/* Tax guides only: the check asks tax questions. Once, partway down a long guide, and never to someone having a bad day. */}
+                {/* Tax guides only: the builder is for tax offices. Once, partway down a long guide, and never to someone having a bad day. */}
                 {g.kind === "tax" && g.group !== "bad" && sections.length > 3 && i === 1 && (
                   <p className="border-y border-hairline py-5 text-[1.0625rem] leading-relaxed text-zinc-300">
-                    <TextLink href={CHECK_URL} className="font-semibold">Check your own office</TextLink>{" "}
-                    against 15 plain questions. It&apos;s free, and you don&apos;t give an email.
+                    <TextLink href={BUILDER_URL} className="font-semibold">Write your own security plan</TextLink>{" "}
+                    in three short screens. You get a draft as a Word file. It&apos;s free, and you don&apos;t give an email.
                   </p>
                 )}
               </Fragment>

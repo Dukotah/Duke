@@ -108,6 +108,7 @@ describe("menu", () => {
   it("says who it's for, how to start and how to call before anything else", () => {
     const top = visibleText(home.slice(home.indexOf("<main"), home.indexOf("<section")));
     expect(top).toContain(`small ${OFFICE_KINDS} offices`);
+    expect(top).toMatch(/Write your plan, free/);
     expect(top).toMatch(/Start the free check/);
     expect(top).toMatch(/\(707\) 239-6725/);
   });

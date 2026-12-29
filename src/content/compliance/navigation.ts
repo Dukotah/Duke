@@ -1,6 +1,6 @@
 // The site menu. The header and footer both read this.
 
-import { BOOKING_URL, CHECK_URL } from "./contact";
+import { BOOKING_URL, BUILDER_URL, CHECK_URL } from "./contact";
 import { offices } from "./offices";
 import { HEALTH_GUIDES, HEALTH_PAGES, MORTGAGE_PAGES } from "./open";
 
@@ -19,13 +19,13 @@ export const mainLinks: NavLink[] = [
 const notForTheCheck = [...HEALTH_PAGES, ...MORTGAGE_PAGES, "/industries", ...HEALTH_GUIDES];
 
 /**
- * The menu's main button. The online check asks tax questions, so health and
- * mortgage pages, and the check itself, offer a call instead.
+ * The menu's main button. The plan builder is for tax offices, so health and
+ * mortgage pages, and the check and builder themselves, offer a call instead.
  */
-export function menuButton(pathname: string): NavLink & { event: "cta_free_check" | "cta_book_call" } {
+export function menuButton(pathname: string): NavLink & { event: "cta_write_plan" | "cta_book_call" } {
   return notForTheCheck.includes(pathname) || pathname.startsWith(CHECK_URL)
     ? { label: "Book a call", href: BOOKING_URL, event: "cta_book_call" }
-    : { label: "Free check", href: CHECK_URL, event: "cta_free_check" };
+    : { label: "Write your plan", href: BUILDER_URL, event: "cta_write_plan" };
 }
 
 /** Footer only, under the office pages. */
