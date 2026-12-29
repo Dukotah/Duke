@@ -43,9 +43,13 @@ ${offices.map((o) => `- [${label(o.name)}](${SITE_URL}${o.href})`).join("\n")}
 - [Current prices](${SITE_URL}/pricing)
 - [Sample plan and records for a made-up office](${SITE_URL}/sample-plan)
 
-## Free check
+## Free tools for tax offices
 
 - [15 questions for tax offices](${SITE_URL}/tools/wisp): Shows what is in place, what to fix first and what a small office can skip. No email needed. Answers stay in the browser.
+- [Security plan builder for tax offices](${SITE_URL}/tools/wisp-builder): Three short screens, mostly taps, then download a draft written information security plan (WISP) as a Word file, plus a dated list of what isn't done and steps for the programs you use. A second button makes a folder with staff rules, letters to companies, a training record, a check log and an equipment list. The page lists every question and a full sample plan. No email needed.
+- [5,000 client count](${SITE_URL}/tools/5000-client-count): Who counts toward the 5,000 line in 16 CFR 314.6, a counter, and the four parts of the FTC Safeguards Rule that become optional under it.
+- [Vendor security letter](${SITE_URL}/tools/vendor-security-letter): A letter asking a company how it protects client information, with questions for 12 kinds of company. Copy it or download it.
+- [Fix my setup](${SITE_URL}/tools/fix-my-setup): Security settings to turn on in common tax software, email, computers, phones and cloud storage, with a link to each maker's page and the date it was read. Says where the steps couldn't be confirmed.
 - ${TAX_ONLY ? "Offices can also go through the questions" : "Other offices can go through the questions"} by phone.
 
 ## More
@@ -83,6 +87,10 @@ ${offices.map((o) => `- [${label(o.name)}](${SITE_URL}${o.href}): ${about[o.id]}
 ## Free tools
 
 - [Security check for tax offices](${SITE_URL}/tools/wisp): 15 questions. Answers stay in the browser.
+- [Security plan builder for tax offices](${SITE_URL}/tools/wisp-builder): Writes a draft plan as a Word file, with a dated list of open items. Every question and a full sample are on the page.
+- [5,000 client count](${SITE_URL}/tools/5000-client-count): Who counts toward the 5,000 line in 16 CFR 314.6, a counter, and the four parts of the FTC Safeguards Rule that become optional under it.
+- [Vendor security letter](${SITE_URL}/tools/vendor-security-letter): A letter asking a company how it protects client information, with questions for 12 kinds of company. Copy it or download it.
+- [Fix my setup](${SITE_URL}/tools/fix-my-setup): Security settings to turn on in common tax software, email, computers, phones and cloud storage, with a link to each maker's page and the date it was read. Says where the steps couldn't be confirmed.
 - [Email header reader](${SITE_URL}/tools/email-headers)
 - [Password check](${SITE_URL}/tools/password)
 - [All tools](${SITE_URL}/tools)

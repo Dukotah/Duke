@@ -314,7 +314,10 @@ export default function Guide() {
           title: "The email to send to support",
           body: (
             <>
-              <P>Send this first. The answer tells you which of the three notes below to use.</P>
+              <P>
+                Send this first. The answer tells you which of the three notes below to use. If you want to ask about more than
+                the report, <TextLink href="/tools/vendor-security-letter">write a longer letter here</TextLink>.
+              </P>
               <CopyText title="Email asking for a SOC 2 report" text={EMAIL} />
               <P>
                 If you hear nothing after two weeks, send it again and keep both emails. The two weeks is our suggestion. The

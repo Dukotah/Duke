@@ -178,7 +178,8 @@ export default function Guide() {
                 reach the one that holds the files. <Cite s={G.ftcRulemaking}>Page 70277</Cite>
               </P>
               <P>
-                To turn a second step on, use <TextLink href="/blog/why-your-business-needs-mfa">our setup guide</TextLink>. Start
+                To turn a second step on, use <TextLink href="/blog/why-your-business-needs-mfa">our setup guide</TextLink>, or{" "}
+                <TextLink href="/tools/fix-my-setup">pick your programs and get the steps</TextLink>. Start
                 with email, because it can often be used to reset your other passwords. If someone has no smartphone, a security key works, and there are{" "}
                 <TextLink href="/blog/second-step-without-a-smartphone">other ways to do it</TextLink>.
               </P>

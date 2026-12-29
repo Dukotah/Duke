@@ -3,7 +3,7 @@ import LogoMark from "@/components/LogoMark";
 import { SOCIAL } from "@/config/site";
 import JsonLd, { localBusinessSchema } from "@/components/JsonLd";
 import ThemeToggle from "@/components/ThemeToggle";
-import { BOOKING_URL, CHECK_URL, EMAIL, HOME_BASE, HOURS, PHONE, PHONE_HREF } from "@/content/compliance/contact";
+import { BOOKING_URL, BUILDER_URL, CHECK_URL, EMAIL, HOME_BASE, HOURS, PHONE, PHONE_HREF } from "@/content/compliance/contact";
 import { OFFICE_KINDS } from "@/content/compliance/open";
 import { currentClientLinks, fitLink, mainLinks, whoWeHelp, type NavLink } from "@/content/compliance/navigation";
 
@@ -67,6 +67,7 @@ export default function Footer() {
               title="Start here"
               links={[
                 { label: "Free check for tax offices", href: CHECK_URL },
+                { label: "Free plan builder for tax offices", href: BUILDER_URL },
                 { label: "Book a call", href: BOOKING_URL },
                 { label: "Free tools", href: "/tools" },
               ]}

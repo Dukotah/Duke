@@ -18,6 +18,7 @@ import {
   totalHours,
 } from "@/lib/wisp/compare";
 import { TextLink } from "@/components/compliance/links";
+import { BUILDER_URL } from "@/content/compliance/contact";
 import { GUIDE_FOR } from "@/lib/wisp/guides";
 import WispHandoff from "./WispHandoff";
 import WispReminders from "./WispReminders";
@@ -332,6 +333,15 @@ export default function WispResult({
       <section className={card}>
         <h2 className={HEADING}>Do it yourself, or hire it out?</h2>
         <Compare state={state} size={size} open={s.open} onHourly={onHourly} />
+      </section>
+
+      <section className={`${card} print:hidden`}>
+        <h2 className={HEADING}>Write the plan yourself</h2>
+        <p className="mt-3 text-zinc-300">
+          Our free builder turns these answers into a draft written plan as a Word file, with a dated list
+          of what isn&apos;t done yet. It asks if you want to use them, and you don&apos;t need to give an email there either.
+        </p>
+        <p className="mt-3"><TextLink href={BUILDER_URL}>Build my written plan</TextLink></p>
       </section>
 
       {s.open.length > 0 && <WispHandoff openItems={s.open.length} mode={mode} />}

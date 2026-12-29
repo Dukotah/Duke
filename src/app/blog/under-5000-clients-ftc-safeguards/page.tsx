@@ -387,7 +387,8 @@ export default function Guide() {
             <>
               <P>
                 The rule doesn&apos;t ask you to file anything to use the exemption, and it doesn&apos;t ask for a count sheet. We
-                suggest keeping one with your plan, so you can show how you got your number.
+                suggest keeping one with your plan, so you can show how you got your number. Want the adding done for you? Use{" "}
+                <TextLink href="/tools/5000-client-count">the free counter</TextLink>.
               </P>
               <CopyText title="Client count sheet" text={COUNT_SHEET} />
             </>

@@ -7,7 +7,7 @@ import { SITE_URL } from "@/config/site";
 // Every statement here describes what the code does. If a form, a tool or a
 // company we use changes, change this page in the same commit.
 
-const UPDATED = "December 23, 2026";
+const UPDATED = "December 28, 2026";
 
 export const metadata = pageMetadata({
   path: "/privacy",
@@ -21,11 +21,13 @@ const youSend = [
   "From the WISP Check, your number of open items, if you choose to send it. Your answers never leave your browser",
 ];
 
+const builderNote = "The plan builder makes your plan on your own computer. We don't get your answers or the files you download. We only count that someone opened it or downloaded a Word file.";
+
 const automatic = [
   { name: "How you found us", body: "The first page you opened here, and the site or ad link that sent you. We only get this if you send us a form or chat message." },
   { name: "Page visits", body: "Which pages are opened and which buttons are used, counted without cookies." },
   { name: "Your internet address", body: "Used for about ten minutes to stop one sender from flooding our forms. The company that hosts the site may also log it." },
-  { name: "Saved in your browser", body: "Your light or dark choice, how you found us, and your answers on the WISP Check. The check has a button that clears your answers." },
+  { name: "Saved in your browser", body: "Your light or dark choice, how you found us, and your answers on the WISP Check. The check has a button that clears your answers. The plan builder keeps a draft in your browser only if you turn that on, and it has a button that erases it. If you go from a small tool, such as the client counter, to the plan builder, what you entered waits in your browser until the builder asks if you want to use it." },
 ];
 
 const companies = [
@@ -65,6 +67,7 @@ export default function PrivacyPolicy() {
       <Section title="What you send us">
         <PlainList items={youSend} />
         <Prose>
+          <p>{builderNote}</p>
           <p>
             Please don&apos;t send passwords, login codes, or anything about a client or patient. We don&apos;t need them,
             and our forms aren&apos;t the place for them.
