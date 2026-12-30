@@ -6,7 +6,7 @@ import Link from "next/link";
 import LogoMark from "@/components/LogoMark";
 import { usePathname } from "next/navigation";
 import { BUSINESS_NAME, PHONE, PHONE_HREF } from "@/config/site";
-import { mainLinks, menuButton, whoWeHelp, type NavLink } from "@/content/compliance/navigation";
+import { menuButton, menuFor, whoWeHelp, type NavLink } from "@/content/compliance/navigation";
 import { track } from "@/lib/analytics";
 
 const isActive = (href: string, pathname: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -82,6 +82,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const button = menuButton(pathname);
+  const { offices, links } = menuFor(pathname);
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -154,9 +155,8 @@ export default function Nav() {
         </Link>
 
         <nav aria-label="Main" className="hidden items-center lg:flex">
-          {/* A list of one isn't worth a menu. */}
-          {whoWeHelp.length > 1 && <OfficeMenu pathname={pathname} />}
-          {[...(whoWeHelp.length > 1 ? [] : whoWeHelp), ...mainLinks].map((l) => (
+          {offices.length > 0 && <OfficeMenu pathname={pathname} />}
+          {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
@@ -222,9 +222,13 @@ export default function Nav() {
         >
           Call {PHONE}
         </a>
-        <p id="mobile-offices" className="mt-7 text-sm font-medium text-warm-3">Who we help</p>
-        <ul aria-labelledby="mobile-offices" className="mt-1 grid grid-cols-2 gap-x-4">{whoWeHelp.map(drawerLink)}</ul>
-        <ul className="mt-4 border-t border-hairline pt-3">{mainLinks.map(drawerLink)}</ul>
+        {offices.length > 0 && (
+          <>
+            <p id="mobile-offices" className="mt-7 text-sm font-medium text-warm-3">Who we help</p>
+            <ul aria-labelledby="mobile-offices" className="mt-1 grid grid-cols-2 gap-x-4">{offices.map(drawerLink)}</ul>
+          </>
+        )}
+        <ul className="mt-4 border-t border-hairline pt-3">{links.map(drawerLink)}</ul>
       </nav>
     </header>
   );

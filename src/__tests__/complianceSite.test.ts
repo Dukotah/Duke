@@ -7,6 +7,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/" }));
 
 import Home from "@/app/page";
+import TaxHome from "@/app/tax/page";
 import TaxPage from "@/app/tax-security/page";
 import NotFound from "@/app/not-found";
 import sitemap from "@/app/sitemap";
@@ -34,7 +35,7 @@ function runInitScript(pathname: string, saved: string | null) {
 }
 
 describe("shared copy", () => {
-  it.each([["home", Home], ["tax-security", TaxPage], ["not-found", NotFound]] as [string, ComponentType][])(
+  it.each([["home", Home], ["tax", TaxHome], ["tax-security", TaxPage], ["not-found", NotFound]] as [string, ComponentType][])(
     "%s keeps to the copy rules, menu and footer included",
     (_, Page) => {
       expect(findCopyProblems(render(Page))).toEqual([]);
@@ -50,7 +51,7 @@ describe("shared copy", () => {
   });
 
   it("never links to a rule from anywhere but the agency's own site", () => {
-    const outside = [...home.matchAll(/href="(https:\/\/[^"]+)"/g)].map((m) => new URL(m[1]).hostname);
+    const outside = [...`${home}${render(TaxHome)}`.matchAll(/href="(https:\/\/[^"]+)"/g)].map((m) => new URL(m[1]).hostname);
     const allowed = ["www.ecfr.gov", "www.ftc.gov", "www.irs.gov", "www.hhs.gov", "www.linkedin.com"];
     expect(outside.filter((h) => !allowed.includes(h))).toEqual([]);
   });
@@ -75,7 +76,7 @@ describe("prices", () => {
       }
     };
     ["src/content/compliance", "src/components/compliance", "src/app/tax-security", "src/app/tools/wisp", "src/lib/wisp"].forEach(walk);
-    files.push("src/app/page.tsx", "src/components/JsonLd.tsx");
+    files.push("src/app/page.tsx", "src/app/tax/page.tsx", "src/content/general.ts", "src/components/JsonLd.tsx");
     const typed = files.filter((f) => /\$(950|1,?500|350|125|250)\b|\b(950|1500|350)\b/.test(readFileSync(f, "utf8")));
     expect(typed).toEqual([]);
   });
@@ -96,7 +97,7 @@ describe("prices", () => {
 
 describe("menu", () => {
   it("reaches every main page, the check and the phone from the home page", () => {
-    const paths = [...offices.map((o) => o.href), "/services", "/process", "/pricing", "/blog", "/about", "/tools/wisp", "tel:+17072396725", "/it-support-sonoma-county", "/web-design-sonoma-county"];
+    const paths = [...offices.map((o) => o.href), "/tax", "/ai-integration-small-business", "/services", "/process", "/pricing", "/blog", "/about", "/tools/wisp", "tel:+17072396725", "/it-support-sonoma-county", "/web-design-sonoma-county"];
     for (const p of paths) expect(home).toContain(`href="${p}"`);
   });
 
@@ -106,7 +107,11 @@ describe("menu", () => {
   });
 
   it("says who it's for, how to start and how to call before anything else", () => {
-    const top = visibleText(home.slice(home.indexOf("<main"), home.indexOf("<section")));
+    const topOf = (html: string) => visibleText(html.slice(html.indexOf("<main"), html.indexOf("<section")));
+    expect(topOf(home)).toMatch(/small businesses in Sonoma and Marin/);
+    expect(topOf(home)).toMatch(/Call \(707\) 239-6725/);
+    expect(topOf(home)).toMatch(/Book a call/);
+    const top = topOf(render(TaxHome));
     expect(top).toContain(`small ${OFFICE_KINDS} offices`);
     expect(top).toMatch(/Write your plan, free/);
     expect(top).toMatch(/Start the free check/);

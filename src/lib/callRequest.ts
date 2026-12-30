@@ -5,9 +5,9 @@ import { OFFICE_KINDS } from "@/content/compliance/open";
 
 /** `sent` goes to the inbox and the CRM. Change `label` and `hint` freely, not `sent`. */
 export const TOPICS = [
+  { id: "it-support", sent: "IT Support & Setup", label: "IT support", hint: "Computers, Wi-Fi, email, or busywork you'd like gone." },
+  { id: "website", sent: "Website Design / Rebuild", label: "Website help", hint: "A new one, or a fix." },
   { id: "security-compliance", sent: "Security compliance", label: "A written security plan or setup", hint: `For ${OFFICE_KINDS} offices.` },
-  { id: "it-support", sent: "IT Support & Setup", label: "IT support", hint: "For offices we already work with." },
-  { id: "website", sent: "Website Design / Rebuild", label: "Website help", hint: "For offices we already work with." },
   { id: "general", sent: "General Consultation", label: "Something else", hint: "Or you're not sure yet." },
 ] as const;
 export type TopicId = (typeof TOPICS)[number]["id"];
@@ -61,7 +61,7 @@ export function contactProblems(r: Pick<CallRequest, "name" | "email">): Pick<Ca
 }
 
 export function callProblems(r: CallRequest): CallProblems {
-  return { ...contactProblems(r), ...(r.business.trim() ? {} : { business: "Enter your office name" }) };
+  return { ...contactProblems(r), ...(r.business.trim() ? {} : { business: "Enter your business name" }) };
 }
 
 export const topicOf = (id: TopicId) => TOPICS.find((t) => t.id === id)!;

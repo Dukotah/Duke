@@ -11,9 +11,9 @@ type Message = {
 
 // Which kind of request each starter button sends with the message.
 const QUICK_REPLIES = {
+  "Something is broken": "it-support",
+  "Help with a website": "website",
   "Help with a security plan": "security-compliance",
-  "Price for my office": "security-compliance",
-  "IT or website help": "it-support",
   "Something else": "other",
 } as const;
 const serviceFor = (text: string) => QUICK_REPLIES[text as keyof typeof QUICK_REPLIES] ?? "other";

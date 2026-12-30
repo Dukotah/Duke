@@ -11,6 +11,10 @@ import { SITE_URL } from "@/config/site";
 // read. A date that changes on every build tells a search engine nothing.
 const pages = [
   "/",
+  "/it-support-sonoma-county",
+  "/ai-integration-small-business",
+  "/web-design-sonoma-county",
+  "/tax",
   ...offices.map((o) => o.href),
   "/industries",
   "/services",
@@ -32,8 +36,6 @@ const pages = [
   "/locations",
   "/santa-rosa",
   "/schedule",
-  "/it-support-sonoma-county",
-  "/web-design-sonoma-county",
   "/blog",
   "/privacy",
   "/terms",

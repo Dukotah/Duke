@@ -3,11 +3,12 @@ import {
   ButtonLink, CallToAction, CompliancePage, NamedList, PageHeader, PlainList, Prose, Section, SubSection, TextLink,
 } from "@/components/compliance";
 import { PHONE, PHONE_HREF } from "@/content/compliance/contact";
-import { pageMetadata } from "@/content/compliance/pageMetadata";
+import { GENERAL_IMAGE, pageMetadata } from "@/content/compliance/pageMetadata";
 import { SITE_URL } from "@/config/site";
 
 export const metadata = pageMetadata({
   path: "/locations",
+  image: GENERAL_IMAGE,
   title: "Where We Visit: Sonoma and Marin | Copper Bay Tech",
   description: "We visit small offices anywhere in Sonoma and Marin counties, and work by screen share with offices in the rest of California.",
 });
@@ -52,7 +53,7 @@ export default function LocationsPage() {
           </p>
         </Prose>
       </Section>
-      <Section title="What changes if we can't visit" lead="You get the same written plan and records. You do more of the hands-on part, while we talk you through it.">
+      <Section title="Security plans: what changes if we can't visit" lead="You get the same written plan and records. You do more of the hands-on part, while we talk you through it.">
         <div className="grid gap-10 md:grid-cols-2">
           <SubSection title="On a visit, we">
             <PlainList items={inPerson} />

@@ -58,7 +58,7 @@ writeFileSync("src/app/favicon.ico", Buffer.concat([head, ...imgs]));
 // Share images: the mark sits in a 64px space at 80,84 on a white card.
 const tile = await png(rounded, 64);
 const blank = await sharp({ create: { width: 68, height: 68, channels: 3, background: "#fff" } }).png().toBuffer();
-for (const f of ["og-image", "og/tax", "og/tax-health", "og/tax-mortgage"]) {
+for (const f of ["og-image", "og/general", "og/tax", "og/tax-health", "og/tax-mortgage"]) {
   const path = `public/${f}.png`;
   const out = await sharp(path).composite([{ input: blank, left: 78, top: 82 }, { input: tile, left: 80, top: 84 }]).removeAlpha().png().toBuffer();
   writeFileSync(path, out);

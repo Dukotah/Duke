@@ -131,7 +131,7 @@ describe("booking request", () => {
     expect(contactHandoff(body).leadType).toBe("booking");
     expect(body.message).toContain("Date: Monday, January 4\nTime: 10:00 AM Pacific");
     expect(callBody({ ...request, day: "", time: "" }).message).toContain("Date: No preference\nTime: No preference");
-    expect(TOPICS.map((t) => t.sent)).toEqual(["Security compliance", "IT Support & Setup", "Website Design / Rebuild", "General Consultation"]);
+    expect(TOPICS.map((t) => t.sent)).toEqual(["IT Support & Setup", "Website Design / Rebuild", "Security compliance", "General Consultation"]);
   });
 
   it("asks for a name, office and a working email, and nothing else", () => {

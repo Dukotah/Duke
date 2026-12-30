@@ -1,20 +1,33 @@
-import type { Metadata } from "next";
-import { ButtonLink, CallToAction, CompliancePage, NamedList, PageHeader, Section, TextLink } from "@/components/compliance";
+import { breadcrumbSchema, serviceSchema } from "@/components/JsonLd";
+import { SITE_URL } from "@/config/site";
+import { ButtonLink, CallToAction, CompliancePage, NamedList, PageHeader, Section, Steps, TextLink } from "@/components/compliance";
 import { BOOKING_URL } from "@/content/compliance/contact";
 import { HEALTH } from "@/content/compliance/open";
-import { unlistedMetadata } from "@/content/compliance/pageMetadata";
+import { GENERAL_IMAGE, pageMetadata } from "@/content/compliance/pageMetadata";
 
-// Reachable by its address only. Not in the menu or sitemap, and kept out of search.
-export const metadata: Metadata = unlistedMetadata({
-  path: "/ai-integration-small-business",
-  title: "Help With AI Tools | Copper Bay Tech",
-  description: "Ask us about setting up an AI tool for calls, messages or drafts, and what to keep out of it.",
+const PATH = "/ai-integration-small-business";
+const DESCRIPTION =
+  "We connect the programs you already use, so the job someone does by hand each week mostly does itself. One small step at a time.";
+
+export const metadata = pageMetadata({
+  path: PATH,
+  image: GENERAL_IMAGE,
+  title: "Automation for Small Businesses | Copper Bay Tech",
+  description: DESCRIPTION,
 });
 
 const jobs = [
+  { name: "Typing it twice", body: "Moving a name, a date or an order from one program to another without retyping it." },
+  { name: "Reminders and follow-ups", body: "The email or text someone sends by hand, sent on time by itself." },
+  { name: "The weekly report", body: "Numbers pulled together for you, ready when you sit down." },
   { name: "Calls and messages", body: "A tool that answers simple questions, takes a message and passes it to you." },
   { name: "First drafts", body: "Replies and quotes drafted for you. A person reads each one before it goes out." },
-  { name: "Copying between programs", body: "Moving a name or a date from one program to another without retyping it." },
+];
+
+const steps = [
+  { title: "Show us", body: "We watch how the job gets done now, and count how long it takes." },
+  { title: "Fix the slowest part", body: "Just one part, with a price in writing first. The old way keeps working while we test." },
+  { title: "See if it helped", body: "If it saved time, we do the next part. If it didn't, we change it or stop." },
 ];
 
 const limits = [
@@ -24,21 +37,29 @@ const limits = [
 
 export default function AiPage() {
   return (
-    <CompliancePage>
+    <CompliancePage
+      schema={[
+        serviceSchema({ name: "Automation for small businesses", description: DESCRIPTION, url: `${SITE_URL}${PATH}`, areaServed: "Sonoma County, California" }),
+        breadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Automation" }]),
+      ]}
+    >
       <PageHeader
-        title="Help with AI tools"
+        title="Get rid of the job nobody wants to do"
         lead={
           <>
-            Our main work is <TextLink href="/services">security plans and setup</TextLink>{" "}
-            for small offices. If you&apos;re thinking about an AI tool, ask. We&apos;ll tell you if it&apos;s a job we can take on.
+            Somebody in your business copies, retypes or chases the same thing every week. Tell us which job it is. We
+            connect the programs you already use, so it mostly does itself.
           </>
         }
-        actions={<ButtonLink href={BOOKING_URL}>Ask about a tool</ButtonLink>}
+        actions={<ButtonLink href={BOOKING_URL}>Tell us about the job</ButtonLink>}
       />
       <Section title="What it could be">
         <NamedList items={jobs} />
       </Section>
-      <Section tint title="Before you use one">
+      <Section title="How we do it">
+        <Steps items={steps} />
+      </Section>
+      <Section tint title="Before you use an AI tool" lead="Some of these jobs use one. Many don't need it.">
         <NamedList items={limits} />
         <p className="max-w-[65ch] leading-relaxed text-zinc-300">
           We wrote a guide for <TextLink href="/blog/ai-for-professional-services-sonoma-county">tax offices</TextLink>

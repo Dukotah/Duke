@@ -15,7 +15,7 @@ import { findCopyProblems, unpostedPrices, visibleText } from "@/content/complia
 import { PRICES, dollars } from "@/content/compliance/prices";
 import { SITE_URL } from "@/config/site";
 import { HEALTH, heldPages } from "@/content/compliance/open";
-import { menuButton } from "@/content/compliance/navigation";
+import { GENERAL_PAGES, menuButton } from "@/content/compliance/navigation";
 import sitemap from "./sitemap";
 
 const pages = [
@@ -70,9 +70,10 @@ describe.each(pages)("$path", ({ path, kind, html, meta }) => {
 });
 
 describe("the office pages together", () => {
-  it("leave the menu's plan builder button in place for tax offices and the home page", () => {
+  it("leave the menu's plan builder button in place for tax offices, and offer a call on general pages", () => {
     expect(menuButton("/tax-security").href).toBe("/tools/wisp-builder");
-    expect(menuButton("/").href).toBe("/tools/wisp-builder");
+    expect(menuButton("/tax").href).toBe("/tools/wisp-builder");
+    for (const p of GENERAL_PAGES) expect(menuButton(p).href, p).toBe("/schedule");
     expect(menuButton("/tools/wisp").href).toBe("/schedule");
     expect(menuButton("/tools/wisp-builder").href).toBe("/schedule");
   });

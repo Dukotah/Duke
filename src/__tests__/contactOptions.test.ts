@@ -16,15 +16,15 @@ const inOrder = (html: string, labels: string[]) => {
 };
 
 describe("service choices", () => {
-  it("contact form lists Security compliance first and keeps website and IT", () => {
+  it("contact form lists IT first and keeps website and security", () => {
     const html = renderToStaticMarkup(createElement(Contact));
     const values = [...html.matchAll(/<option value="([^"]*)"/g)].map((m) => m[1]);
-    expect(values.slice(0, 2)).toEqual(["", "security-compliance"]);
-    expect(values).toEqual(expect.arrayContaining(["website", "it-support"]));
+    expect(values.slice(0, 2)).toEqual(["", "it-support"]);
+    expect(values).toEqual(expect.arrayContaining(["website", "security-compliance"]));
   });
 
-  it("booking page lists the security plan first and keeps website and IT", () => {
+  it("booking page lists IT first and keeps website and security", () => {
     const html = renderToStaticMarkup(createElement(ScheduleClient));
-    inOrder(html, ["What is the call about?", "A written security plan or setup", "IT support", "Website help", "Something else"]);
+    inOrder(html, ["What is the call about?", "IT support", "Website help", "A written security plan or setup", "Something else"]);
   });
 });

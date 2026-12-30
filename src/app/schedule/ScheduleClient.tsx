@@ -31,7 +31,7 @@ const label = "mb-1.5 block text-[0.9375rem] font-medium text-white";
 const hint = "mt-1.5 text-sm leading-relaxed text-zinc-400";
 
 const EMPTY: CallRequest = {
-  topic: "security-compliance", day: "", time: "", timeline: "", name: "", business: "", email: "", phone: "", notes: "",
+  topic: "it-support", day: "", time: "", timeline: "", name: "", business: "", email: "", phone: "", notes: "",
 };
 
 function Field({
@@ -209,7 +209,7 @@ export default function ScheduleClient() {
           <Field id="call-name" title="Your name" problem={problems.name}>
             <input type="text" autoComplete="name" {...text("name")} />
           </Field>
-          <Field id="call-business" title="Office name" problem={problems.business}>
+          <Field id="call-business" title="Business name" problem={problems.business}>
             <input type="text" autoComplete="organization" {...text("business")} />
           </Field>
           <Field id="call-email" title="Email" problem={problems.email}>

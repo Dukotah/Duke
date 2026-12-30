@@ -27,7 +27,7 @@ type FormData = {
 /** The contact form. A page can change the heading and the first line. */
 export default function Contact({
   title = "Contact us",
-  lead = "Ask a question, or tell us a little about your office and what you'd like help with.",
+  lead = "Ask a question, or tell us a little about your business and what you'd like help with.",
 }: {
   title?: string;
   lead?: string;
@@ -101,9 +101,9 @@ export default function Contact({
             {errors.name && <p id="contact-name-error" role="alert" className={errorClass}>Enter your name</p>}
           </div>
           <div>
-            <label htmlFor="contact-business" className={labelClass}>Office name</label>
+            <label htmlFor="contact-business" className={labelClass}>Business name</label>
             <input id="contact-business" autoComplete="organization" {...register("business", { required: true })} className={inputClass} aria-required="true" aria-invalid={errors.business ? "true" : undefined} aria-describedby={errors.business ? "contact-business-error" : undefined} />
-            {errors.business && <p id="contact-business-error" role="alert" className={errorClass}>Enter your office name</p>}
+            {errors.business && <p id="contact-business-error" role="alert" className={errorClass}>Enter your business name</p>}
           </div>
         </div>
 
@@ -124,9 +124,9 @@ export default function Contact({
           <select id="contact-service" {...register("service", { required: true })} className={inputClass} aria-required="true" aria-invalid={errors.service ? "true" : undefined} aria-describedby={errors.service ? "contact-service-error" : undefined}>
             <option value="">Choose one</option>
             {/* The values go to the inbox and the CRM. Change the words, not the values. */}
-            <option value="security-compliance">Security plan or setup</option>
-            <option value="it-support">IT support</option>
+            <option value="it-support">IT support or automation</option>
             <option value="website">Website help</option>
+            <option value="security-compliance">Security plan or setup</option>
             <option value="other">Something else</option>
           </select>
           {errors.service && <p id="contact-service-error" role="alert" className={errorClass}>Choose one from the list</p>}

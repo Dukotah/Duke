@@ -23,12 +23,12 @@ async function openChat(page: Page) {
   return page.locator("#chat-panel");
 }
 
-test("chat offers a security plan first and keeps website and IT", async ({ page }) => {
+test("chat offers a repair first and keeps website and security", async ({ page }) => {
   await mockContact(page, []);
   const chat = await openChat(page);
   const replies = chat.locator("[data-quick-reply]");
-  await expect(replies.first()).toHaveText("Help with a security plan");
-  await expect(replies.filter({ hasText: "IT or website help" })).toBeVisible();
+  await expect(replies.first()).toHaveText("Something is broken");
+  await expect(replies.filter({ hasText: "Help with a security plan" })).toBeVisible();
 });
 
 for (const failure of [500, 429, "offline"] as const) {
@@ -57,7 +57,7 @@ test("chat asks for a working email, keeps the keyboard's place, and passes on t
   const bodies = await mockContact(page, [200]);
   const chat = await openChat(page);
   await page.keyboard.press("Tab"); // the close button
-  await chat.getByRole("button", { name: "Price for my office" }).press("Enter");
+  await chat.getByRole("button", { name: "Something is broken" }).press("Enter");
   const name = chat.getByLabel("Your name");
   await expect(name).toBeFocused();
 
@@ -147,17 +147,17 @@ for (const [width, height] of [[390, 664], [360, 640], [320, 568], [667, 375], [
 test("booking sends the choice, the time and the details, then shows what was asked for", async ({ page }) => {
   const bodies = await mockContact(page, [200]);
   await page.goto("/schedule?utm_source=test-source");
-  await expect(page.getByRole("radio", { name: /security plan/ })).toBeChecked();
+  await expect(page.getByRole("radio", { name: /IT support/ })).toBeChecked();
   await expect(page.getByLabel("Day").locator("option")).toHaveCount(11);
   await page.getByLabel("Day").selectOption({ index: 1 });
   await page.getByLabel(/^Time/).selectOption("10:00 AM");
   await page.getByLabel("Your name").fill("Test Person");
-  await page.getByLabel("Office name").fill("Test Office");
-  await page.getByLabel("Email").fill("visitor@example.com");
+  await page.getByLabel("Business name").fill("Test Office");
+  await page.getByRole("textbox", { name: "Email" }).fill("visitor@example.com");
   await page.getByRole("button", { name: "Ask for this call" }).click();
   await expect(page.getByRole("heading", { name: "Request received" })).toBeFocused();
   expect(bodies[0]).toMatchObject({
-    service: "Security compliance",
+    service: "IT Support & Setup",
     business: "Test Office",
     company_website: "",
     attribution: { source: "test-source", landingPath: "/schedule" },
@@ -171,15 +171,15 @@ test("booking points at what is missing, and keeps the answers when sending fail
   const send = page.getByRole("button", { name: "Ask for this call" });
   await send.click();
   await expect(page.getByLabel("Your name")).toBeFocused();
-  await expect(page.getByText("Enter your office name")).toBeVisible();
+  await expect(page.getByText("Enter your business name")).toBeVisible();
   expect(bodies).toHaveLength(0);
 
   await page.getByLabel("Your name").fill("Test Person");
-  await page.getByLabel("Office name").fill("Test Office");
-  await page.getByLabel("Email").fill("visitor@example.com");
+  await page.getByLabel("Business name").fill("Test Office");
+  await page.getByRole("textbox", { name: "Email" }).fill("visitor@example.com");
   await send.click();
   await expect(page.getByText("Your request wasn't sent")).toBeVisible();
-  await expect(page.getByLabel("Office name")).toHaveValue("Test Office");
+  await expect(page.getByLabel("Business name")).toHaveValue("Test Office");
   await send.click();
   await expect(page.getByRole("heading", { name: "Request received" })).toBeVisible();
 });

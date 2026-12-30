@@ -1,6 +1,6 @@
 # Building a page
 
-Import pieces from `@/components/compliance` and words, prices and links from `@/content/compliance/*`. `/tax-security` is the model for an office page. The home page is the model for a general one.
+Import pieces from `@/components/compliance` and words, prices and links from `@/content/compliance/*`. `/tax-security` is the model for an office page. The home page is the model for a general one. `/tax` is the front page for security plans.
 
 ## Skeleton
 
@@ -75,7 +75,7 @@ export default function Page() {
 |---|---|
 | `PageHeader` | The top of the page, and its only h1. `note` is one small line under the buttons. `aside` sits beside it on wide screens |
 | `Section`, `SubSection` | Every part after the header. `tint` groups a part. Don't use it on two in a row. `wide` puts the heading on top, for things read side by side |
-| `FactStrip` | Four short facts under the home page header |
+| `FactStrip` | Four short facts under the header on the home page and `/tax` |
 | `JumpLinks` | Links to the parts of a long page, right under its header |
 | `RuleList` | What a rule asks for. Each item needs `cite` and `href`, a link to the rule itself |
 | `FactTable` | Two columns: a situation, and what it means. Each row can carry its source |
@@ -85,13 +85,13 @@ export default function Page() {
 | `PlainList` | Short items in no order |
 | `Steps` | Things that happen in order, and nothing else |
 | `StepsAcross` | `Steps` side by side on wide screens, in a `wide` section |
-| `QuestionFold` | Questions that open one at a time. Home page only |
+| `QuestionFold` | Questions that open one at a time. The home page and `/tax` only |
 | `QuestionList` | Questions. Pass the same list to `faqSchema`. Add `sources` to an item that states a rule |
 | `PriceTable` | Prices. `officePrices` for tax and mortgage, `healthPrices` for health, `allPrices` for general pages |
 | `PriceCards` | Each service once, with what it is and its prices |
 | `PriceLine` | One service's prices, large, in the part about it |
 | `OfficeList` | Links to the five office pages |
-| `PlanSheet` | The example plan. Home page only, or once on `/services` |
+| `PlanSheet` | The example plan. `/tax` only, or once on `/services` |
 | `ResponsibilityNote` | Once on every page that mentions a rule. `kind` is `tax`, `mortgage`, `health` or `all` |
 | `AgreementNote` | The business associate agreement, on health pages, beside what we set up |
 | `SourcesLine` | Sources and the date they were read. Pass `read` if yours were read on another day |
@@ -115,7 +115,8 @@ Need a new piece? Keep it in your own page folder unless two pages use it.
 | `sources.ts` | Links to rules. `cfr(45, "164.308")` makes one |
 | `notes.ts` | The "stays responsible" notes |
 | `contact.ts` | Phone, email, hours, the check and booking links |
-| `navigation.ts` | The menu and footer links |
+| `navigation.ts` | The menu and footer links. General pages and security plan pages have their own menus: `GENERAL_PAGES` decides which |
+| `../general.ts` | Words for the home page and general tech help |
 | `copyRules.ts` | `findCopyProblems(html)`, for tests |
 
 ## Opening health or mortgage

@@ -119,5 +119,5 @@ it("holds both unless the setting is exactly “on”", async () => {
 });
 
 it("has a social image for each setting", () => {
-  for (const f of ["og-image.png", "og/tax.png", "og/tax-health.png", "og/tax-mortgage.png"]) expect(existsSync(join("public", f)), f).toBe(true);
+  for (const f of ["og-image.png", "og/general.png", "og/tax.png", "og/tax-health.png", "og/tax-mortgage.png"]) expect(existsSync(join("public", f)), f).toBe(true);
 });

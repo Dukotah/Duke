@@ -5,6 +5,8 @@ import { BOOKING_URL, EMAIL, OPENING_HOURS, PHONE, PHONE_HREF } from "@/config/s
 
 export { BOOKING_URL, EMAIL, PHONE, PHONE_HREF };
 
+/** The security plan side of the site. */
+export const TAX_URL = "/tax";
 /** The free online check. Its questions are for tax offices only. */
 export const CHECK_URL = "/tools/wisp";
 /** The longer tool, which writes a draft plan. */

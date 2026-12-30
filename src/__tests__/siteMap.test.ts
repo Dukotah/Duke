@@ -8,7 +8,6 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/software-development" }));
 
 import Software, { metadata as software } from "@/app/software-development/page";
-import Ai, { metadata as ai } from "@/app/ai-integration-small-business/page";
 import Newsletter, { metadata as newsletter } from "@/app/services/email-marketing/page";
 import sitemap from "@/app/sitemap";
 import { redirects } from "@/config/redirects";
@@ -29,7 +28,7 @@ const listed = sitemap().map((r) => new URL(r.url).pathname);
 
 /** Open by address, but kept out of search. */
 const unlisted = [
-  "/ai-integration-small-business", "/report", "/reviews", "/services/email-marketing", "/software-development",
+  "/report", "/reviews", "/services/email-marketing", "/software-development",
   "/thank-you", "/tools/wisp/call",
 ];
 
@@ -66,7 +65,6 @@ describe("addresses that moved", () => {
 
 describe.each([
   ["/software-development", Software, software],
-  ["/ai-integration-small-business", Ai, ai],
   ["/services/email-marketing", Newsletter, newsletter],
 ] as [string, ComponentType, Metadata][])("%s, open by address only", (path, Page, metadata) => {
   const html = renderToStaticMarkup(createElement(Page));
