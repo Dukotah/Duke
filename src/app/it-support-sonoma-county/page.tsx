@@ -10,14 +10,13 @@ import {
   TextLink,
   styles,
 } from "@/components/compliance";
-import { EMAIL, HOURS, PHONE, PHONE_HREF, REPLY_TIME } from "@/content/compliance/contact";
-import { OFFICE_KINDS } from "@/content/compliance/open";
+import { BOOKING_URL, EMAIL, HOURS, PHONE, PHONE_HREF, REPLY_TIME } from "@/content/compliance/contact";
 import { SITE_URL } from "@/config/site";
 
 const URL = `${SITE_URL}/it-support-sonoma-county`;
-const TITLE = "IT Support for Current Clients | Copper Bay Tech";
+const TITLE = "IT Support for Small Businesses in Sonoma County | Copper Bay Tech";
 const DESCRIPTION =
-  "How Copper Bay Tech's current IT clients in Sonoma County get help: who to call, when, and what to have ready.";
+  "Help with computers, printers, Wi-Fi, email and backups for small businesses in Sonoma and Marin. One local person, and a price in writing first.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -28,7 +27,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: URL,
     siteName: "Copper Bay Tech",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    images: [{ url: "/og/general.png", width: 1200, height: 630 }],
   },
 };
 
@@ -50,21 +49,37 @@ export default function ItSupportPage() {
   return (
     <CompliancePage
       schema={[
-        serviceSchema({ name: "IT support for current clients", description: DESCRIPTION, url: URL, areaServed: "Sonoma County, California" }),
+        serviceSchema({ name: "IT support for small businesses", description: DESCRIPTION, url: URL, areaServed: "Sonoma County, California" }),
         breadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "IT support" }]),
       ]}
     >
       <PageHeader
-        title="IT support for our current clients"
+        title="IT support for small businesses"
         lead={
           <>
-            If something isn&apos;t working, call. You&apos;ll get Duke, or his voicemail. Leave a message and he&apos;ll
-            get back to you {REPLY_TIME}.
+            If something isn&apos;t working, call. You&apos;ll get Duke, or his voicemail, and he&apos;ll get back to you{" "}
+            {REPLY_TIME}. He comes to you in Sonoma and Marin, or fixes it over screen share.
           </>
         }
-        actions={<ButtonLink href={PHONE_HREF}>Call {PHONE}</ButtonLink>}
+        actions={
+          <>
+            <ButtonLink href={PHONE_HREF}>Call {PHONE}</ButtonLink>
+            <ButtonLink href={BOOKING_URL} look="second">Book a call</ButtonLink>
+          </>
+        }
         note={<>{HOURS}. If it can wait, email <TextLink href={`mailto:${EMAIL}`}>{EMAIL}</TextLink>.</>}
       />
+
+      <Section title="What we help with">
+        <NamedList items={helpWith} />
+      </Section>
+
+      <Section tint title="What it costs">
+        <p className={styles.BODY}>
+          It depends on the job, so we look first. You get a price in writing before any work starts, and you can say
+          no. Want someone to keep things updated all year? Ask about regular help.
+        </p>
+      </Section>
 
       <Section title="What to have ready">
         <PlainList items={haveReady} />
@@ -82,20 +97,10 @@ export default function ItSupportPage() {
         </p>
       </Section>
 
-      <Section title="What we help with" lead="What's covered depends on your agreement with us. Nothing on this page changes it.">
-        <NamedList items={helpWith} />
-      </Section>
-
       <Section
         tint
-        title="Not a client yet?"
-        lead={
-          <>
-            Our main work now is <TextLink href="/services">security plans and setup</TextLink>{" "}for small{" "}
-            {OFFICE_KINDS}{" "}offices. If you need general IT help, call and ask. We&apos;ll tell you if it&apos;s something we can
-            take on.
-          </>
-        }
+        title="Already a client?"
+        lead="Call or email the way you do now. What's covered depends on your agreement with us, and nothing on this page changes it."
       />
     </CompliancePage>
   );

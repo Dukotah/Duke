@@ -4,9 +4,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
 // The menu and footer have their own tests.
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/" }));
 vi.mock("@/components/Nav", () => ({ default: () => null }));
 vi.mock("@/components/Footer", () => ({ default: () => null }));
 
+import Automation, { metadata as automationMeta } from "@/app/ai-integration-small-business/page";
+import TaxHome, { metadata as taxMeta } from "@/app/tax/page";
 import Security, { metadata as securityMeta } from "@/app/cybersecurity-small-business/page";
 import ItSupport, { metadata as itMeta } from "@/app/it-support-sonoma-county/page";
 import Pricing, { metadata as pricingMeta } from "@/app/pricing/page";
@@ -22,6 +25,8 @@ import { HEALTH } from "@/content/compliance/open";
 import { QUESTIONS } from "@/lib/wisp/questions";
 
 const pages: [string, ComponentType, typeof servicesMeta][] = [
+  ["ai-integration-small-business", Automation, automationMeta],
+  ["tax", TaxHome, taxMeta],
   ["services", Services, servicesMeta],
   ["cybersecurity-small-business", Security, securityMeta],
   ["pricing", Pricing, pricingMeta],

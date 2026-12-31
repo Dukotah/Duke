@@ -18,22 +18,31 @@ const about: Record<OfficeId, string> = {
 };
 
 
+const GENERAL = `## What it does
+
+- [IT support](${SITE_URL}/it-support-sonoma-county): Computers, printers, Wi-Fi, email and backups.
+- [Automation](${SITE_URL}/ai-integration-small-business): Connecting the programs a business already uses, to cut work done by hand.
+- [Websites](${SITE_URL}/web-design-sonoma-county): Small new sites, and fixes to old ones.
+- [Security plans](${SITE_URL}/tax): Written plans for small ${OFFICE_NAMES} offices, and the setup they describe.
+`;
+
 export const LLMS = `# Copper Bay Tech
 
-> Copper Bay Tech is a one-person firm in Santa Rosa, California, run by Duke Hutcheon. It writes security plans with small ${OFFICE_NAMES} offices, then sets up what's in them: a second step on logins, encrypted laptops, tested backups, staff training and dated records.
+> Copper Bay Tech is a one-person firm in Santa Rosa, California, run by Duke Hutcheon. It gives small businesses local tech help: IT support, automation, websites and security. It also writes security plans with small ${OFFICE_NAMES} offices, and has free tools for them.
 
 ## Quick facts
 
-- **For:** ${TAX_ONLY ? "Tax offices" : "Offices"} of about 1 to 10 people that hold other people's private information.
+- **For:** Small businesses, most of them 1 to 10 people.
 - **Where:** Visits in Sonoma and Marin counties. Screen share for the rest of California.
 - **Contact:** (707) 239-6725, contact@copperbaytech.com. Monday to Friday, 9 am to 6 pm.
-- **What it is not:** A law firm, a government agency, or a round-the-clock monitoring service. The office stays responsible for its own security.
+- **What it is not:** A law firm, a government agency, or a round-the-clock monitoring service. The business stays responsible for its own security.
 
+${GENERAL}
 ## ${OFFICE_HEADING}
 
 ${offices.map((o) => `- [${label(o.name)}](${SITE_URL}${o.href})`).join("\n")}
 
-## What it does
+## Security plan services
 
 - **Setup:** Writes the plan with the office and sets up what's in it. One time.
 - **Gap Visit:** For offices that have a written plan and three or fewer open items.
@@ -65,10 +74,11 @@ ${offices.map((o) => `- [${label(o.name)}](${SITE_URL}${o.href})`).join("\n")}
 
 export const LLMS_FULL = `# Copper Bay Tech: full site index
 
-> Copper Bay Tech is a one-person firm in Santa Rosa, California, run by Duke Hutcheon. It writes security plans with small ${OFFICE_NAMES} offices, then sets up what's in them. Contact: (707) 239-6725, contact@copperbaytech.com.
+> Copper Bay Tech is a one-person firm in Santa Rosa, California, run by Duke Hutcheon. It gives small businesses local tech help, and writes security plans with small ${OFFICE_NAMES} offices. Contact: (707) 239-6725, contact@copperbaytech.com.
 
 For the short version, see ${SITE_URL}/llms.txt.
 
+${GENERAL}
 ## ${OFFICE_HEADING}
 
 ${offices.map((o) => `- [${label(o.name)}](${SITE_URL}${o.href}): ${about[o.id]}`).join("\n")}
@@ -76,7 +86,7 @@ ${offices.map((o) => `- [${label(o.name)}](${SITE_URL}${o.href}): ${about[o.id]}
   HEALTH && MORTGAGE ? "All five, the two rules behind them" : HEALTH ? "All four, the two rules behind them" : MORTGAGE ? "Both kinds, the rule behind them" : "The rule behind the work"
 }, and when an office does not need us.
 
-## What we do
+## Security plan services
 
 - [Services](${SITE_URL}/services): Setup, Gap Visit and Upkeep, and what we do not do.
 - [Security for a small office](${SITE_URL}/cybersecurity-small-business): What the work covers, item by item.
@@ -110,11 +120,6 @@ ${guides.map((g) => `- [${g.title}](${SITE_URL}/blog/${g.slug})`).join("\n")}
 - [Book a call](${SITE_URL}/schedule)
 - [Privacy](${SITE_URL}/privacy)
 - [Terms](${SITE_URL}/terms)
-
-## For current clients
-
-- [IT support](${SITE_URL}/it-support-sonoma-county)
-- [Website help](${SITE_URL}/web-design-sonoma-county)
 
 ## Contact
 

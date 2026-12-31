@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
-import { OFFICE_KINDS } from "@/content/compliance/open";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Copper Bay Tech",
     short_name: "Copper Bay Tech",
     description:
-      `Written security plans and setup for small ${OFFICE_KINDS} offices in Sonoma and Marin.`,
+      "Local tech help for small businesses in Sonoma and Marin.",
     start_url: "/",
     display: "standalone",
     background_color: "#FFFFFF",

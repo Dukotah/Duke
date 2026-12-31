@@ -4,8 +4,7 @@ import { SOCIAL } from "@/config/site";
 import JsonLd, { localBusinessSchema } from "@/components/JsonLd";
 import ThemeToggle from "@/components/ThemeToggle";
 import { BOOKING_URL, BUILDER_URL, CHECK_URL, EMAIL, HOME_BASE, HOURS, PHONE, PHONE_HREF } from "@/content/compliance/contact";
-import { OFFICE_KINDS } from "@/content/compliance/open";
-import { currentClientLinks, fitLink, mainLinks, whoWeHelp, type NavLink } from "@/content/compliance/navigation";
+import { fitLink, mainLinks, securityLinks, whoWeHelp, type NavLink } from "@/content/compliance/navigation";
 
 const socials: NavLink[] = [
   { label: "LinkedIn", href: SOCIAL.linkedin },
@@ -47,7 +46,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-3 text-[0.9375rem] leading-relaxed text-warm-2">
-              Written security plans and setup for small {OFFICE_KINDS}{" "}offices.
+              Local tech help for small businesses in Sonoma and Marin.
             </p>
             <address className="mt-5 space-y-1 text-[0.9375rem] not-italic leading-relaxed text-warm-2">
               <a href={PHONE_HREF} className="inline-flex min-h-8 items-center text-lg font-semibold tabular-nums text-warm hover:underline underline-offset-4">
@@ -60,25 +59,23 @@ export default function Footer() {
             </address>
           </div>
 
-          <Column title="Who we help" links={[...whoWeHelp, fitLink]} />
-          <Column title="Copper Bay Tech" links={[...mainLinks, { label: "Questions", href: "/faq" }, { label: "Where we visit", href: "/locations" }, { label: "Contact", href: "/#contact" }]} />
+          <Column title="Copper Bay Tech" links={[...mainLinks, { label: "Book a call", href: BOOKING_URL }, { label: "Where we visit", href: "/locations" }, { label: "Contact", href: "/#contact" }]} />
+          <Column title="Office security plans" links={[...securityLinks, ...whoWeHelp, fitLink, { label: "Questions", href: "/faq" }]} />
           <div className="space-y-8">
             <Column
-              title="Start here"
+              title="Free for tax offices"
               links={[
-                { label: "Free check for tax offices", href: CHECK_URL },
-                { label: "Free plan builder for tax offices", href: BUILDER_URL },
-                { label: "Book a call", href: BOOKING_URL },
-                { label: "Free tools", href: "/tools" },
+                { label: "Security check", href: CHECK_URL },
+                { label: "Plan builder", href: BUILDER_URL },
+                { label: "All free tools", href: "/tools" },
               ]}
             />
-            <Column title="Current clients" links={currentClientLinks} />
           </div>
         </div>
 
         <p className="mt-12 max-w-[75ch] border-t border-hairline pt-6 text-sm leading-relaxed text-warm-3">
           Copper Bay Tech is a private business. We are not a law firm or a government agency, and we don&apos;t give
-          legal advice. Your office stays responsible for its own security.
+          legal advice. Your business stays responsible for its own security.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-warm-3">
           <p>&copy; {new Date().getFullYear()} Copper Bay Tech</p>

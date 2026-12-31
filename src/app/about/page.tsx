@@ -4,8 +4,7 @@ import {
   ButtonLink, CallToAction, CompliancePage, NamedList, PageHeader, PlainList, Prose, Section, TextLink,
 } from "@/components/compliance";
 import { HOME_BASE, HOURS, OWNER, PHONE, PHONE_HREF, REPLY_TIME, VISIT_AREA } from "@/content/compliance/contact";
-import { OFFICE_KINDS } from "@/content/compliance/open";
-import { pageMetadata } from "@/content/compliance/pageMetadata";
+import { GENERAL_IMAGE, pageMetadata } from "@/content/compliance/pageMetadata";
 import { wontDo } from "@/content/compliance/services";
 import { BUSINESS_NAME, PHONE_E164, SITE_URL, SOCIAL } from "@/config/site";
 
@@ -13,21 +12,21 @@ const PATH = "/about";
 const DESCRIPTION =
   "Copper Bay Tech is one person, Duke Hutcheon, in Santa Rosa, California. What he does, how he works, and what he will never ask you for.";
 
-export const metadata = pageMetadata({ path: PATH, title: "About Duke Hutcheon | Copper Bay Tech", description: DESCRIPTION });
+export const metadata = pageMetadata({ path: PATH, image: GENERAL_IMAGE, title: "About Duke Hutcheon | Copper Bay Tech", description: DESCRIPTION });
 
 const facts = [
   { name: "Who", body: `${OWNER}. He owns the business and does all the work.` },
   { name: "Based in", body: `${HOME_BASE}. There's no walk-in office. ${VISIT_AREA}` },
   { name: "Hours", body: `${HOURS}. If he's with another office, leave a message and he'll get back to you ${REPLY_TIME}.` },
-  { name: "Also does", body: "IT and website work for current clients. New work is security plans and setup." },
+  { name: "Does", body: "Everyday IT, automation, small websites, and security plans for offices that need one." },
 ];
 
 const ways = [
   { name: "The price comes first", body: "You get it in writing before any work starts." },
-  { name: "He works beside you", body: "He asks how your office runs, and writes that down. When a login is needed, you or your staff type it." },
-  { name: "“Not yet” is an answer", body: "If something isn't in place, the plan says so and gives a date. It never says a thing is done when it isn't." },
-  { name: "You keep everything", body: "The plan, the lists and the records stay with your office. If you stop working with us, you still have them." },
-  { name: "He'll say if you don't need him", body: "If you have a plan and your office follows it, or you can finish it yourself for less, he'll tell you." },
+  { name: "He works beside you", body: "He asks how your business runs before he changes anything. When a login is needed, you or your staff type it." },
+  { name: "“Not yet” is an answer", body: "If something isn't finished, he says so and gives a date. He never says a thing is done when it isn't." },
+  { name: "You keep everything", body: "Accounts, logins, plans and records are in your name. If you stop working with us, you still have them." },
+  { name: "He'll say if you don't need him", body: "If it's fine as it is, or you can finish it yourself for less, he'll tell you." },
 ];
 
 const neverAsk = [
@@ -38,7 +37,7 @@ const neverAsk = [
 
 const withIt = [
   { name: "They keep doing", body: "The day-to-day: computers, updates, the network, and help when something breaks." },
-  { name: "We do", body: "The written plan, the staff training, and the dated record that each item is in place." },
+  { name: "We do", body: "The part they don't have time for: a website, a slow process, or a written security plan." },
   { name: "We agree together", body: "Who turns on what, and who checks it later." },
 ];
 
@@ -65,7 +64,7 @@ export default function AboutPage() {
     >
       <PageHeader
         title="Copper Bay Tech is one person, Duke Hutcheon"
-        lead={`Duke writes security plans with small ${OFFICE_KINDS} offices, then helps set up what's in them. When this site says “we,” it means him. The person you talk to is the person who does the work.`}
+        lead="Duke looks after the tech for small businesses in Sonoma and Marin: what breaks, what's slow, and what could be better. When this site says “we,” it means him. The person you talk to is the person who does the work."
         actions={
           <>
             <ButtonLink href={PHONE_HREF}>Call {PHONE}</ButtonLink>

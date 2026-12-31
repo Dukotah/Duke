@@ -18,9 +18,7 @@ import {
   GEO,
   OPENING_HOURS,
 } from "@/config/site";
-import { ONE_TIME_RANGE, dollars } from "@/content/compliance/prices";
-import { OFFICE_NAMES } from "@/content/compliance/open";
-import { services } from "@/content/compliance/services";
+import { helpWith } from "@/content/general";
 
 // Local aliases keep the builders below terse; identity now flows from the
 // single source of truth in config/site.ts (no more drift between files).
@@ -48,11 +46,10 @@ export function localBusinessSchema(): Json {
     "@id": `${SITE}/#business`,
     name: BUSINESS_NAME,
     description:
-      `Written security plans and setup for small ${OFFICE_NAMES} offices. A one-person firm based in Santa Rosa, California.`,
+      "Local tech help for small businesses: IT support, automation, websites and security. A one-person firm based in Santa Rosa, California.",
     url: SITE,
     telephone: PHONE,
     email: EMAIL,
-    priceRange: `${dollars(ONE_TIME_RANGE.low)} to ${dollars(ONE_TIME_RANGE.high)}`,
     // Service-area business — city/region/postal published for local relevance,
     // but no street address (SAB guidance; mail suite is not a storefront). The
     // locality must match the Google Business Profile city.
@@ -80,7 +77,7 @@ export function localBusinessSchema(): Json {
     ],
     // Visits in Sonoma and Marin, screen share for the rest of the state.
     areaServed: ["Sonoma County, California", "Marin County, California", "California"],
-    makesOffer: services.map((o) => ({
+    makesOffer: helpWith.map((o) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name: o.name, description: o.body },
     })),
